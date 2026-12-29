@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-process.env.PORT = process.argv[1].includes('analysis') ? '5187' : process.argv[1].includes('company') ? '5188' : process.argv[1].includes('share') ? '5189' : process.argv[1].includes('views') ? '5190' : process.argv[1].includes('work') ? '5191' : '5186'; // each file runs its own server, so they can run at once
+process.env.PORT = String({ analysis: 5187, company: 5188, share: 5189, views: 5190, work: 5191 }[(/^e2e-(\w+)\.test/.exec(path.basename(process.argv[1])) || [])[1]] || 5186); // each file runs its own server, so they can run at once. The file name decides: the folder can be called anything
 const require = createRequire(import.meta.url), { chromium } = require('playwright-core'), server = require('../scripts/serve.js'), F = require('../src/formats.js'), T = require('../src/templates.js'), C = require('../src/core.js');
 export { F, T, C };
 const SHOTS = process.env.SHOTS; export const errors = []; let browser, base; export let page;
