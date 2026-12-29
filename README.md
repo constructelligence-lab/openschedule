@@ -1,0 +1,111 @@
+# OpenSchedule
+
+By [Constructelligence](https://constructelligence.co).
+
+**Open a construction schedule and see what is driving the finish.** A free, open-source scheduler for construction. It opens
+Primavera P6 and Microsoft Project files, works out the dates with the critical path method, and shows where the days went. No
+account, no upload: files are read in your browser.
+
+**[Open the live demo](https://constructelligence-lab.github.io/openschedule/)** and choose *See an example*, or open your own file.
+
+![An example job is opened, an activity is lengthened and the finish moves, then the look-ahead, health, progress and delay pages, and a PDF with a company logo and watermark](assets/demo.gif)
+
+The jobs and companies in these pictures are made up.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| **Look-ahead**, with roadblocks <br> ![Three-week look-ahead with each activity's trade, float and roadblocks](docs/lookahead.png) | **Health**: the DCMA checks and building sequence <br> ![Health page listing schedule checks that pass or need a look](docs/health.png) |
+| **Progress**: where the days went <br> ![Progress page showing the work that lost days and the finish date at each update](docs/progress.png) | **Delays**: test one before adding it <br> ![A ten-day delay is tested and moves the finish 14 calendar days](docs/delay.png) |
+| **Your company's logo, color and details** <br> ![Company details with a preview of the printed header and footer](docs/company.png) | **The PDF**, with a watermark <br> ![A bar chart PDF with a company logo and a For review watermark](docs/pdf.png) |
+| **A first schedule from size and type** <br> ![Form asking for building type, country, floor area, floors and structure](docs/build.png) | **The schedule**, critical work in red <br> ![Bar chart of a clinic fit-out running five days late](docs/schedule.png) |
+
+## Run it
+
+Use the [live demo](https://constructelligence-lab.github.io/openschedule/), or download this repository and open `index.html`, or run
+`npm start` and go to http://localhost:5176/. There are no dependencies to install.
+
+## What it does
+
+| | |
+| --- | --- |
+| **Opens and saves** | Primavera P6 `.xer`, Microsoft Project `.xml`, Excel, CSV, and milestones to a calendar (`.ics`). Saves PDF from A4 to Arch D. On import it says how many of the file's own dates it reproduced |
+| **Carries your brand** | Your logo, color and contact line on PDF and Excel files, and a watermark on PDFs: Draft, For review, Not for construction, your logo or your own words. These details stay in your browser |
+| **Makes schedules** | From the size and type of building, with the working week and national holidays of 31 countries, from four templates, from a list you paste, one line at a time (`Hang drywall, 5d, after A1060`), or with an AI assistant |
+| **Calculates** | Several work calendars, holidays and weather days; FS, SS, FF and SF links with lead and lag; constraints; retained logic or progress override; total and free float; the longest path |
+| **Explains slippage** | Which work lost or won back days, before starting or while working, adding up to the whole slip. On-time starts and finishes, days lost by trade, and the finish if the work left goes at the pace of the work done |
+| **Compares versions** | Two versions side by side: what moved, lost float, critical path changes and edits worth asking about. Every update is split into movement from the work and movement from edits. Copes with renumbered activities. Exports to Excel |
+| **Plans the week** | Look-ahead, weekly promises, percent plan complete, reasons for misses, and a roadblock log |
+| **Shows locations** | Each crew moving through floors or areas, and where two trades share a place. Repeats a typical floor with its logic |
+| **Tests delays** | Puts a delay into the logic and recalculates. Reads changes that ask for time from [OpenChangeOrder](https://github.com/constructelligence-lab/openchangeorder) |
+| **Weighs the finish** | Up to 1,000 simulated runs: the date 80% of runs met, the chance of the contract date, and the work that decides it |
+| **Checks quality** | The DCMA 14 points, and construction checks such as board before the building is dry or walls closed before inspection |
+
+## Connect an AI assistant
+
+The MCP server lets Claude and other assistants create, update and check schedules with the same calculations as the app. It needs
+Node 18 or later, has no dependencies and makes no network calls. It can only reach the folder you name.
+
+```
+claude mcp add openschedule -e SCHEDULE_DIR=/path/to/schedules -- node /path/to/openschedule/mcp/server.js
+```
+
+For Claude Desktop, Cursor and others:
+
+```json
+{
+  "mcpServers": {
+    "openschedule": {
+      "command": "node",
+      "args": ["/path/to/openschedule/mcp/server.js"],
+      "env": { "SCHEDULE_DIR": "/path/to/schedules" }
+    }
+  }
+}
+```
+
+Then ask, for example, *"Build a schedule for a two-storey clinic starting 2 March"* or *"Import june.xer and tell me what moved since
+may.xer"*. There are 29 tools and three ready-made prompts: build a schedule, review an update, prepare the weekly meeting.
+
+**Watch it work:** in Chrome or Edge, **More > Connect AI** links the page to a file in that folder. The assistant's changes appear in
+the app, and yours are saved for it. With any other AI chat, copy the schedule as text or paste a list back.
+
+## Languages
+
+English, Spanish, French, German, Portuguese, Italian, Polish, Turkish, Arabic, Hindi, Chinese, Japanese and Korean. The app follows
+your browser; change it under **More > Language**. Spreadsheets with column headings in most of these languages open too.
+
+The translations were machine-written and have not been checked by native speakers in the trade. Longer explanations are still in
+English, and the building sequence check only reads English activity names. Corrections are welcome in
+[src/i18n.js](src/i18n.js), one row per phrase.
+
+## How far to trust it
+
+- **Tested against Primavera P6 on one real file** (83 activities): as opened, 76 of 83 dates match but only 3 of 83
+  floats. Four activities start later in the file than their logic requires, which usually means levelling, and that shifts the float
+  of everything around them. With those four gaps allowed for, 83 of 83 dates and 81 of 83 floats match.
+  That file has one working calendar and no lag. Mixed calendars and lag are tested against a separate hour-by-hour calculation, not
+  against P6.
+- **Exports have not been opened in Primavera P6 or Microsoft Project**, only read back here. Check the first one you send. If you have
+  P6, `npm run check:p6 -- file.xer` compares its dates with ours.
+- **Schedules built from size and type are a starting point.** The durations come from rough outputs, not records from real jobs. Replace
+  them before anyone relies on the dates. State and local holidays are not included, and holidays set by the moon can be a day out.
+- `.mpp` files cannot be read. In Project, use *Save As > XML*.
+- Resource levelling is not included. Resources in a file are not used to move dates.
+- Finish risk covers how long the planned work takes, not events missing from the schedule.
+- Delay and slippage results come from the logic in the file. Whether time is owed depends on the contract, concurrent delay and cause.
+
+## Develop
+
+```
+npm test                                   # calculations, files, analysis, MCP
+npm i --no-save playwright-core
+npm run test:e2e                           # the app, in Chrome
+npm run demo                               # the GIF, screenshots and icons above (macOS)
+```
+
+`src/engine.js` calculates, `core.js` edits, `formats.js` reads and writes files, `analyze.js` holds the analysis, `places.js` the working weeks and holidays,
+`build.js` the first schedule, `pdf.js` the PDF, and `app.js` draws.
+
+MIT license.

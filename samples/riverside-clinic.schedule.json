@@ -1,0 +1,5024 @@
+{
+ "format": "openschedule",
+ "version": 1,
+ "project": {
+  "id": "RC-104",
+  "name": "Riverside Clinic fit-out",
+  "start": "2026-03-02",
+  "data_date": "2026-05-04",
+  "must_finish": "2026-08-07",
+  "default_calendar": "5day",
+  "progress": "retained",
+  "lag_calendar": "predecessor",
+  "critical": "float",
+  "critical_float": 0
+ },
+ "calendars": [
+  {
+   "id": "5day",
+   "name": "5-day week, 8 hours",
+   "hours_per_day": 8,
+   "week": {
+    "sun": [],
+    "mon": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "tue": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "wed": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "thu": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "fri": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "sat": []
+   },
+   "holidays": [
+    {
+     "date": "2026-01-01",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2026-01-19",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2026-02-16",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2026-05-25",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2026-06-19",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2026-07-03",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2026-09-07",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2026-10-12",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2026-11-11",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2026-11-26",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2027-01-18",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2027-02-15",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2027-05-31",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2027-06-18",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2027-07-05",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2027-09-06",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2027-10-11",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2027-11-11",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2027-11-25",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2027-12-24",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2027-12-31",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2028-01-17",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2028-02-21",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2028-05-29",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2028-06-19",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2028-07-04",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2028-09-04",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2028-10-09",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2028-11-10",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2028-11-23",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2028-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2029-01-01",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2029-01-15",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2029-02-19",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2029-05-28",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2029-06-19",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2029-07-04",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2029-09-03",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2029-10-08",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2029-11-12",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2029-11-22",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2029-12-25",
+     "name": "Christmas Day"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "id": "6day",
+   "name": "6-day week, 8 hours",
+   "hours_per_day": 8,
+   "week": {
+    "sun": [],
+    "mon": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "tue": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "wed": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "thu": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "fri": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ],
+    "sat": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "17:00"
+     ]
+    ]
+   },
+   "holidays": [
+    {
+     "date": "2026-01-01",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2026-01-19",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2026-02-16",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2026-05-25",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2026-06-19",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2026-07-03",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2026-09-07",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2026-10-12",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2026-11-11",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2026-11-26",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2027-01-18",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2027-02-15",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2027-05-31",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2027-06-18",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2027-07-05",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2027-09-06",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2027-10-11",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2027-11-11",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2027-11-25",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2027-12-24",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2027-12-31",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2028-01-17",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2028-02-21",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2028-05-29",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2028-06-19",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2028-07-04",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2028-09-04",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2028-10-09",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2028-11-10",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2028-11-23",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2028-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2029-01-01",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2029-01-15",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2029-02-19",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2029-05-28",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2029-06-19",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2029-07-04",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2029-09-03",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2029-10-08",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2029-11-12",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2029-11-22",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2029-12-25",
+     "name": "Christmas Day"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "id": "7day",
+   "name": "7 days, 24 hours (curing, drying)",
+   "hours_per_day": 24,
+   "week": {
+    "sun": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "mon": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "tue": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "wed": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "thu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "fri": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "sat": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "holidays": [],
+   "exceptions": []
+  }
+ ],
+ "wbs": [
+  {
+   "id": "W1",
+   "parent": "",
+   "name": "Preconstruction"
+  },
+  {
+   "id": "W2",
+   "parent": "",
+   "name": "Procurement"
+  },
+  {
+   "id": "W3",
+   "parent": "",
+   "name": "Demolition and layout"
+  },
+  {
+   "id": "W4",
+   "parent": "",
+   "name": "Rough-in"
+  },
+  {
+   "id": "W5",
+   "parent": "",
+   "name": "Finishes"
+  },
+  {
+   "id": "W6",
+   "parent": "",
+   "name": "Building systems"
+  },
+  {
+   "id": "W7",
+   "parent": "",
+   "name": "Closeout"
+  }
+ ],
+ "activities": [
+  {
+   "id": "A1000",
+   "name": "Notice to proceed",
+   "type": "start_milestone",
+   "wbs": "W1",
+   "calendar": "",
+   "duration": 0,
+   "trade": "General contractor",
+   "percent": 100,
+   "actual_start": "2026-03-02",
+   "actual_finish": "2026-03-02",
+   "baseline": {
+    "start": "2026-03-02",
+    "finish": "2026-03-02",
+    "duration": 0
+   }
+  },
+  {
+   "id": "A1010",
+   "name": "Building permit",
+   "type": "task",
+   "wbs": "W1",
+   "calendar": "",
+   "duration": 20,
+   "trade": "General contractor",
+   "percent": 100,
+   "remaining": 0,
+   "actual_start": "2026-03-02",
+   "actual_finish": "2026-04-01",
+   "baseline": {
+    "start": "2026-03-02",
+    "finish": "2026-03-27",
+    "duration": 20
+   }
+  },
+  {
+   "id": "A1020",
+   "name": "Mobilize and protect existing",
+   "type": "task",
+   "wbs": "W1",
+   "calendar": "",
+   "duration": 2,
+   "trade": "General contractor",
+   "percent": 100,
+   "remaining": 0,
+   "actual_start": "2026-04-02",
+   "actual_finish": "2026-04-03",
+   "csi": "01 50 00",
+   "baseline": {
+    "start": "2026-03-30",
+    "finish": "2026-03-31",
+    "duration": 2
+   }
+  },
+  {
+   "id": "A1100",
+   "name": "Submittals: electrical panels",
+   "type": "task",
+   "wbs": "W2",
+   "calendar": "",
+   "duration": 10,
+   "trade": "Electrical",
+   "percent": 100,
+   "remaining": 0,
+   "actual_start": "2026-03-02",
+   "actual_finish": "2026-03-13",
+   "csi": "26 24 16",
+   "baseline": {
+    "start": "2026-03-02",
+    "finish": "2026-03-13",
+    "duration": 10
+   }
+  },
+  {
+   "id": "A1110",
+   "name": "Fabricate and deliver electrical panels",
+   "type": "task",
+   "wbs": "W2",
+   "calendar": "",
+   "duration": 60,
+   "trade": "Electrical",
+   "percent": 47,
+   "remaining": 32,
+   "actual_start": "2026-03-16",
+   "csi": "26 24 16",
+   "baseline": {
+    "start": "2026-03-16",
+    "finish": "2026-06-08",
+    "duration": 60
+   }
+  },
+  {
+   "id": "A1120",
+   "name": "Submittals: rooftop units",
+   "type": "task",
+   "wbs": "W2",
+   "calendar": "",
+   "duration": 10,
+   "trade": "HVAC",
+   "percent": 100,
+   "remaining": 0,
+   "actual_start": "2026-03-02",
+   "actual_finish": "2026-03-13",
+   "csi": "23 74 00",
+   "baseline": {
+    "start": "2026-03-02",
+    "finish": "2026-03-13",
+    "duration": 10
+   }
+  },
+  {
+   "id": "A1130",
+   "name": "Fabricate and deliver rooftop units",
+   "type": "task",
+   "wbs": "W2",
+   "calendar": "",
+   "duration": 55,
+   "trade": "HVAC",
+   "percent": 64,
+   "remaining": 20,
+   "actual_start": "2026-03-16",
+   "csi": "23 74 00",
+   "baseline": {
+    "start": "2026-03-16",
+    "finish": "2026-06-01",
+    "duration": 55
+   }
+  },
+  {
+   "id": "A1140",
+   "name": "Submittals: doors, frames and hardware",
+   "type": "task",
+   "wbs": "W2",
+   "calendar": "",
+   "duration": 10,
+   "trade": "Doors",
+   "percent": 100,
+   "remaining": 0,
+   "actual_start": "2026-03-02",
+   "actual_finish": "2026-03-18",
+   "csi": "08 71 00",
+   "baseline": {
+    "start": "2026-03-02",
+    "finish": "2026-03-13",
+    "duration": 10
+   }
+  },
+  {
+   "id": "A1150",
+   "name": "Fabricate and deliver doors and hardware",
+   "type": "task",
+   "wbs": "W2",
+   "calendar": "",
+   "duration": 45,
+   "trade": "Doors",
+   "percent": 64,
+   "remaining": 16,
+   "actual_start": "2026-03-19",
+   "csi": "08 71 00",
+   "baseline": {
+    "start": "2026-03-16",
+    "finish": "2026-05-15",
+    "duration": 45
+   }
+  },
+  {
+   "id": "A1160",
+   "name": "Submittals: casework",
+   "type": "task",
+   "wbs": "W2",
+   "calendar": "",
+   "duration": 15,
+   "trade": "Millwork",
+   "percent": 100,
+   "remaining": 0,
+   "actual_start": "2026-03-02",
+   "actual_finish": "2026-03-20",
+   "csi": "06 41 00",
+   "baseline": {
+    "start": "2026-03-02",
+    "finish": "2026-03-20",
+    "duration": 15
+   }
+  },
+  {
+   "id": "A1170",
+   "name": "Fabricate and deliver casework",
+   "type": "task",
+   "wbs": "W2",
+   "calendar": "",
+   "duration": 35,
+   "trade": "Millwork",
+   "percent": 86,
+   "remaining": 5,
+   "actual_start": "2026-03-23",
+   "csi": "06 41 00",
+   "baseline": {
+    "start": "2026-03-23",
+    "finish": "2026-05-08",
+    "duration": 35
+   }
+  },
+  {
+   "id": "A1200",
+   "name": "Selective demolition",
+   "type": "task",
+   "wbs": "W3",
+   "calendar": "",
+   "duration": 8,
+   "trade": "Demolition",
+   "percent": 100,
+   "remaining": 0,
+   "actual_start": "2026-04-06",
+   "actual_finish": "2026-04-16",
+   "csi": "02 41 19",
+   "baseline": {
+    "start": "2026-04-01",
+    "finish": "2026-04-10",
+    "duration": 8
+   }
+  },
+  {
+   "id": "A1210",
+   "name": "Layout walls",
+   "type": "task",
+   "wbs": "W3",
+   "calendar": "",
+   "duration": 2,
+   "trade": "Drywall",
+   "percent": 100,
+   "remaining": 0,
+   "actual_start": "2026-04-17",
+   "actual_finish": "2026-04-20",
+   "csi": "09 22 16",
+   "baseline": {
+    "start": "2026-04-13",
+    "finish": "2026-04-14",
+    "duration": 2
+   }
+  },
+  {
+   "id": "A1300",
+   "name": "Interior framing",
+   "type": "task",
+   "wbs": "W4",
+   "calendar": "",
+   "duration": 10,
+   "trade": "Drywall",
+   "percent": 70,
+   "remaining": 3,
+   "actual_start": "2026-04-21",
+   "csi": "09 22 16",
+   "baseline": {
+    "start": "2026-04-15",
+    "finish": "2026-04-28",
+    "duration": 10
+   }
+  },
+  {
+   "id": "A1310",
+   "name": "Overhead ductwork",
+   "type": "task",
+   "wbs": "W4",
+   "calendar": "",
+   "duration": 12,
+   "trade": "HVAC",
+   "percent": 58,
+   "remaining": 5,
+   "actual_start": "2026-04-21",
+   "csi": "23 31 00",
+   "baseline": {
+    "start": "2026-04-15",
+    "finish": "2026-04-30",
+    "duration": 12
+   }
+  },
+  {
+   "id": "A1320",
+   "name": "Overhead sprinkler mains and branches",
+   "type": "task",
+   "wbs": "W4",
+   "calendar": "",
+   "duration": 8,
+   "trade": "Fire protection",
+   "percent": 25,
+   "remaining": 6,
+   "actual_start": "2026-04-28",
+   "csi": "21 13 13",
+   "baseline": {
+    "start": "2026-04-21",
+    "finish": "2026-04-30",
+    "duration": 8
+   }
+  },
+  {
+   "id": "A1330",
+   "name": "Overhead electrical and data",
+   "type": "task",
+   "wbs": "W4",
+   "calendar": "",
+   "duration": 10,
+   "trade": "Electrical",
+   "percent": 0,
+   "csi": "26 05 33",
+   "baseline": {
+    "start": "2026-04-22",
+    "finish": "2026-05-05",
+    "duration": 10
+   }
+  },
+  {
+   "id": "A1340",
+   "name": "In-wall plumbing rough-in",
+   "type": "task",
+   "wbs": "W4",
+   "calendar": "",
+   "duration": 6,
+   "trade": "Plumbing",
+   "percent": 0,
+   "csi": "22 11 00",
+   "baseline": {
+    "start": "2026-04-29",
+    "finish": "2026-05-06",
+    "duration": 6
+   }
+  },
+  {
+   "id": "A1350",
+   "name": "In-wall electrical rough-in",
+   "type": "task",
+   "wbs": "W4",
+   "calendar": "",
+   "duration": 8,
+   "trade": "Electrical",
+   "percent": 0,
+   "csi": "26 05 33",
+   "baseline": {
+    "start": "2026-04-29",
+    "finish": "2026-05-08",
+    "duration": 8
+   }
+  },
+  {
+   "id": "A1360",
+   "name": "In-wall rough-in inspection",
+   "type": "task",
+   "wbs": "W4",
+   "calendar": "",
+   "duration": 2,
+   "trade": "General contractor",
+   "percent": 0,
+   "baseline": {
+    "start": "2026-05-11",
+    "finish": "2026-05-12",
+    "duration": 2
+   }
+  },
+  {
+   "id": "A1370",
+   "name": "Above-ceiling inspection",
+   "type": "task",
+   "wbs": "W4",
+   "calendar": "",
+   "duration": 2,
+   "trade": "General contractor",
+   "percent": 0,
+   "baseline": {
+    "start": "2026-05-06",
+    "finish": "2026-05-07",
+    "duration": 2
+   }
+  },
+  {
+   "id": "A1400",
+   "name": "Insulate walls",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 3,
+   "trade": "Drywall",
+   "percent": 0,
+   "csi": "07 21 00",
+   "baseline": {
+    "start": "2026-05-13",
+    "finish": "2026-05-15",
+    "duration": 3
+   }
+  },
+  {
+   "id": "A1410",
+   "name": "Hang drywall",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 8,
+   "trade": "Drywall",
+   "percent": 0,
+   "csi": "09 29 00",
+   "baseline": {
+    "start": "2026-05-18",
+    "finish": "2026-05-28",
+    "duration": 8
+   }
+  },
+  {
+   "id": "A1420",
+   "name": "Tape and finish drywall",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 8,
+   "trade": "Drywall",
+   "percent": 0,
+   "csi": "09 29 00",
+   "baseline": {
+    "start": "2026-05-29",
+    "finish": "2026-06-09",
+    "duration": 8
+   }
+  },
+  {
+   "id": "A1430",
+   "name": "Prime and first coat paint",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 5,
+   "trade": "Painting",
+   "percent": 0,
+   "csi": "09 91 23",
+   "baseline": {
+    "start": "2026-06-10",
+    "finish": "2026-06-16",
+    "duration": 5
+   }
+  },
+  {
+   "id": "A1440",
+   "name": "Install ceiling grid",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 5,
+   "trade": "Ceilings",
+   "percent": 0,
+   "csi": "09 51 00",
+   "baseline": {
+    "start": "2026-06-17",
+    "finish": "2026-06-24",
+    "duration": 5
+   }
+  },
+  {
+   "id": "A1450",
+   "name": "Install lights, diffusers and heads in grid",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 6,
+   "trade": "Electrical",
+   "percent": 0,
+   "csi": "26 51 00",
+   "baseline": {
+    "start": "2026-06-25",
+    "finish": "2026-07-02",
+    "duration": 6
+   }
+  },
+  {
+   "id": "A1460",
+   "name": "Install ceiling tile",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 4,
+   "trade": "Ceilings",
+   "percent": 0,
+   "csi": "09 51 13",
+   "baseline": {
+    "start": "2026-07-06",
+    "finish": "2026-07-09",
+    "duration": 4
+   }
+  },
+  {
+   "id": "A1470",
+   "name": "Install casework",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 6,
+   "trade": "Millwork",
+   "percent": 0,
+   "csi": "06 41 00",
+   "baseline": {
+    "start": "2026-06-17",
+    "finish": "2026-06-25",
+    "duration": 6
+   }
+  },
+  {
+   "id": "A1480",
+   "name": "Install flooring",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 7,
+   "trade": "Flooring",
+   "percent": 0,
+   "csi": "09 65 00",
+   "baseline": {
+    "start": "2026-07-10",
+    "finish": "2026-07-20",
+    "duration": 7
+   }
+  },
+  {
+   "id": "A1490",
+   "name": "Install doors and hardware",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 4,
+   "trade": "Doors",
+   "percent": 0,
+   "csi": "08 71 00",
+   "baseline": {
+    "start": "2026-06-17",
+    "finish": "2026-06-23",
+    "duration": 4
+   }
+  },
+  {
+   "id": "A1500",
+   "name": "Final paint",
+   "type": "task",
+   "wbs": "W5",
+   "calendar": "",
+   "duration": 4,
+   "trade": "Painting",
+   "percent": 0,
+   "csi": "09 91 23",
+   "baseline": {
+    "start": "2026-07-21",
+    "finish": "2026-07-24",
+    "duration": 4
+   }
+  },
+  {
+   "id": "A1600",
+   "name": "Install electrical panels",
+   "type": "task",
+   "wbs": "W6",
+   "calendar": "",
+   "duration": 4,
+   "trade": "Electrical",
+   "percent": 0,
+   "csi": "26 24 16",
+   "baseline": {
+    "start": "2026-06-09",
+    "finish": "2026-06-12",
+    "duration": 4
+   }
+  },
+  {
+   "id": "A1610",
+   "name": "Energize permanent power",
+   "type": "task",
+   "wbs": "W6",
+   "calendar": "",
+   "duration": 2,
+   "trade": "Electrical",
+   "percent": 0,
+   "csi": "26 24 16",
+   "baseline": {
+    "start": "2026-06-15",
+    "finish": "2026-06-16",
+    "duration": 2
+   }
+  },
+  {
+   "id": "A1620",
+   "name": "Set rooftop units",
+   "type": "task",
+   "wbs": "W6",
+   "calendar": "",
+   "duration": 3,
+   "trade": "HVAC",
+   "percent": 0,
+   "csi": "23 74 00",
+   "baseline": {
+    "start": "2026-06-02",
+    "finish": "2026-06-04",
+    "duration": 3
+   }
+  },
+  {
+   "id": "A1630",
+   "name": "HVAC start-up",
+   "type": "task",
+   "wbs": "W6",
+   "calendar": "",
+   "duration": 3,
+   "trade": "HVAC",
+   "percent": 0,
+   "csi": "23 08 00",
+   "baseline": {
+    "start": "2026-07-06",
+    "finish": "2026-07-08",
+    "duration": 3
+   }
+  },
+  {
+   "id": "A1640",
+   "name": "Test and balance",
+   "type": "task",
+   "wbs": "W6",
+   "calendar": "",
+   "duration": 4,
+   "trade": "HVAC",
+   "percent": 0,
+   "csi": "23 05 93",
+   "baseline": {
+    "start": "2026-07-10",
+    "finish": "2026-07-15",
+    "duration": 4
+   }
+  },
+  {
+   "id": "A1650",
+   "name": "Fire alarm and sprinkler test",
+   "type": "task",
+   "wbs": "W6",
+   "calendar": "",
+   "duration": 2,
+   "trade": "Fire protection",
+   "percent": 0,
+   "csi": "21 08 00",
+   "baseline": {
+    "start": "2026-07-06",
+    "finish": "2026-07-07",
+    "duration": 2
+   }
+  },
+  {
+   "id": "A1700",
+   "name": "Final building inspection",
+   "type": "task",
+   "wbs": "W7",
+   "calendar": "",
+   "duration": 3,
+   "trade": "General contractor",
+   "percent": 0,
+   "baseline": {
+    "start": "2026-07-27",
+    "finish": "2026-07-29",
+    "duration": 3
+   }
+  },
+  {
+   "id": "A1710",
+   "name": "Punch list",
+   "type": "task",
+   "wbs": "W7",
+   "calendar": "",
+   "duration": 7,
+   "trade": "General contractor",
+   "percent": 0,
+   "csi": "01 77 00",
+   "baseline": {
+    "start": "2026-07-27",
+    "finish": "2026-08-04",
+    "duration": 7
+   }
+  },
+  {
+   "id": "A1720",
+   "name": "Certificate of occupancy",
+   "type": "finish_milestone",
+   "wbs": "W7",
+   "calendar": "",
+   "duration": 0,
+   "trade": "General contractor",
+   "percent": 0,
+   "baseline": {
+    "start": "2026-07-29",
+    "finish": "2026-07-29",
+    "duration": 0
+   }
+  },
+  {
+   "id": "A1730",
+   "name": "Substantial completion",
+   "type": "finish_milestone",
+   "wbs": "W7",
+   "calendar": "",
+   "duration": 0,
+   "trade": "General contractor",
+   "percent": 0,
+   "csi": "01 77 00",
+   "baseline": {
+    "start": "2026-08-04",
+    "finish": "2026-08-04",
+    "duration": 0
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": "A1000",
+   "to": "A1010",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1010",
+   "to": "A1020",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1000",
+   "to": "A1100",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1100",
+   "to": "A1110",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1000",
+   "to": "A1120",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1120",
+   "to": "A1130",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1000",
+   "to": "A1140",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1140",
+   "to": "A1150",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1000",
+   "to": "A1160",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1160",
+   "to": "A1170",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1020",
+   "to": "A1200",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1200",
+   "to": "A1210",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1210",
+   "to": "A1300",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1210",
+   "to": "A1310",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1310",
+   "to": "A1320",
+   "type": "SS",
+   "lag": 4
+  },
+  {
+   "from": "A1310",
+   "to": "A1330",
+   "type": "SS",
+   "lag": 5
+  },
+  {
+   "from": "A1300",
+   "to": "A1340",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1300",
+   "to": "A1350",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1340",
+   "to": "A1360",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1350",
+   "to": "A1360",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1310",
+   "to": "A1370",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1320",
+   "to": "A1370",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1330",
+   "to": "A1370",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1360",
+   "to": "A1400",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1400",
+   "to": "A1410",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1410",
+   "to": "A1420",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1420",
+   "to": "A1430",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1430",
+   "to": "A1440",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1440",
+   "to": "A1450",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1370",
+   "to": "A1450",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1450",
+   "to": "A1460",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1430",
+   "to": "A1470",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1170",
+   "to": "A1470",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1460",
+   "to": "A1480",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1470",
+   "to": "A1480",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1430",
+   "to": "A1490",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1150",
+   "to": "A1490",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1480",
+   "to": "A1500",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1490",
+   "to": "A1500",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1110",
+   "to": "A1600",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1350",
+   "to": "A1600",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1600",
+   "to": "A1610",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1130",
+   "to": "A1620",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1310",
+   "to": "A1620",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1620",
+   "to": "A1630",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1610",
+   "to": "A1630",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1450",
+   "to": "A1630",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1630",
+   "to": "A1640",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1460",
+   "to": "A1640",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1450",
+   "to": "A1650",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1610",
+   "to": "A1650",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1640",
+   "to": "A1700",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1650",
+   "to": "A1700",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1500",
+   "to": "A1700",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1500",
+   "to": "A1710",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1640",
+   "to": "A1710",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1700",
+   "to": "A1720",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1720",
+   "to": "A1730",
+   "type": "FS",
+   "lag": 0
+  },
+  {
+   "from": "A1710",
+   "to": "A1730",
+   "type": "FS",
+   "lag": 0
+  }
+ ],
+ "history": [],
+ "weekly": [
+  {
+   "week": "2026-04-20",
+   "items": [
+    {
+     "id": "A1210",
+     "name": "Layout walls",
+     "trade": "Drywall",
+     "done": true,
+     "reason": ""
+    },
+    {
+     "id": "A1300",
+     "name": "Interior framing",
+     "trade": "Drywall",
+     "done": true,
+     "reason": ""
+    },
+    {
+     "id": "A1310",
+     "name": "Overhead ductwork",
+     "trade": "HVAC",
+     "done": true,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "week": "2026-04-27",
+   "items": [
+    {
+     "id": "A1300",
+     "name": "Interior framing",
+     "trade": "Drywall",
+     "done": false,
+     "reason": "Labor"
+    },
+    {
+     "id": "A1310",
+     "name": "Overhead ductwork",
+     "trade": "HVAC",
+     "done": false,
+     "reason": "Materials"
+    },
+    {
+     "id": "A1320",
+     "name": "Overhead sprinkler mains and branches",
+     "trade": "Fire protection",
+     "done": true,
+     "reason": ""
+    },
+    {
+     "id": "A1170",
+     "name": "Fabricate and deliver casework",
+     "trade": "Millwork",
+     "done": true,
+     "reason": ""
+    }
+   ]
+  }
+ ],
+ "roadblocks": [
+  {
+   "id": "R1",
+   "activity": "A1350",
+   "what": "Panel schedule RFI not answered",
+   "owner": "Engineer",
+   "needed_by": "2026-05-06",
+   "raised": "2026-05-04",
+   "cleared": ""
+  },
+  {
+   "id": "R2",
+   "activity": "A1360",
+   "what": "Inspection not booked",
+   "owner": "Superintendent",
+   "needed_by": "2026-05-19",
+   "raised": "2026-05-04",
+   "cleared": ""
+  }
+ ],
+ "updates": [
+  {
+   "name": "Contract baseline",
+   "project": {
+    "format": "openschedule",
+    "version": 1,
+    "project": {
+     "id": "RC-104",
+     "name": "Riverside Clinic fit-out",
+     "start": "2026-03-02",
+     "data_date": "2026-03-02",
+     "must_finish": "2026-08-07",
+     "default_calendar": "5day",
+     "progress": "retained",
+     "lag_calendar": "predecessor",
+     "critical": "float",
+     "critical_float": 0
+    },
+    "calendars": [
+     {
+      "id": "5day",
+      "name": "5-day week, 8 hours",
+      "hours_per_day": 8,
+      "week": {
+       "sun": [],
+       "mon": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "tue": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "wed": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "thu": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "fri": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "sat": []
+      },
+      "holidays": [
+       {
+        "date": "2026-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2026-01-19",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2026-02-16",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2026-05-25",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2026-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2026-07-03",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2026-09-07",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2026-10-12",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2026-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2026-11-26",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2026-12-25",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2027-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2027-01-18",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2027-02-15",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2027-05-31",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2027-06-18",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2027-07-05",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2027-09-06",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2027-10-11",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2027-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2027-11-25",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2027-12-24",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2027-12-31",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2028-01-17",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2028-02-21",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2028-05-29",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2028-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2028-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2028-09-04",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2028-10-09",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2028-11-10",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2028-11-23",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2028-12-25",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2029-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2029-01-15",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2029-02-19",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2029-05-28",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2029-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2029-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2029-09-03",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2029-10-08",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2029-11-12",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2029-11-22",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2029-12-25",
+        "name": "Christmas Day"
+       }
+      ],
+      "exceptions": []
+     },
+     {
+      "id": "6day",
+      "name": "6-day week, 8 hours",
+      "hours_per_day": 8,
+      "week": {
+       "sun": [],
+       "mon": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "tue": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "wed": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "thu": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "fri": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "sat": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ]
+      },
+      "holidays": [
+       {
+        "date": "2026-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2026-01-19",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2026-02-16",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2026-05-25",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2026-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2026-07-03",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2026-09-07",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2026-10-12",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2026-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2026-11-26",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2026-12-25",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2027-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2027-01-18",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2027-02-15",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2027-05-31",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2027-06-18",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2027-07-05",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2027-09-06",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2027-10-11",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2027-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2027-11-25",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2027-12-24",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2027-12-31",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2028-01-17",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2028-02-21",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2028-05-29",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2028-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2028-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2028-09-04",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2028-10-09",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2028-11-10",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2028-11-23",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2028-12-25",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2029-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2029-01-15",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2029-02-19",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2029-05-28",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2029-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2029-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2029-09-03",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2029-10-08",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2029-11-12",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2029-11-22",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2029-12-25",
+        "name": "Christmas Day"
+       }
+      ],
+      "exceptions": []
+     },
+     {
+      "id": "7day",
+      "name": "7 days, 24 hours (curing, drying)",
+      "hours_per_day": 24,
+      "week": {
+       "sun": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "mon": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "tue": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "wed": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "thu": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "fri": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "sat": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ]
+      },
+      "holidays": [],
+      "exceptions": []
+     }
+    ],
+    "wbs": [
+     {
+      "id": "W1",
+      "parent": "",
+      "name": "Preconstruction"
+     },
+     {
+      "id": "W2",
+      "parent": "",
+      "name": "Procurement"
+     },
+     {
+      "id": "W3",
+      "parent": "",
+      "name": "Demolition and layout"
+     },
+     {
+      "id": "W4",
+      "parent": "",
+      "name": "Rough-in"
+     },
+     {
+      "id": "W5",
+      "parent": "",
+      "name": "Finishes"
+     },
+     {
+      "id": "W6",
+      "parent": "",
+      "name": "Building systems"
+     },
+     {
+      "id": "W7",
+      "parent": "",
+      "name": "Closeout"
+     }
+    ],
+    "activities": [
+     {
+      "id": "A1000",
+      "name": "Notice to proceed",
+      "type": "start_milestone",
+      "wbs": "W1",
+      "calendar": "",
+      "duration": 0,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-02",
+       "duration": 0
+      }
+     },
+     {
+      "id": "A1010",
+      "name": "Building permit",
+      "type": "task",
+      "wbs": "W1",
+      "calendar": "",
+      "duration": 20,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-27",
+       "duration": 20
+      }
+     },
+     {
+      "id": "A1020",
+      "name": "Mobilize and protect existing",
+      "type": "task",
+      "wbs": "W1",
+      "calendar": "",
+      "duration": 2,
+      "trade": "General contractor",
+      "percent": 0,
+      "csi": "01 50 00",
+      "baseline": {
+       "start": "2026-03-30",
+       "finish": "2026-03-31",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1100",
+      "name": "Submittals: electrical panels",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 10,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 24 16",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-13",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1110",
+      "name": "Fabricate and deliver electrical panels",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 60,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 24 16",
+      "baseline": {
+       "start": "2026-03-16",
+       "finish": "2026-06-08",
+       "duration": 60
+      }
+     },
+     {
+      "id": "A1120",
+      "name": "Submittals: rooftop units",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 10,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 74 00",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-13",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1130",
+      "name": "Fabricate and deliver rooftop units",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 55,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 74 00",
+      "baseline": {
+       "start": "2026-03-16",
+       "finish": "2026-06-01",
+       "duration": 55
+      }
+     },
+     {
+      "id": "A1140",
+      "name": "Submittals: doors, frames and hardware",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 10,
+      "trade": "Doors",
+      "percent": 0,
+      "csi": "08 71 00",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-13",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1150",
+      "name": "Fabricate and deliver doors and hardware",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 45,
+      "trade": "Doors",
+      "percent": 0,
+      "csi": "08 71 00",
+      "baseline": {
+       "start": "2026-03-16",
+       "finish": "2026-05-15",
+       "duration": 45
+      }
+     },
+     {
+      "id": "A1160",
+      "name": "Submittals: casework",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 15,
+      "trade": "Millwork",
+      "percent": 0,
+      "csi": "06 41 00",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-20",
+       "duration": 15
+      }
+     },
+     {
+      "id": "A1170",
+      "name": "Fabricate and deliver casework",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 35,
+      "trade": "Millwork",
+      "percent": 0,
+      "csi": "06 41 00",
+      "baseline": {
+       "start": "2026-03-23",
+       "finish": "2026-05-08",
+       "duration": 35
+      }
+     },
+     {
+      "id": "A1200",
+      "name": "Selective demolition",
+      "type": "task",
+      "wbs": "W3",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Demolition",
+      "percent": 0,
+      "csi": "02 41 19",
+      "baseline": {
+       "start": "2026-04-01",
+       "finish": "2026-04-10",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1210",
+      "name": "Layout walls",
+      "type": "task",
+      "wbs": "W3",
+      "calendar": "",
+      "duration": 2,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "09 22 16",
+      "baseline": {
+       "start": "2026-04-13",
+       "finish": "2026-04-14",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1300",
+      "name": "Interior framing",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 10,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "09 22 16",
+      "baseline": {
+       "start": "2026-04-15",
+       "finish": "2026-04-28",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1310",
+      "name": "Overhead ductwork",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 12,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 31 00",
+      "baseline": {
+       "start": "2026-04-15",
+       "finish": "2026-04-30",
+       "duration": 12
+      }
+     },
+     {
+      "id": "A1320",
+      "name": "Overhead sprinkler mains and branches",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Fire protection",
+      "percent": 0,
+      "csi": "21 13 13",
+      "baseline": {
+       "start": "2026-04-21",
+       "finish": "2026-04-30",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1330",
+      "name": "Overhead electrical and data",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 10,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 05 33",
+      "baseline": {
+       "start": "2026-04-22",
+       "finish": "2026-05-05",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1340",
+      "name": "In-wall plumbing rough-in",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 6,
+      "trade": "Plumbing",
+      "percent": 0,
+      "csi": "22 11 00",
+      "baseline": {
+       "start": "2026-04-29",
+       "finish": "2026-05-06",
+       "duration": 6
+      }
+     },
+     {
+      "id": "A1350",
+      "name": "In-wall electrical rough-in",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 05 33",
+      "baseline": {
+       "start": "2026-04-29",
+       "finish": "2026-05-08",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1360",
+      "name": "In-wall rough-in inspection",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 2,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-05-11",
+       "finish": "2026-05-12",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1370",
+      "name": "Above-ceiling inspection",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 2,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-05-06",
+       "finish": "2026-05-07",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1400",
+      "name": "Insulate walls",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 3,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "07 21 00",
+      "baseline": {
+       "start": "2026-05-13",
+       "finish": "2026-05-15",
+       "duration": 3
+      }
+     },
+     {
+      "id": "A1410",
+      "name": "Hang drywall",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "09 29 00",
+      "baseline": {
+       "start": "2026-05-18",
+       "finish": "2026-05-28",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1420",
+      "name": "Tape and finish drywall",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "09 29 00",
+      "baseline": {
+       "start": "2026-05-29",
+       "finish": "2026-06-09",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1430",
+      "name": "Prime and first coat paint",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 5,
+      "trade": "Painting",
+      "percent": 0,
+      "csi": "09 91 23",
+      "baseline": {
+       "start": "2026-06-10",
+       "finish": "2026-06-16",
+       "duration": 5
+      }
+     },
+     {
+      "id": "A1440",
+      "name": "Install ceiling grid",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 5,
+      "trade": "Ceilings",
+      "percent": 0,
+      "csi": "09 51 00",
+      "baseline": {
+       "start": "2026-06-17",
+       "finish": "2026-06-24",
+       "duration": 5
+      }
+     },
+     {
+      "id": "A1450",
+      "name": "Install lights, diffusers and heads in grid",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 6,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 51 00",
+      "baseline": {
+       "start": "2026-06-25",
+       "finish": "2026-07-02",
+       "duration": 6
+      }
+     },
+     {
+      "id": "A1460",
+      "name": "Install ceiling tile",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 4,
+      "trade": "Ceilings",
+      "percent": 0,
+      "csi": "09 51 13",
+      "baseline": {
+       "start": "2026-07-06",
+       "finish": "2026-07-09",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1470",
+      "name": "Install casework",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 6,
+      "trade": "Millwork",
+      "percent": 0,
+      "csi": "06 41 00",
+      "baseline": {
+       "start": "2026-06-17",
+       "finish": "2026-06-25",
+       "duration": 6
+      }
+     },
+     {
+      "id": "A1480",
+      "name": "Install flooring",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 7,
+      "trade": "Flooring",
+      "percent": 0,
+      "csi": "09 65 00",
+      "baseline": {
+       "start": "2026-07-10",
+       "finish": "2026-07-20",
+       "duration": 7
+      }
+     },
+     {
+      "id": "A1490",
+      "name": "Install doors and hardware",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 4,
+      "trade": "Doors",
+      "percent": 0,
+      "csi": "08 71 00",
+      "baseline": {
+       "start": "2026-06-17",
+       "finish": "2026-06-23",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1500",
+      "name": "Final paint",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 4,
+      "trade": "Painting",
+      "percent": 0,
+      "csi": "09 91 23",
+      "baseline": {
+       "start": "2026-07-21",
+       "finish": "2026-07-24",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1600",
+      "name": "Install electrical panels",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 4,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 24 16",
+      "baseline": {
+       "start": "2026-06-09",
+       "finish": "2026-06-12",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1610",
+      "name": "Energize permanent power",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 2,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 24 16",
+      "baseline": {
+       "start": "2026-06-15",
+       "finish": "2026-06-16",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1620",
+      "name": "Set rooftop units",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 3,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 74 00",
+      "baseline": {
+       "start": "2026-06-02",
+       "finish": "2026-06-04",
+       "duration": 3
+      }
+     },
+     {
+      "id": "A1630",
+      "name": "HVAC start-up",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 3,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 08 00",
+      "baseline": {
+       "start": "2026-07-06",
+       "finish": "2026-07-08",
+       "duration": 3
+      }
+     },
+     {
+      "id": "A1640",
+      "name": "Test and balance",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 4,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 05 93",
+      "baseline": {
+       "start": "2026-07-10",
+       "finish": "2026-07-15",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1650",
+      "name": "Fire alarm and sprinkler test",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 2,
+      "trade": "Fire protection",
+      "percent": 0,
+      "csi": "21 08 00",
+      "baseline": {
+       "start": "2026-07-06",
+       "finish": "2026-07-07",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1700",
+      "name": "Final building inspection",
+      "type": "task",
+      "wbs": "W7",
+      "calendar": "",
+      "duration": 3,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-07-27",
+       "finish": "2026-07-29",
+       "duration": 3
+      }
+     },
+     {
+      "id": "A1710",
+      "name": "Punch list",
+      "type": "task",
+      "wbs": "W7",
+      "calendar": "",
+      "duration": 7,
+      "trade": "General contractor",
+      "percent": 0,
+      "csi": "01 77 00",
+      "baseline": {
+       "start": "2026-07-27",
+       "finish": "2026-08-04",
+       "duration": 7
+      }
+     },
+     {
+      "id": "A1720",
+      "name": "Certificate of occupancy",
+      "type": "finish_milestone",
+      "wbs": "W7",
+      "calendar": "",
+      "duration": 0,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-07-29",
+       "finish": "2026-07-29",
+       "duration": 0
+      }
+     },
+     {
+      "id": "A1730",
+      "name": "Substantial completion",
+      "type": "finish_milestone",
+      "wbs": "W7",
+      "calendar": "",
+      "duration": 0,
+      "trade": "General contractor",
+      "percent": 0,
+      "csi": "01 77 00",
+      "baseline": {
+       "start": "2026-08-04",
+       "finish": "2026-08-04",
+       "duration": 0
+      }
+     }
+    ],
+    "links": [
+     {
+      "from": "A1000",
+      "to": "A1010",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1010",
+      "to": "A1020",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1000",
+      "to": "A1100",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1100",
+      "to": "A1110",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1000",
+      "to": "A1120",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1120",
+      "to": "A1130",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1000",
+      "to": "A1140",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1140",
+      "to": "A1150",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1000",
+      "to": "A1160",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1160",
+      "to": "A1170",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1020",
+      "to": "A1200",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1200",
+      "to": "A1210",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1210",
+      "to": "A1300",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1210",
+      "to": "A1310",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1310",
+      "to": "A1320",
+      "type": "SS",
+      "lag": 4
+     },
+     {
+      "from": "A1310",
+      "to": "A1330",
+      "type": "SS",
+      "lag": 5
+     },
+     {
+      "from": "A1300",
+      "to": "A1340",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1300",
+      "to": "A1350",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1340",
+      "to": "A1360",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1350",
+      "to": "A1360",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1310",
+      "to": "A1370",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1320",
+      "to": "A1370",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1330",
+      "to": "A1370",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1360",
+      "to": "A1400",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1400",
+      "to": "A1410",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1410",
+      "to": "A1420",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1420",
+      "to": "A1430",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1430",
+      "to": "A1440",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1440",
+      "to": "A1450",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1370",
+      "to": "A1450",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1450",
+      "to": "A1460",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1430",
+      "to": "A1470",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1170",
+      "to": "A1470",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1460",
+      "to": "A1480",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1470",
+      "to": "A1480",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1430",
+      "to": "A1490",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1150",
+      "to": "A1490",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1480",
+      "to": "A1500",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1490",
+      "to": "A1500",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1110",
+      "to": "A1600",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1350",
+      "to": "A1600",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1600",
+      "to": "A1610",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1130",
+      "to": "A1620",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1310",
+      "to": "A1620",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1620",
+      "to": "A1630",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1610",
+      "to": "A1630",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1450",
+      "to": "A1630",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1630",
+      "to": "A1640",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1460",
+      "to": "A1640",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1450",
+      "to": "A1650",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1610",
+      "to": "A1650",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1640",
+      "to": "A1700",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1650",
+      "to": "A1700",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1500",
+      "to": "A1700",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1500",
+      "to": "A1710",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1640",
+      "to": "A1710",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1700",
+      "to": "A1720",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1720",
+      "to": "A1730",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1710",
+      "to": "A1730",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "history": [],
+    "baseline_info": {
+     "name": "Contract baseline",
+     "date": "2026-03-02",
+     "finish": "2026-08-04"
+    },
+    "weekly": [],
+    "roadblocks": []
+   }
+  },
+  {
+   "name": "April update",
+   "project": {
+    "format": "openschedule",
+    "version": 1,
+    "project": {
+     "id": "RC-104",
+     "name": "Riverside Clinic fit-out",
+     "start": "2026-03-02",
+     "data_date": "2026-04-06",
+     "must_finish": "2026-08-07",
+     "default_calendar": "5day",
+     "progress": "retained",
+     "lag_calendar": "predecessor",
+     "critical": "float",
+     "critical_float": 0
+    },
+    "calendars": [
+     {
+      "id": "5day",
+      "name": "5-day week, 8 hours",
+      "hours_per_day": 8,
+      "week": {
+       "sun": [],
+       "mon": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "tue": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "wed": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "thu": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "fri": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "sat": []
+      },
+      "holidays": [
+       {
+        "date": "2026-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2026-01-19",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2026-02-16",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2026-05-25",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2026-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2026-07-03",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2026-09-07",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2026-10-12",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2026-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2026-11-26",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2026-12-25",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2027-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2027-01-18",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2027-02-15",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2027-05-31",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2027-06-18",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2027-07-05",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2027-09-06",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2027-10-11",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2027-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2027-11-25",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2027-12-24",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2027-12-31",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2028-01-17",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2028-02-21",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2028-05-29",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2028-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2028-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2028-09-04",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2028-10-09",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2028-11-10",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2028-11-23",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2028-12-25",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2029-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2029-01-15",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2029-02-19",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2029-05-28",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2029-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2029-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2029-09-03",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2029-10-08",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2029-11-12",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2029-11-22",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2029-12-25",
+        "name": "Christmas Day"
+       }
+      ],
+      "exceptions": []
+     },
+     {
+      "id": "6day",
+      "name": "6-day week, 8 hours",
+      "hours_per_day": 8,
+      "week": {
+       "sun": [],
+       "mon": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "tue": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "wed": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "thu": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "fri": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ],
+       "sat": [
+        [
+         "08:00",
+         "12:00"
+        ],
+        [
+         "13:00",
+         "17:00"
+        ]
+       ]
+      },
+      "holidays": [
+       {
+        "date": "2026-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2026-01-19",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2026-02-16",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2026-05-25",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2026-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2026-07-03",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2026-09-07",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2026-10-12",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2026-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2026-11-26",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2026-12-25",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2027-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2027-01-18",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2027-02-15",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2027-05-31",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2027-06-18",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2027-07-05",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2027-09-06",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2027-10-11",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2027-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2027-11-25",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2027-12-24",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2027-12-31",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2028-01-17",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2028-02-21",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2028-05-29",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2028-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2028-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2028-09-04",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2028-10-09",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2028-11-10",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2028-11-23",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2028-12-25",
+        "name": "Christmas Day"
+       },
+       {
+        "date": "2029-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2029-01-15",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2029-02-19",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2029-05-28",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2029-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2029-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2029-09-03",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2029-10-08",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2029-11-12",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2029-11-22",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2029-12-25",
+        "name": "Christmas Day"
+       }
+      ],
+      "exceptions": []
+     },
+     {
+      "id": "7day",
+      "name": "7 days, 24 hours (curing, drying)",
+      "hours_per_day": 24,
+      "week": {
+       "sun": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "mon": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "tue": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "wed": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "thu": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "fri": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ],
+       "sat": [
+        [
+         "00:00",
+         "24:00"
+        ]
+       ]
+      },
+      "holidays": [],
+      "exceptions": []
+     }
+    ],
+    "wbs": [
+     {
+      "id": "W1",
+      "parent": "",
+      "name": "Preconstruction"
+     },
+     {
+      "id": "W2",
+      "parent": "",
+      "name": "Procurement"
+     },
+     {
+      "id": "W3",
+      "parent": "",
+      "name": "Demolition and layout"
+     },
+     {
+      "id": "W4",
+      "parent": "",
+      "name": "Rough-in"
+     },
+     {
+      "id": "W5",
+      "parent": "",
+      "name": "Finishes"
+     },
+     {
+      "id": "W6",
+      "parent": "",
+      "name": "Building systems"
+     },
+     {
+      "id": "W7",
+      "parent": "",
+      "name": "Closeout"
+     }
+    ],
+    "activities": [
+     {
+      "id": "A1000",
+      "name": "Notice to proceed",
+      "type": "start_milestone",
+      "wbs": "W1",
+      "calendar": "",
+      "duration": 0,
+      "trade": "General contractor",
+      "percent": 100,
+      "actual_start": "2026-03-02",
+      "actual_finish": "2026-03-02",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-02",
+       "duration": 0
+      }
+     },
+     {
+      "id": "A1010",
+      "name": "Building permit",
+      "type": "task",
+      "wbs": "W1",
+      "calendar": "",
+      "duration": 20,
+      "trade": "General contractor",
+      "percent": 100,
+      "remaining": 0,
+      "actual_start": "2026-03-02",
+      "actual_finish": "2026-04-01",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-27",
+       "duration": 20
+      }
+     },
+     {
+      "id": "A1020",
+      "name": "Mobilize and protect existing",
+      "type": "task",
+      "wbs": "W1",
+      "calendar": "",
+      "duration": 2,
+      "trade": "General contractor",
+      "percent": 100,
+      "remaining": 0,
+      "actual_start": "2026-04-02",
+      "actual_finish": "2026-04-03",
+      "csi": "01 50 00",
+      "baseline": {
+       "start": "2026-03-30",
+       "finish": "2026-03-31",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1100",
+      "name": "Submittals: electrical panels",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 10,
+      "trade": "Electrical",
+      "percent": 100,
+      "remaining": 0,
+      "actual_start": "2026-03-02",
+      "actual_finish": "2026-03-13",
+      "csi": "26 24 16",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-13",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1110",
+      "name": "Fabricate and deliver electrical panels",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 60,
+      "trade": "Electrical",
+      "percent": 25,
+      "remaining": 45,
+      "actual_start": "2026-03-16",
+      "csi": "26 24 16",
+      "baseline": {
+       "start": "2026-03-16",
+       "finish": "2026-06-08",
+       "duration": 60
+      }
+     },
+     {
+      "id": "A1120",
+      "name": "Submittals: rooftop units",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 10,
+      "trade": "HVAC",
+      "percent": 100,
+      "remaining": 0,
+      "actual_start": "2026-03-02",
+      "actual_finish": "2026-03-13",
+      "csi": "23 74 00",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-13",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1130",
+      "name": "Fabricate and deliver rooftop units",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 55,
+      "trade": "HVAC",
+      "percent": 27,
+      "remaining": 40,
+      "actual_start": "2026-03-16",
+      "csi": "23 74 00",
+      "baseline": {
+       "start": "2026-03-16",
+       "finish": "2026-06-01",
+       "duration": 55
+      }
+     },
+     {
+      "id": "A1140",
+      "name": "Submittals: doors, frames and hardware",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 10,
+      "trade": "Doors",
+      "percent": 100,
+      "remaining": 0,
+      "actual_start": "2026-03-02",
+      "actual_finish": "2026-03-18",
+      "csi": "08 71 00",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-13",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1150",
+      "name": "Fabricate and deliver doors and hardware",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 45,
+      "trade": "Doors",
+      "percent": 27,
+      "remaining": 33,
+      "actual_start": "2026-03-19",
+      "csi": "08 71 00",
+      "baseline": {
+       "start": "2026-03-16",
+       "finish": "2026-05-15",
+       "duration": 45
+      }
+     },
+     {
+      "id": "A1160",
+      "name": "Submittals: casework",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 15,
+      "trade": "Millwork",
+      "percent": 100,
+      "remaining": 0,
+      "actual_start": "2026-03-02",
+      "actual_finish": "2026-03-20",
+      "csi": "06 41 00",
+      "baseline": {
+       "start": "2026-03-02",
+       "finish": "2026-03-20",
+       "duration": 15
+      }
+     },
+     {
+      "id": "A1170",
+      "name": "Fabricate and deliver casework",
+      "type": "task",
+      "wbs": "W2",
+      "calendar": "",
+      "duration": 35,
+      "trade": "Millwork",
+      "percent": 29,
+      "remaining": 25,
+      "actual_start": "2026-03-23",
+      "csi": "06 41 00",
+      "baseline": {
+       "start": "2026-03-23",
+       "finish": "2026-05-08",
+       "duration": 35
+      }
+     },
+     {
+      "id": "A1200",
+      "name": "Selective demolition",
+      "type": "task",
+      "wbs": "W3",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Demolition",
+      "percent": 0,
+      "csi": "02 41 19",
+      "baseline": {
+       "start": "2026-04-01",
+       "finish": "2026-04-10",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1210",
+      "name": "Layout walls",
+      "type": "task",
+      "wbs": "W3",
+      "calendar": "",
+      "duration": 2,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "09 22 16",
+      "baseline": {
+       "start": "2026-04-13",
+       "finish": "2026-04-14",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1300",
+      "name": "Interior framing",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 10,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "09 22 16",
+      "baseline": {
+       "start": "2026-04-15",
+       "finish": "2026-04-28",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1310",
+      "name": "Overhead ductwork",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 12,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 31 00",
+      "baseline": {
+       "start": "2026-04-15",
+       "finish": "2026-04-30",
+       "duration": 12
+      }
+     },
+     {
+      "id": "A1320",
+      "name": "Overhead sprinkler mains and branches",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Fire protection",
+      "percent": 0,
+      "csi": "21 13 13",
+      "baseline": {
+       "start": "2026-04-21",
+       "finish": "2026-04-30",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1330",
+      "name": "Overhead electrical and data",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 10,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 05 33",
+      "baseline": {
+       "start": "2026-04-22",
+       "finish": "2026-05-05",
+       "duration": 10
+      }
+     },
+     {
+      "id": "A1340",
+      "name": "In-wall plumbing rough-in",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 6,
+      "trade": "Plumbing",
+      "percent": 0,
+      "csi": "22 11 00",
+      "baseline": {
+       "start": "2026-04-29",
+       "finish": "2026-05-06",
+       "duration": 6
+      }
+     },
+     {
+      "id": "A1350",
+      "name": "In-wall electrical rough-in",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 05 33",
+      "baseline": {
+       "start": "2026-04-29",
+       "finish": "2026-05-08",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1360",
+      "name": "In-wall rough-in inspection",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 2,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-05-11",
+       "finish": "2026-05-12",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1370",
+      "name": "Above-ceiling inspection",
+      "type": "task",
+      "wbs": "W4",
+      "calendar": "",
+      "duration": 2,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-05-06",
+       "finish": "2026-05-07",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1400",
+      "name": "Insulate walls",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 3,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "07 21 00",
+      "baseline": {
+       "start": "2026-05-13",
+       "finish": "2026-05-15",
+       "duration": 3
+      }
+     },
+     {
+      "id": "A1410",
+      "name": "Hang drywall",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "09 29 00",
+      "baseline": {
+       "start": "2026-05-18",
+       "finish": "2026-05-28",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1420",
+      "name": "Tape and finish drywall",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 8,
+      "trade": "Drywall",
+      "percent": 0,
+      "csi": "09 29 00",
+      "baseline": {
+       "start": "2026-05-29",
+       "finish": "2026-06-09",
+       "duration": 8
+      }
+     },
+     {
+      "id": "A1430",
+      "name": "Prime and first coat paint",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 5,
+      "trade": "Painting",
+      "percent": 0,
+      "csi": "09 91 23",
+      "baseline": {
+       "start": "2026-06-10",
+       "finish": "2026-06-16",
+       "duration": 5
+      }
+     },
+     {
+      "id": "A1440",
+      "name": "Install ceiling grid",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 5,
+      "trade": "Ceilings",
+      "percent": 0,
+      "csi": "09 51 00",
+      "baseline": {
+       "start": "2026-06-17",
+       "finish": "2026-06-24",
+       "duration": 5
+      }
+     },
+     {
+      "id": "A1450",
+      "name": "Install lights, diffusers and heads in grid",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 6,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 51 00",
+      "baseline": {
+       "start": "2026-06-25",
+       "finish": "2026-07-02",
+       "duration": 6
+      }
+     },
+     {
+      "id": "A1460",
+      "name": "Install ceiling tile",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 4,
+      "trade": "Ceilings",
+      "percent": 0,
+      "csi": "09 51 13",
+      "baseline": {
+       "start": "2026-07-06",
+       "finish": "2026-07-09",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1470",
+      "name": "Install casework",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 6,
+      "trade": "Millwork",
+      "percent": 0,
+      "csi": "06 41 00",
+      "baseline": {
+       "start": "2026-06-17",
+       "finish": "2026-06-25",
+       "duration": 6
+      }
+     },
+     {
+      "id": "A1480",
+      "name": "Install flooring",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 7,
+      "trade": "Flooring",
+      "percent": 0,
+      "csi": "09 65 00",
+      "baseline": {
+       "start": "2026-07-10",
+       "finish": "2026-07-20",
+       "duration": 7
+      }
+     },
+     {
+      "id": "A1490",
+      "name": "Install doors and hardware",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 4,
+      "trade": "Doors",
+      "percent": 0,
+      "csi": "08 71 00",
+      "baseline": {
+       "start": "2026-06-17",
+       "finish": "2026-06-23",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1500",
+      "name": "Final paint",
+      "type": "task",
+      "wbs": "W5",
+      "calendar": "",
+      "duration": 4,
+      "trade": "Painting",
+      "percent": 0,
+      "csi": "09 91 23",
+      "baseline": {
+       "start": "2026-07-21",
+       "finish": "2026-07-24",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1600",
+      "name": "Install electrical panels",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 4,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 24 16",
+      "baseline": {
+       "start": "2026-06-09",
+       "finish": "2026-06-12",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1610",
+      "name": "Energize permanent power",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 2,
+      "trade": "Electrical",
+      "percent": 0,
+      "csi": "26 24 16",
+      "baseline": {
+       "start": "2026-06-15",
+       "finish": "2026-06-16",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1620",
+      "name": "Set rooftop units",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 3,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 74 00",
+      "baseline": {
+       "start": "2026-06-02",
+       "finish": "2026-06-04",
+       "duration": 3
+      }
+     },
+     {
+      "id": "A1630",
+      "name": "HVAC start-up",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 3,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 08 00",
+      "baseline": {
+       "start": "2026-07-06",
+       "finish": "2026-07-08",
+       "duration": 3
+      }
+     },
+     {
+      "id": "A1640",
+      "name": "Test and balance",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 4,
+      "trade": "HVAC",
+      "percent": 0,
+      "csi": "23 05 93",
+      "baseline": {
+       "start": "2026-07-10",
+       "finish": "2026-07-15",
+       "duration": 4
+      }
+     },
+     {
+      "id": "A1650",
+      "name": "Fire alarm and sprinkler test",
+      "type": "task",
+      "wbs": "W6",
+      "calendar": "",
+      "duration": 2,
+      "trade": "Fire protection",
+      "percent": 0,
+      "csi": "21 08 00",
+      "baseline": {
+       "start": "2026-07-06",
+       "finish": "2026-07-07",
+       "duration": 2
+      }
+     },
+     {
+      "id": "A1700",
+      "name": "Final building inspection",
+      "type": "task",
+      "wbs": "W7",
+      "calendar": "",
+      "duration": 3,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-07-27",
+       "finish": "2026-07-29",
+       "duration": 3
+      }
+     },
+     {
+      "id": "A1710",
+      "name": "Punch list",
+      "type": "task",
+      "wbs": "W7",
+      "calendar": "",
+      "duration": 7,
+      "trade": "General contractor",
+      "percent": 0,
+      "csi": "01 77 00",
+      "baseline": {
+       "start": "2026-07-27",
+       "finish": "2026-08-04",
+       "duration": 7
+      }
+     },
+     {
+      "id": "A1720",
+      "name": "Certificate of occupancy",
+      "type": "finish_milestone",
+      "wbs": "W7",
+      "calendar": "",
+      "duration": 0,
+      "trade": "General contractor",
+      "percent": 0,
+      "baseline": {
+       "start": "2026-07-29",
+       "finish": "2026-07-29",
+       "duration": 0
+      }
+     },
+     {
+      "id": "A1730",
+      "name": "Substantial completion",
+      "type": "finish_milestone",
+      "wbs": "W7",
+      "calendar": "",
+      "duration": 0,
+      "trade": "General contractor",
+      "percent": 0,
+      "csi": "01 77 00",
+      "baseline": {
+       "start": "2026-08-04",
+       "finish": "2026-08-04",
+       "duration": 0
+      }
+     }
+    ],
+    "links": [
+     {
+      "from": "A1000",
+      "to": "A1010",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1010",
+      "to": "A1020",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1000",
+      "to": "A1100",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1100",
+      "to": "A1110",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1000",
+      "to": "A1120",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1120",
+      "to": "A1130",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1000",
+      "to": "A1140",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1140",
+      "to": "A1150",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1000",
+      "to": "A1160",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1160",
+      "to": "A1170",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1020",
+      "to": "A1200",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1200",
+      "to": "A1210",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1210",
+      "to": "A1300",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1210",
+      "to": "A1310",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1310",
+      "to": "A1320",
+      "type": "SS",
+      "lag": 4
+     },
+     {
+      "from": "A1310",
+      "to": "A1330",
+      "type": "SS",
+      "lag": 5
+     },
+     {
+      "from": "A1300",
+      "to": "A1340",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1300",
+      "to": "A1350",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1340",
+      "to": "A1360",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1350",
+      "to": "A1360",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1310",
+      "to": "A1370",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1320",
+      "to": "A1370",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1330",
+      "to": "A1370",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1360",
+      "to": "A1400",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1400",
+      "to": "A1410",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1410",
+      "to": "A1420",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1420",
+      "to": "A1430",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1430",
+      "to": "A1440",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1440",
+      "to": "A1450",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1370",
+      "to": "A1450",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1450",
+      "to": "A1460",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1430",
+      "to": "A1470",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1170",
+      "to": "A1470",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1460",
+      "to": "A1480",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1470",
+      "to": "A1480",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1430",
+      "to": "A1490",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1150",
+      "to": "A1490",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1480",
+      "to": "A1500",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1490",
+      "to": "A1500",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1110",
+      "to": "A1600",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1350",
+      "to": "A1600",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1600",
+      "to": "A1610",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1130",
+      "to": "A1620",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1310",
+      "to": "A1620",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1620",
+      "to": "A1630",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1610",
+      "to": "A1630",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1450",
+      "to": "A1630",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1630",
+      "to": "A1640",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1460",
+      "to": "A1640",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1450",
+      "to": "A1650",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1610",
+      "to": "A1650",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1640",
+      "to": "A1700",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1650",
+      "to": "A1700",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1500",
+      "to": "A1700",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1500",
+      "to": "A1710",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1640",
+      "to": "A1710",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1700",
+      "to": "A1720",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1720",
+      "to": "A1730",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "from": "A1710",
+      "to": "A1730",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "history": [],
+    "baseline_info": {
+     "name": "Contract baseline",
+     "date": "2026-03-02",
+     "finish": "2026-08-04"
+    },
+    "weekly": [],
+    "roadblocks": []
+   }
+  }
+ ],
+ "baseline_info": {
+  "name": "Contract baseline",
+  "date": "2026-03-02",
+  "finish": "2026-08-04"
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "openschedule",
+  "version": "0.1.0",
+  "description": "Open-source construction scheduling: critical path on real calendars, Primavera P6 and Microsoft Project files, schedule health checks, look-aheads and delay analysis, with an MCP server for Claude and other AI assistants. No upload, no account.",
+  "license": "MIT",
+  "author": "Constructelligence (https://constructelligence.co)",
+  "homepage": "https://constructelligence-lab.github.io/openschedule/",
+  "mcpName": "io.github.constructelligence-lab/openschedule",
+  "bin": { "openschedule": "mcp/server.js" },
+  "files": ["mcp/server.js", "src/engine.js", "src/places.js", "src/core.js", "src/formats.js", "src/xlsx.js", "src/analyze.js", "src/templates.js", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/engine.test.mjs tests/features.test.mjs tests/mcp.test.mjs",
+    "test:e2e": "node --test --test-timeout=120000 tests/e2e.test.mjs tests/e2e-analysis.test.mjs tests/e2e-company.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "check:p6": "node scripts/check-p6.js"
+  },
+  "keywords": ["construction", "schedule", "scheduling", "cpm", "critical-path", "gantt", "primavera", "p6", "xer", "ms-project", "dcma", "lookahead", "delay-analysis", "mcp", "mcp-server", "claude", "aec"],
+  "repository": { "type": "git", "url": "git+https://github.com/constructelligence-lab/openschedule.git" },
+  "publishConfig": { "access": "public" }
+}

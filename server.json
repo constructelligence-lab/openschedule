@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.constructelligence-lab/openschedule",
+  "title": "OpenSchedule",
+  "description": "Build, update and analyze construction schedules: CPM, P6 and MS Project files, slippage, delay.",
+  "repository": {
+    "url": "https://github.com/constructelligence-lab/openschedule",
+    "source": "github"
+  },
+  "websiteUrl": "https://constructelligence.co",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "openschedule",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SCHEDULE_DIR",
+          "description": "Folder holding the .schedule.json files the server may read and write. Defaults to the current directory.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

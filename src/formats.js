@@ -1,0 +1,464 @@
+/* Reading and writing other tools' files: Primavera P6 (.xer), Microsoft Project (.xml), Excel and CSV, and calendars (.ics).
+ *
+ * Every reader returns { project, notes, source }. `notes` says in plain words what was assumed or left out, and `source` holds the
+ * dates the other program had calculated, so `agreement()` can show whether this engine lands on the same ones. */
+(function (root, factory) {
+  const node = typeof require === 'function' && typeof module === 'object';
+  const api = factory(node ? require('./engine.js') : root.OSEngine, node ? require('./core.js') : root.OSCore, node ? require('./xlsx.js') : root.OSXlsx);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.OSFormats = api;
+})(typeof self !== 'undefined' ? self : this, function (E, C, X) {
+  'use strict';
+  const { ScheduleError } = E;
+  const A = () => (typeof require === 'function' && typeof module === 'object' ? require('./analyze.js') : self.OSAnalyze); // looked up when used: the page loads it after this file
+  const round = (x, n) => { const k = 10 ** (n == null ? 4 : n); return Math.round(x * k) / k; };
+  const stamp = (min) => E.iso(min).replace('T', ' ');
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+  function decode(bytes, regional) { // `regional`: the old encoding used by computers in that language, tried before the Western one
+    if (typeof bytes === 'string') return bytes.replace(/^\uFEFF/, '');
+    if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (e) { /* not UTF-8 */ }
+    if (regional) try { return new TextDecoder(regional, { fatal: true }).decode(bytes); } catch (e) { if (e instanceof RangeError) throw new ScheduleError(`There is no text encoding called ${String(regional).slice(0, 30)}.`); }
+    return new TextDecoder('windows-1252').decode(bytes);
+  }
+  /** Drop the clock time from a date when it only repeats the start or end of that calendar's day. */
+  function tidy(s, cal, end) {
+    const q = E.parse(s); if (!q) return ''; if (q.dateOnly) return s;
+    const i = Math.floor(q.min / E.DAY), sp = cal.spansOn(i), edge = sp.length ? (end ? sp[sp.length - 1][1] : sp[0][0]) : -1;
+    return q.min - i * E.DAY === edge ? E.fromIndex(i) : E.iso(q.min);
+  }
+  const TIMES = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+
+  /* ═══ Primavera P6 XER ═══ */
+  const EPOCH = E.dayIndex('1899-12-30');
+  function tables(txt) {
+    const T = {}; let t = null, f = null;
+    for (const line of txt.split(/\r?\n/)) {
+      const p = line.split('\t');
+      if (p[0] === '%T') { t = T[p[1]] = T[p[1]] || []; f = null; } else if (p[0] === '%F') f = p.slice(1);
+      else if (p[0] === '%R' && t && f) { const o = {}; f.forEach((k, i) => { o[k] = p[i + 1] === undefined ? '' : p[i + 1]; }); t.push(o); }
+    }
+    return T;
+  }
+  /** P6 keeps calendars as nested text: (0||name(key|value|...)(children...)) */
+  function nested(src) {
+    const s = src.replace(/[\u0000-\u001f\u007f]/g, ''); let i = 0;
+    const ws = () => { while (s[i] === ' ') i++; };
+    const node = (depth) => {
+      if (depth > 12) throw new Error('deep');
+      ws(); if (s[i] !== '(') throw new Error('shape'); i++;
+      const bar = s.indexOf('||', i), open = s.indexOf('(', bar); if (bar < 0 || open < 0) throw new Error('shape');
+      const name = s.slice(bar + 2, open).trim(), close = s.indexOf(')', open), parts = s.slice(open + 1, close).split('|'), attrs = {};
+      for (let k = 0; k + 1 < parts.length; k += 2) attrs[parts[k].trim()] = parts[k + 1].trim();
+      i = close + 1; ws();
+      const kids = [];
+      if (s[i] === '(') { i++; ws(); while (s[i] === '(') { kids.push(node(depth + 1)); ws(); } if (s[i] !== ')') throw new Error('shape'); i++; }
+      ws(); if (s[i] === ')') i++;
+      return { name, attrs, kids };
+    };
+    return node(0);
+  }
+  const pad5 = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? `${m[1].padStart(2, '0')}:${m[2]}` : null; };
+  const hoursOf = (n) => n.kids.map((k) => [pad5(k.attrs.s), pad5(k.attrs.f)]).filter((x) => x[0] && x[1] && x[0] !== x[1] || (x[0] === '00:00' && x[1] === '00:00')).map(([a, b]) => [a, b === '00:00' ? '24:00' : b]);
+  function readCalendar(c, notes) {
+    const hours = +c.day_hr_cnt || 8, out = { id: c.clndr_id, name: c.clndr_name || `Calendar ${c.clndr_id}`, hours_per_day: hours, week: null, holidays: [], exceptions: [] };
+    try {
+      const rootNode = nested(c.clndr_data || ''), part = (n) => rootNode.kids.find((k) => k.name === n);
+      const wk = part('DaysOfWeek');
+      out.week = Object.fromEntries(E.DAYS.map((d, i) => { const n = wk.kids.find((k) => +k.name === i + 1); return [d, n ? hoursOf(n) : []]; }));
+      for (const x of (part('Exceptions') || { kids: [] }).kids) { const d = +x.attrs.d; if (!d) continue; const h = hoursOf(x), dt = E.fromIndex(EPOCH + d); if (h.length) out.exceptions.push({ date: dt, hours: h }); else out.holidays.push({ date: dt, name: '' }); }
+      if (!Object.values(out.week).some((d) => d.length) && !out.exceptions.length) throw new Error('empty');
+    } catch (e) {
+      const said = out.name.toLowerCase(), hint = /24\s*[x\/-]\s*7|7\s*[x\/-]\s*24|\b7[\s-]*day|seven[\s-]*day|calendar days/.test(said) ? 7 : /\b6[\s-]*day|six[\s-]*day|6\s*x\s*\d/.test(said) ? 6 : 5, days = Math.round((+c.week_hr_cnt || hours * hint) / hours), names = days >= 7 ? E.DAYS : days === 6 ? E.DAYS.slice(1) : E.DAYS.slice(1, 6);
+      out.week = C.weekOf(names, hours >= 24 ? [['00:00', '24:00']] : hours > 5 ? [['08:00', '12:00'], ['13:00', TIMES(Math.min(1440, 780 + Math.round((hours - 4) * 60)))]] : [['08:00', TIMES(480 + Math.round(hours * 60))]]);
+      out.holidays = []; out.exceptions = [];
+      notes.push(`Calendar "${out.name}" has no readable hours in the file, so a ${names.length}-day week with no holidays was assumed. Check it.`);
+    }
+    return out;
+  }
+  const CSTR = { CS_MSOA: 'SNET', CS_MSOB: 'SNLT', CS_MEOA: 'FNET', CS_MEOB: 'FNLT', CS_MSO: 'SO', CS_MEO: 'FO', CS_MANDSTART: 'MS', CS_MANDFIN: 'MF', CS_ALAP: 'ALAP' };
+  const LAGCAL = { rcal_Predecessor: 'predecessor', rcal_Successor: 'successor', rcal_ProjDefault: 'project', rcal_24Hour: '24h' };
+  const TYPE = { TT_Task: 'task', TT_Rsrc: 'task', TT_Mile: 'start_milestone', TT_FinMile: 'finish_milestone', TT_LOE: 'loe', TT_WBS: 'summary' };
+
+  function readXer(data, opts = {}) {
+    const txt = decode(data), T = tables(txt), notes = [];
+    if (!/^ERMHDR/.test(txt.trimStart()) && !T.TASK) throw new ScheduleError('That is not a Primavera XER file.');
+    if (!T.TASK || !T.TASK.length) throw new ScheduleError('That XER file has no activities in it.');
+    const count = {}; for (const t of T.TASK) count[t.proj_id] = (count[t.proj_id] || 0) + 1;
+    const projects = (T.PROJECT || []).filter((x) => count[x.proj_id]);
+    const P = (opts.project && projects.find((x) => x.proj_short_name === opts.project || x.proj_id === opts.project)) || projects.sort((a, b) => count[b.proj_id] - count[a.proj_id])[0] || { proj_id: T.TASK[0].proj_id, proj_short_name: 'Imported schedule' };
+    if (opts.project && P.proj_short_name !== opts.project && P.proj_id !== opts.project) throw new ScheduleError(`No project "${opts.project}" in that file. It has: ${projects.map((x) => x.proj_short_name).join(', ')}.`);
+    if (projects.length > 1) notes.push(`The file holds ${projects.length} projects (${projects.map((x) => x.proj_short_name).join(', ')}). "${P.proj_short_name}" was opened.`);
+    const tasks = T.TASK.filter((t) => t.proj_id === P.proj_id);
+    const O = (T.SCHEDOPTIONS || []).find((o) => o.proj_id === P.proj_id) || (T.SCHEDOPTIONS || [])[0] || {};
+
+    // calendars: only those in use, with holidays inherited from their parents
+    const allCals = new Map((T.CALENDAR || []).map((c) => [c.clndr_id, c]));
+    const fallback = allCals.has(P.clndr_id) ? P.clndr_id : ((T.CALENDAR || []).find((c) => c.default_flag === 'Y') || (T.CALENDAR || [])[0] || {}).clndr_id;
+    const used = new Set([fallback, ...tasks.map((t) => t.clndr_id)].filter((id) => allCals.has(id)));
+    const calendars = [...used].map((id) => {
+      const c = readCalendar(allCals.get(id), notes), have = new Set([...c.holidays, ...c.exceptions].map((x) => x.date)); let up = allCals.get(allCals.get(id).base_clndr_id), n = 0;
+      while (up && n++ < 10) { const b = readCalendar(up, []); for (const k of ['holidays', 'exceptions']) for (const x of b[k]) if (!have.has(x.date)) { have.add(x.date); c[k].push(x); } up = allCals.get(up.base_clndr_id); }
+      return c;
+    });
+    if (!calendars.length) { calendars.push({ id: 'default', name: '5-day week', hours_per_day: 8, week: C.weekOf(E.DAYS.slice(1, 6)), holidays: [], exceptions: [] }); notes.push('The file has no calendar, so a 5-day, 8-hour week with no holidays was used.'); }
+    const cals = new Map(calendars.map((c) => [c.id, new E.Calendar(c)])), projCal = used.has(fallback) ? fallback : calendars[0].id;
+    const calId = (t) => (cals.has(t.clndr_id) ? t.clndr_id : projCal), cal = (t) => cals.get(calId(t));
+
+    const lagMode = LAGCAL[O.sched_calendar_on_relationship_lag] || 'predecessor';
+    let firstStart = tasks.map((t) => t.act_start_date || t.early_start_date || t.target_start_date).filter(E.isDate).sort()[0] || '';
+    const start = E.isDate(P.plan_start_date) ? P.plan_start_date : firstStart;
+    const dataDate = E.isDate(P.last_recalc_date) ? P.last_recalc_date : start;
+    if (!start && !dataDate) throw new ScheduleError('That XER file has no start date or data date.');
+
+    // people and codes
+    const rs = new Map((T.RSRC || []).map((r) => [r.rsrc_id, r.rsrc_name || r.rsrc_short_name])), res = new Map(), cost = new Map();
+    for (const r of T.TASKRSRC || []) { const n = rs.get(r.rsrc_id); if (n) (res.get(r.task_id) || res.set(r.task_id, new Set()).get(r.task_id)).add(n); const c = +r.target_cost || 0; if (c) cost.set(r.task_id, (cost.get(r.task_id) || 0) + c); }
+    const codeType = new Map((T.ACTVTYPE || []).map((x) => [x.actv_code_type_id, x.actv_code_type || ''])), code = new Map((T.ACTVCODE || []).map((x) => [x.actv_code_id, x])), trade = new Map(), area = new Map();
+    for (const x of T.TASKACTV || []) { const n = codeType.get(x.actv_code_type_id) || '', v = code.get(x.actv_code_id); if (!v) continue; const label = v.actv_code_name || v.short_name; if (/resp|trade|sub|contractor|crew|discipline/i.test(n) && !trade.has(x.task_id)) trade.set(x.task_id, label); else if (/area|location|level|zone|floor|building/i.test(n) && !area.has(x.task_id)) area.set(x.task_id, label); }
+
+    const ids = new Map(), usedIds = new Set(), source = new Map(), odd = { suspend: 0, expect: 0, dup: 0 };
+    const activities = tasks.map((t) => {
+      let id = (t.task_code || `T${t.task_id}`).trim(); while (usedIds.has(id)) { id += '*'; odd.dup++; } usedIds.add(id); ids.set(t.task_id, id);
+      const k = cal(t), type = TYPE[t.task_type] || 'task', ms = type.endsWith('milestone'), done = t.status_code === 'TK_Complete', active = t.status_code === 'TK_Active';
+      const dur = round((+t.target_drtn_hr_cnt || 0) / k.hours), rem = round((+t.remain_drtn_hr_cnt || 0) / k.hours);
+      if (t.suspend_date && !t.resume_date && active) odd.suspend++;
+      const resume = active && E.isDate(t.resume_date) ? tidy(t.resume_date, k, false) : '';
+      const pct = done ? 100 : t.complete_pct_type === 'CP_Phys' ? +t.phys_complete_pct || 0 : active && dur ? Math.max(0, Math.min(100, round((1 - rem / dur) * 100, 1))) : +t.phys_complete_pct || 0;
+      const a = { id, name: t.task_name, type, wbs: t.wbs_id, calendar: calId(t), duration: ms ? 0 : dur, trade: trade.get(t.task_id) || '', area: area.get(t.task_id), percent: active || done ? pct : 0 };
+      if (resume) a.resume = resume;
+      if (!ms && !done && (active || rem !== dur)) a.remaining = rem;
+      if ((active || done) && E.isDate(t.act_start_date)) a.actual_start = tidy(t.act_start_date, k, false);
+      if (done && E.isDate(t.act_end_date)) a.actual_finish = tidy(t.act_end_date, k, true);
+      if (done && !a.actual_finish) a.actual_finish = a.actual_start || tidy(dataDate, k, true);
+      if (active && !a.actual_start) a.actual_start = tidy(start, k, false);
+      for (const [n, ty, d] of [['constraint', t.cstr_type, t.cstr_date], ['constraint2', t.cstr_type2, t.cstr_date2]]) if (CSTR[ty] && (E.isDate(d) || ty === 'CS_ALAP')) a[n] = { type: CSTR[ty], date: E.isDate(d) ? tidy(d, k, /^(FN|FO|MF)/.test(CSTR[ty])) : '' };
+      if (res.has(t.task_id)) a.resources = [...res.get(t.task_id)].join(', ');
+      if (cost.has(t.task_id)) a.cost = round(cost.get(t.task_id), 2);
+      if (!done && type !== 'loe' && type !== 'summary' && E.isDate(t.early_start_date)) source.set(id, { es: active ? null : E.parse(t.early_start_date).min, ef: (E.parse(t.early_end_date) || {}).min, lf: (E.parse(t.late_end_date) || {}).min, tf: t.total_float_hr_cnt === '' || t.total_float_hr_cnt == null ? null : +t.total_float_hr_cnt * 60 });
+      return a;
+    });
+    const byTask = new Map(tasks.map((t) => [t.task_id, t])); let outside = 0;
+    const links = [];
+    for (const l of T.TASKPRED || []) {
+      const a = byTask.get(l.pred_task_id), b = byTask.get(l.task_id);
+      if (!a || !b) { if (a || b) outside++; continue; }
+      const lc = lagMode === '24h' ? E.ALWAYS : lagMode === 'successor' ? cal(b) : lagMode === 'project' ? cals.get(projCal) : cal(a);
+      links.push({ from: ids.get(l.pred_task_id), to: ids.get(l.task_id), type: (l.pred_type || 'PR_FS').slice(3), lag: round((+l.lag_hr_cnt || 0) / lc.hours) });
+    }
+    const wbsRows = (T.PROJWBS || []).filter((w) => w.proj_id === P.proj_id), rootW = wbsRows.find((w) => w.proj_node_flag === 'Y');
+    const wbs = wbsRows.filter((w) => w !== rootW).sort((a, b) => (+a.seq_num || 0) - (+b.seq_num || 0)).map((w) => ({ id: w.wbs_id, parent: rootW && w.parent_wbs_id === rootW.wbs_id ? '' : w.parent_wbs_id, name: w.wbs_name || w.wbs_short_name }));
+    if (outside) notes.push(`${plural(outside, 'link')} to other projects ${outside === 1 ? 'was' : 'were'} left out.`);
+    if (odd.dup) notes.push('Some activity IDs were repeated, so a * was added to tell them apart.');
+    if (odd.suspend) notes.push(`${plural(odd.suspend, 'activity is', 'activities are')} suspended in P6 with no resume date. OpenSchedule carries on from the data date instead.`);
+    if ((T.TASKRSRC || []).length) notes.push('Resource names and budget costs were kept. Resource levelling, units and rates were not.');
+    if (!(T.TASKPRED || []).length) notes.push('The file has no logic links, so no critical path can be worked out from it.');
+    const project = C.clean({ format: 'openschedule', project: { id: P.proj_short_name, name: rootW ? rootW.wbs_name : P.proj_short_name, start: tidy(start, cals.get(projCal), false) || dataDate, data_date: tidy(dataDate, cals.get(projCal), false), must_finish: E.isDate(P.plan_end_date) ? tidy(P.plan_end_date, cals.get(projCal), true) : '', default_calendar: projCal,
+      progress: O.sched_progress_override === 'Y' ? 'override' : 'retained', lag_calendar: lagMode, critical: P.critical_path_type === 'CT_DrivPath' ? 'longest' : 'float', critical_float: round((+P.critical_drtn_hr_cnt || 0) / cals.get(projCal).hours) }, calendars, wbs, activities, links });
+    return { project, notes, source, kind: 'Primavera P6' };
+  }
+
+  /** How many of the other program's own dates this engine reproduces. Friday 17:00 and Monday 08:00 count as the same moment on a
+   *  5-day calendar: no working time lies between them. Files that carry only dates are compared by day. */
+  function agreement(p, source, r) {
+    if (!source || !source.size) return null;
+    r = r || E.schedule(p); const diff = []; let dates = 0, floats = 0, floatN = 0;
+    const byDay = [...source.values()].every((s) => (s.es == null || s.es % E.DAY === 0) && (s.ef == null || s.ef % E.DAY === 0));
+    for (const [id, s] of source) {
+      const x = r.acts.get(id); if (!x) continue;
+      const eq = (a, b, end) => b == null || (byDay ? (end ? E.finishDay(a) : E.day(a)) === E.day(b) : Math.abs(x.cal.W(a) - x.cal.W(b)) <= 1);
+      const same = eq(x.rs, s.es, false) && eq(x.ef, s.ef, true);
+      if (same) dates++; else diff.push({ id, ours: `${E.iso(x.rs)} to ${E.iso(x.ef)}`, later: s.es != null && s.es > x.rs, theirs: `${s.es == null ? 'started' : E.iso(s.es)} to ${s.ef == null ? '?' : E.iso(s.ef)}` });
+      if (s.tf != null) { floatN++; if (Math.abs(x.tfMin - s.tf) <= 1) floats++; }
+    }
+    return { of: source.size, dates, floats, floatOf: floatN, diff };
+  }
+
+  function table(name, fields, list) { const c = (v) => String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' '); return [`%T\t${name}`, `%F\t${fields.join('\t')}`, ...list.map((o) => `%R\t${fields.map((f) => c(o[f])).join('\t')}`)]; }
+  /** Text -> the Windows-1252 bytes P6 expects, or null when a letter has no place in that encoding. */
+  function ansi(s) {
+    const hi = {}; const d = new TextDecoder('windows-1252'); for (let i = 128; i < 256; i++) hi[d.decode(new Uint8Array([i]))] = i;
+    const out = []; for (const ch of s) { const c = ch.codePointAt(0); if (c >= 128 && !hi[ch]) return null; out.push(c < 128 ? c : hi[ch]); } return new Uint8Array(out);
+  }
+  function calendarData(c) {
+    const hrs = (l) => l.map(([s, f], i) => `(0||${i}(s|${s}|f|${f === '24:00' ? '00:00' : f})())`).join('');
+    const ex = new Map(); for (const h of c.holidays) ex.set(h.date, []); for (const x of c.exceptions) ex.set(x.date, x.hours);
+    return `(0||CalendarData()((0||DaysOfWeek()(${E.DAYS.map((d, i) => `(0||${i + 1}()(${hrs(c.week[d])}))`).join('')}))(0||Exceptions()(${[...ex].sort().map(([d, h], i) => `(0||${i}(d|${E.dayIndex(d) - EPOCH})(${hrs(h)}))`).join('')}))))`;
+  }
+  const invert = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, k]));
+  /** A Primavera P6 XER file. Returns { bytes, notes }. */
+  function writeXer(p) {
+    const r = E.schedule(p), notes = [], s = p.project, now = new Date().toISOString().slice(0, 10), PID = 1, root = 1000;
+    const calNo = new Map(p.calendars.map((c, i) => [c.id, i + 1])), wbsNo = new Map(p.wbs.map((w, i) => [w.id, root + 1 + i])), taskNo = new Map(p.activities.map((a, i) => [a.id, 10001 + i]));
+    const short = (s.id || s.name).replace(/[^\w.-]+/g, '-').slice(0, 40) || 'PROJECT';
+    const cs = invert(CSTR), ty = { ...invert(TYPE), task: 'TT_Task' }, dd = (d, cal, end) => { const q = E.parse(d); if (!q) return ''; if (!q.dateOnly) return stamp(q.min); const sp = cal.spansOn(q.min / E.DAY); return stamp(q.min + (sp.length ? (end ? sp[sp.length - 1][1] : sp[0][0]) : end ? 1020 : 480)); };
+    const dc = r.defaultCal, hrs = (min) => round(min / 60);
+    let elapsed = 0;
+    const tasks = p.activities.map((a) => {
+      const x = r.acts.get(a.id), cal = x.cal, dur = a.duration * cal.hours, c1 = a.constraint, c2 = a.constraint2, live = !x.done && !x.spans;
+      return { task_id: taskNo.get(a.id), proj_id: PID, wbs_id: wbsNo.get(a.wbs) || root, clndr_id: calNo.get(a.calendar) || calNo.get(s.default_calendar), phys_complete_pct: a.percent, rev_fdbk_flag: 'N', lock_plan_flag: 'N', auto_compute_act_flag: 'N', complete_pct_type: 'CP_Drtn', task_type: ty[a.type], duration_type: 'DT_FixedDrtn', status_code: x.done ? 'TK_Complete' : x.started ? 'TK_Active' : 'TK_NotStart', task_code: a.id, task_name: a.name,
+        total_float_hr_cnt: live ? hrs(x.tfMin) : '', free_float_hr_cnt: live ? round(x.ff * cal.hours) : '', remain_drtn_hr_cnt: x.done ? 0 : x.spans ? round(dur) : hrs(x.dur), act_work_qty: 0, remain_work_qty: 0, target_work_qty: 0, target_drtn_hr_cnt: round(dur), cstr_date: c1 ? dd(c1.date, cal, /^(FN|FO|MF)/.test(c1.type)) : '', act_start_date: a.actual_start ? dd(a.actual_start, cal, false) : '', act_end_date: a.actual_finish ? dd(a.actual_finish, cal, true) : '',
+        late_start_date: x.done ? '' : stamp(x.ls), late_end_date: x.done ? '' : stamp(x.lf), early_start_date: x.done ? '' : stamp(x.rs), early_end_date: x.done ? '' : stamp(x.ef), restart_date: x.done ? '' : stamp(x.rs), reend_date: x.done ? '' : stamp(x.ef), target_start_date: a.baseline ? dd(a.baseline.start, cal, false) : stamp(x.es), target_end_date: a.baseline ? dd(a.baseline.finish, cal, a.type !== 'start_milestone') : stamp(x.ef),
+        cstr_type: c1 ? cs[c1.type] : '', priority_type: 'PT_Normal', cstr_date2: c2 ? dd(c2.date, cal, /^(FN|FO|MF)/.test(c2.type)) : '', cstr_type2: c2 ? cs[c2.type] : '', suspend_date: a.resume && live ? dd(a.actual_start, cal, false) : '', resume_date: a.resume && live ? dd(a.resume, cal, false) : '', driving_path_flag: x.longest ? 'Y' : 'N' };
+    });
+    const preds = r.links.map((l, i) => {
+      let lag = l.lagMin / 60;
+      if (l.elapsed && l.lagMin) { elapsed++; // P6 has one lag calendar for the whole project, so find the working lag that lands in the same place
+        const q = r.acts.get(l.from), t = l.type === 'FS' || l.type === 'FF' ? q.ef : q.es, k = { predecessor: q.cal, successor: r.acts.get(l.to).cal, project: dc, '24h': E.ALWAYS }[s.lag_calendar] || q.cal; lag = (k.W(t + l.lagMin) - k.W(t)) / 60; }
+      return { task_pred_id: 50001 + i, task_id: taskNo.get(l.to), pred_task_id: taskNo.get(l.from), proj_id: PID, pred_proj_id: PID, pred_type: `PR_${l.type}`, lag_hr_cnt: round(lag) };
+    });
+    if (elapsed) notes.push(`${plural(elapsed, 'elapsed lag')} (such as curing) became the closest working-time lag, because P6 has one lag calendar per project. Check those dates after importing: P6 will not treat ${elapsed === 1 ? 'it' : 'them'} as round-the-clock time.`);
+    if (p.activities.some((a) => a.baseline)) notes.push('Baseline dates were written as planned dates. P6 keeps true baselines in a separate project.');
+    const trades = [...new Set(p.activities.map((a) => a.trade).filter(Boolean))], areas = [...new Set(p.activities.map((a) => a.area).filter(Boolean))], codes = [], given = [];
+    [[1, trades, 'trade'], [2, areas, 'area']].forEach(([t, list, key]) => list.forEach((v) => { const id = codes.length + 1; codes.push({ actv_code_id: id, parent_actv_code_id: '', actv_code_type_id: t, actv_code_name: v, short_name: v.slice(0, 20), seq_num: id }); for (const a of p.activities) if (a[key] === v) given.push({ task_id: taskNo.get(a.id), actv_code_type_id: t, actv_code_id: id, proj_id: PID }); }));
+    const types = [[1, 'Responsibility', trades], [2, 'Area', areas]].filter((x) => x[2].length).map(([id, n]) => ({ actv_code_type_id: id, actv_short_len: 20, seq_num: id, actv_code_type: n, proj_id: PID, wbs_id: '', actv_code_type_scope: 'AS_Project' }));
+    const lines = [`ERMHDR\t19.12\t${now}\tProject\topenschedule\tOpenSchedule\tdbxDatabaseNoName\tProject Management\tUSD`,
+      ...table('PROJECT', ['proj_id', 'proj_short_name', 'clndr_id', 'last_recalc_date', 'plan_start_date', 'plan_end_date', 'scd_end_date', 'critical_path_type', 'critical_drtn_hr_cnt', 'def_complete_pct_type', 'project_flag', 'task_code_base', 'task_code_step', 'task_code_prefix'], [{ proj_id: PID, proj_short_name: short, clndr_id: calNo.get(s.default_calendar), last_recalc_date: stamp(r.dataDate), plan_start_date: dd(s.start, dc, false), plan_end_date: s.must_finish ? stamp(r.must) : '', scd_end_date: stamp(r.finish), critical_path_type: s.critical === 'longest' ? 'CT_DrivPath' : 'CT_TotFloat', critical_drtn_hr_cnt: round(s.critical_float * dc.hours), def_complete_pct_type: 'CP_Drtn', project_flag: 'Y', task_code_base: 1000, task_code_step: 10, task_code_prefix: 'A' }]),
+      ...table('CALENDAR', ['clndr_id', 'default_flag', 'clndr_name', 'proj_id', 'base_clndr_id', 'clndr_type', 'day_hr_cnt', 'week_hr_cnt', 'month_hr_cnt', 'year_hr_cnt', 'rsrc_private', 'clndr_data'], p.calendars.map((c) => { const wk = Object.values(c.week).flatMap((d) => E.spans(d)).reduce((t, [a, b]) => t + b - a, 0) / 60; return { clndr_id: calNo.get(c.id), default_flag: 'N', clndr_name: c.name, proj_id: PID, clndr_type: 'CA_Project', day_hr_cnt: c.hours_per_day, week_hr_cnt: wk, month_hr_cnt: Math.round(wk * 4.3), year_hr_cnt: wk * 50, rsrc_private: 'N', clndr_data: calendarData(c) }; })),
+      ...table('SCHEDOPTIONS', ['schedoptions_id', 'proj_id', 'sched_outer_depend_type', 'sched_open_critical_flag', 'sched_lag_early_start_flag', 'sched_retained_logic', 'sched_setplantoforecast', 'sched_float_type', 'sched_calendar_on_relationship_lag', 'sched_use_expect_end_flag', 'sched_progress_override'], [{ schedoptions_id: 1, proj_id: PID, sched_outer_depend_type: 'SD_Both', sched_open_critical_flag: 'N', sched_lag_early_start_flag: 'N', sched_retained_logic: s.progress === 'override' ? 'N' : 'Y', sched_setplantoforecast: 'N', sched_float_type: 'FT_FF', sched_calendar_on_relationship_lag: invert(LAGCAL)[s.lag_calendar], sched_use_expect_end_flag: 'N', sched_progress_override: s.progress === 'override' ? 'Y' : 'N' }]),
+      ...table('PROJWBS', ['wbs_id', 'proj_id', 'seq_num', 'proj_node_flag', 'status_code', 'wbs_short_name', 'wbs_name', 'parent_wbs_id'], [{ wbs_id: root, proj_id: PID, seq_num: 0, proj_node_flag: 'Y', status_code: 'WS_Open', wbs_short_name: short, wbs_name: s.name, parent_wbs_id: '' }, ...p.wbs.map((w, i) => ({ wbs_id: wbsNo.get(w.id), proj_id: PID, seq_num: (i + 1) * 10, proj_node_flag: 'N', status_code: 'WS_Open', wbs_short_name: String(i + 1), wbs_name: w.name, parent_wbs_id: wbsNo.get(w.parent) || root }))]),
+      ...(types.length ? table('ACTVTYPE', Object.keys(types[0]), types) : []), ...table('TASK', Object.keys(tasks[0] || { task_id: 1 }), tasks), ...(codes.length ? table('ACTVCODE', Object.keys(codes[0]), codes) : []),
+      ...table('TASKPRED', ['task_pred_id', 'task_id', 'pred_task_id', 'proj_id', 'pred_proj_id', 'pred_type', 'lag_hr_cnt'], preds), ...(given.length ? table('TASKACTV', Object.keys(given[0]), given) : []), '%E', ''];
+    const body = lines.join('\r\n'), western = ansi(body); if (!western) notes.push('Some names use letters that Primavera\'s usual file encoding cannot hold, so this file is written in UTF-8. Check the names after importing it. The Microsoft Project (.xml) export always keeps them.');
+    return { bytes: western || new TextEncoder().encode(body), notes };
+  }
+
+  /* ═══ Microsoft Project XML ═══ */
+  const unesc = (s) => s.replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot|apos);/gi, (m, e) => { if (e[0] !== '#') return { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[e.toLowerCase()]; const c = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1); return c > 0 && c < 0x110000 ? String.fromCodePoint(c) : ''; });
+  /** A small XML reader: elements and text, no document types, so nothing in a file can expand or reach outside it. */
+  function xml(src) {
+    if (/<!DOCTYPE|<!ENTITY/i.test(src)) throw new ScheduleError('That XML file declares its own entities, which are not accepted.');
+    const re = /<!--[\s\S]*?-->|<!\[CDATA\[([\s\S]*?)\]\]>|<\?[\s\S]*?\?>|<(\/?)([\w:.-]+)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>|([^<]+)/g;
+    const rootNode = { n: '', kids: [], t: '' }, stack = [rootNode]; let m;
+    while ((m = re.exec(src))) {
+      const top = stack[stack.length - 1];
+      if (m[1] !== undefined) top.t += m[1]; else if (m[6] !== undefined) top.t += unesc(m[6]);
+      else if (m[3]) { const n = m[3].replace(/^.*:/, ''); if (m[2]) { if (stack.length < 2 || top.n !== n) throw new ScheduleError('That XML file is damaged.'); stack.pop(); } else { const k = { n, kids: [], t: '' }; top.kids.push(k); if (!m[5]) { stack.push(k); if (stack.length > 60) throw new ScheduleError('That XML file is nested too deeply.'); } } }
+    }
+    if (stack.length !== 1) throw new ScheduleError('That XML file is cut short.');
+    return rootNode.kids[0];
+  }
+  const kid = (n, k) => (n ? n.kids.find((x) => x.n === k) : undefined), kids = (n, k) => (n ? n.kids.filter((x) => x.n === k) : []), val = (n, k) => { const x = kid(n, k); return x ? x.t.trim() : ''; };
+  const minutes = (s) => { const m = /^-?P(?:(\d+)D)?T?(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?$/.exec(s || ''); return m ? (+m[1] || 0) * 1440 + (+m[2] || 0) * 60 + (+m[3] || 0) + (+m[4] || 0) / 60 : 0; };
+  const MSC = { 1: 'ALAP', 2: 'MS', 3: 'MF', 4: 'SNET', 5: 'SNLT', 6: 'FNET', 7: 'FNLT' };
+  const ELAPSED = new Set([4, 6, 8, 10, 12, 36, 38, 40, 42, 44]), PERCENT = new Set([19, 20, 51, 52]);
+  const ID_FIELD = '188743731'; // Text1
+
+  function readMsp(data) {
+    const rootNode = xml(decode(data)), notes = [];
+    if (rootNode && rootNode.n === 'APIBusinessObjects') throw new ScheduleError('That is a Primavera P6 XML file. In P6, export as XER instead and open that.');
+    if (!rootNode || rootNode.n !== 'Project' || !kid(rootNode, 'Tasks')) throw new ScheduleError('That is not a Microsoft Project XML file. In Project, use File > Save As > XML.');
+    const perDay = +val(rootNode, 'MinutesPerDay') || 480, raw = new Map(kids(kid(rootNode, 'Calendars'), 'Calendar').map((c) => [val(c, 'UID'), c]));
+    let recurring = 0;
+    const times = (n) => kids(kid(n, 'WorkingTimes'), 'WorkingTime').map((w) => [val(w, 'FromTime').slice(0, 5), val(w, 'ToTime').slice(0, 5)]).filter((x) => x[0]).map(([a, b]) => [a, b === '00:00' ? '24:00' : b]);
+    const readCal = (uid, depth) => {
+      const c = raw.get(uid), base = c && depth < 8 && raw.has(val(c, 'BaseCalendarUID')) && val(c, 'BaseCalendarUID') !== uid ? readCal(val(c, 'BaseCalendarUID'), depth + 1) : null;
+      const out = base || { week: C.weekOf(E.DAYS.slice(1, 6)), holidays: [], exceptions: [] }; if (!c) return out;
+      const span = (from, to, hours, name) => { const a = E.dayIndex(from.slice(0, 10)), b = E.dayIndex((to || from).slice(0, 10)); if (!(b >= a) || b - a > 1500) return; for (let i = a; i <= b; i++) { const d = E.fromIndex(i); if (hours.length) out.exceptions.push({ date: d, hours }); else out.holidays.push({ date: d, name }); } };
+      const wds = kids(kid(c, 'WeekDays'), 'WeekDay'), modern = kids(kid(c, 'Exceptions'), 'Exception');
+      if (!wds.length && !base && depth === 0) notes.push(`Calendar "${val(c, 'Name')}" gives no working hours, so a Monday to Friday, 8-hour week was assumed.`);
+      for (const w of wds) { const t = +val(w, 'DayType'), work = val(w, 'DayWorking') === '1'; if (t >= 1 && t <= 7) out.week[E.DAYS[t - 1]] = work ? times(w) : []; else if (!modern.length) { const tp = kid(w, 'TimePeriod'); if (tp) span(val(tp, 'FromDate'), val(tp, 'ToDate'), work ? times(w) : [], ''); } }
+      for (const x of modern) { const tp = kid(x, 'TimePeriod'); if (!tp) continue; if (+val(x, 'Type') > 1 && +val(x, 'Occurrences') > 1) { recurring++; continue; } span(val(tp, 'FromDate'), val(tp, 'ToDate'), val(x, 'DayWorking') === '1' ? times(x) : [], val(x, 'Name')); }
+      return out;
+    };
+    const tnodes = kids(kid(rootNode, 'Tasks'), 'Task').filter((t) => val(t, 'IsNull') !== '1' && val(t, 'UID') !== '0');
+    const projCal = val(rootNode, 'CalendarUID') || [...raw.keys()][0] || '1', usedCals = new Set([projCal]);
+    for (const t of tnodes) { const c = val(t, 'CalendarUID'); if (c && c !== '-1' && raw.has(c)) usedCals.add(c); }
+    const calendars = [...usedCals].map((id) => { const c = readCal(id, 0); return { id, name: raw.has(id) ? val(raw.get(id), 'Name') : 'Standard', hours_per_day: perDay / 60, ...c }; });
+    const cals = new Map(calendars.map((c) => [c.id, new E.Calendar(c)]));
+    if (recurring) notes.push(`${plural(recurring, 'repeating calendar exception')} could not be read. Add those days to the calendar by hand.`);
+
+    const alias = kids(kid(rootNode, 'ExtendedAttributes'), 'ExtendedAttribute').some((x) => val(x, 'FieldID') === ID_FIELD && /activity id/i.test(val(x, 'Alias')));
+    const rn = new Map(kids(kid(rootNode, 'Resources'), 'Resource').map((r) => [val(r, 'UID'), val(r, 'Name')])), res = new Map();
+    for (const a of kids(kid(rootNode, 'Assignments'), 'Assignment')) { const n = rn.get(val(a, 'ResourceUID')); if (n) (res.get(val(a, 'TaskUID')) || res.set(val(a, 'TaskUID'), []).get(val(a, 'TaskUID'))).push(n); }
+
+    const wbs = [], activities = [], idOf = new Map(), nodeOf = new Map(), kidsOf = new Map(), source = new Map(), stack = [], usedIds = new Set(); let manual = 0, inactive = 0, eDur = 0;
+    const title = val(rootNode, 'Title') || val(rootNode, 'Name').replace(/\.(xml|mpp)$/i, '');
+    const s0 = val(rootNode, 'StartDate') || tnodes.map((t) => val(t, 'Start')).filter(E.isDate).sort()[0];
+    if (!s0) throw new ScheduleError('That file has no start date.');
+    for (const t of tnodes) {
+      const uid = val(t, 'UID'), level = +val(t, 'OutlineLevel') || (val(t, 'OutlineNumber') || '1').split('.').length;
+      if (val(t, 'Active') === '0') { inactive++; continue; }
+      nodeOf.set(uid, t); while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
+      const parent = stack.length ? stack[stack.length - 1].uid : '';
+      for (const u of stack) kidsOf.get(u.uid).push(uid);
+      if (val(t, 'Summary') === '1') { wbs.push({ id: `S${uid}`, parent: parent ? `S${parent}` : '', name: val(t, 'Name') }); kidsOf.set(uid, []); stack.push({ uid, level }); continue; }
+      const cid = usedCals.has(val(t, 'CalendarUID')) ? val(t, 'CalendarUID') : projCal; let k = cals.get(cid), calendar = cid;
+      const dur = minutes(val(t, 'Duration')), rem = val(t, 'RemainingDuration'); let days = dur / (k.hours * 60);
+      if (ELAPSED.has(+val(t, 'DurationFormat')) && dur) { eDur++; days = dur / 1440; calendar = '24h'; if (!cals.has('24h')) { const c = { id: '24h', name: '24 hours', hours_per_day: 24, week: C.weekOf(E.DAYS, [['00:00', '24:00']]), holidays: [], exceptions: [] }; calendars.push(c); cals.set('24h', new E.Calendar(c)); } k = cals.get('24h'); }
+      let id = alias ? kids(t, 'ExtendedAttribute').filter((x) => val(x, 'FieldID') === ID_FIELD).map((x) => val(x, 'Value'))[0] : ''; if (!id || usedIds.has(id)) id = uid; while (usedIds.has(id)) id += '*'; usedIds.add(id); idOf.set(uid, id);
+      if (val(t, 'Manual') === '1') manual++;
+      const ms = val(t, 'Milestone') === '1' && !dur, hasPred = kids(t, 'PredecessorLink').length, a = { id, name: val(t, 'Name'), type: ms || !dur ? (hasPred ? 'finish_milestone' : 'start_milestone') : 'task', wbs: parent ? `S${parent}` : '', calendar, duration: round(days), trade: val(t, 'Contact') || '', percent: +val(t, 'PercentComplete') || 0 };
+      const as = val(t, 'ActualStart'), af = val(t, 'ActualFinish');
+      if (E.isDate(as)) a.actual_start = tidy(as, k, false); if (E.isDate(af) && a.percent === 100) a.actual_finish = tidy(af, k, true);
+      if (!a.actual_start) a.percent = 0; else if (!a.actual_finish && rem && dur) a.remaining = round(minutes(rem) / (k.hours * 60));
+      if (a.actual_start && !a.actual_finish && E.isDate(val(t, 'Resume'))) a.resume = tidy(val(t, 'Resume'), k, false);
+      const ct = MSC[val(t, 'ConstraintType')], cd = val(t, 'ConstraintDate'); if (ct && (ct === 'ALAP' || E.isDate(cd))) a.constraint = { type: ct, date: ct === 'ALAP' ? '' : tidy(cd, k, /^(FN|FO|MF)/.test(ct)) };
+      if (res.has(uid)) a.resources = res.get(uid).join(', '); if (+val(t, 'Cost')) a.cost = round(+val(t, 'Cost') / 100, 2); if (val(t, 'Notes')) a.notes = val(t, 'Notes');
+      const bl = kids(t, 'Baseline').find((b) => (val(b, 'Number') || '0') === '0'); if (bl && E.isDate(val(bl, 'Start')) && E.isDate(val(bl, 'Finish'))) a.baseline = { start: val(bl, 'Start').slice(0, 10), finish: val(bl, 'Finish').slice(0, 10), duration: round(minutes(val(bl, 'Duration')) / (k.hours * 60)) };
+      if (!a.actual_finish && E.isDate(val(t, 'Start')) && E.isDate(val(t, 'Finish'))) source.set(id, { es: a.actual_start ? null : E.parse(val(t, 'Start')).min, ef: E.parse(val(t, 'Finish')).min, tf: val(t, 'TotalSlack') === '' ? null : +val(t, 'TotalSlack') / 10 });
+      activities.push(a);
+    }
+    // MS Project lets a summary row carry logic. It is moved to the work inside: what follows the group waits for all of it.
+    const leaves = (uid) => (kidsOf.has(uid) ? kidsOf.get(uid).filter((u) => idOf.has(u)) : idOf.has(uid) ? [uid] : []), links = []; let grouped = 0;
+    for (const [uid, t] of nodeOf) for (const l of kids(t, 'PredecessorLink')) {
+      const from = val(l, 'PredecessorUID'), type = { 0: 'FF', 1: 'FS', 2: 'SF', 3: 'SS' }[val(l, 'Type') || '1'] || 'FS', fmt = +val(l, 'LagFormat') || 7, amount = +val(l, 'LinkLag') || 0; let first = null;
+      if (kidsOf.has(uid) || kidsOf.has(from)) grouped++;
+      for (const f of leaves(from)) for (const to of leaves(uid)) {
+        const fa = activities.find((a) => a.id === idOf.get(f)), k = cals.get(fa.calendar); first = fa;
+        const el = ELAPSED.has(fmt), lag = PERCENT.has(fmt) ? (amount / 100) * fa.duration : el ? amount / 10 / 1440 : amount / 10 / (k.hours * 60);
+        links.push({ from: idOf.get(f), to: idOf.get(to), type, lag: round(lag), ...(el && lag ? { elapsed: true } : {}) });
+      }
+    }
+    if (grouped) notes.push(`${plural(grouped, 'link')} on summary rows ${grouped === 1 ? 'was' : 'were'} moved to the activities inside them.`);
+    if (manual) notes.push(`${plural(manual, 'manually scheduled task')} will now follow the logic instead of staying on typed dates.`);
+    if (inactive) notes.push(`${plural(inactive, 'inactive task')} left out.`);
+    if (eDur) notes.push(`${plural(eDur, 'elapsed duration')} put on a 24-hour calendar.`);
+    if (res.size) notes.push('Resource names were kept. Units, work and levelling were not.');
+    const status = val(rootNode, 'StatusDate'); if (E.isDate(status)) notes.push('Unfinished work is scheduled from the status date onward. MS Project leaves late work in the past until told to move it.');
+    else if (activities.some((a) => a.actual_start)) notes.push('There is progress but no status date, so the project start is used. Set the data date.');
+    const project = C.clean({ format: 'openschedule', project: { id: '', name: title, start: s0.slice(0, 10), data_date: E.isDate(status) ? E.fromIndex(E.dayIndex(status.slice(0, 10)) + (+status.slice(11, 13) >= 12 ? 1 : 0)) : s0.slice(0, 10), default_calendar: projCal, critical_float: +val(rootNode, 'CriticalSlackLimit') || 0 }, calendars, wbs, activities, links, ...(activities.some((a) => a.baseline) ? { baseline_info: { name: 'MS Project baseline', date: '', finish: activities.map((a) => (a.baseline ? a.baseline.finish : '')).sort().pop() } } : {}) });
+    return { project, notes, source, kind: 'Microsoft Project' };
+  }
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  /** A Microsoft Project XML file (open it with File > Open in Project). Returns { bytes, notes }. */
+  function writeMsp(p) {
+    const r = E.schedule(p), notes = [], s = p.project, el = (n, v) => (v === '' || v == null ? '' : `<${n}>${esc(v)}</${n}>`), T = (min) => E.iso(min) + ':00', pt = (min) => `PT${Math.floor(min / 60)}H${Math.round(min % 60)}M0S`;
+    const calNo = new Map(p.calendars.map((c, i) => [c.id, i + 1])), back = { ...invert(MSC), SO: '2', FO: '3' }, dc = r.defaultCal;
+    const wt = (l) => (l.length ? `<WorkingTimes>${l.slice(0, 5).map(([a, b]) => `<WorkingTime><FromTime>${a}:00</FromTime><ToTime>${b === '24:00' ? '00:00' : b}:00</ToTime></WorkingTime>`).join('')}</WorkingTimes>` : '');
+    const cal = (c) => { const ex = new Map(); for (const h of c.holidays) ex.set(h.date, { hours: [], name: h.name }); for (const x of c.exceptions) ex.set(x.date, x);
+      return `<Calendar><UID>${calNo.get(c.id)}</UID>${el('Name', c.name)}<IsBaseCalendar>1</IsBaseCalendar><BaseCalendarUID>-1</BaseCalendarUID><WeekDays>${E.DAYS.map((d, i) => `<WeekDay><DayType>${i + 1}</DayType><DayWorking>${c.week[d].length ? 1 : 0}</DayWorking>${wt(c.week[d])}</WeekDay>`).join('')}</WeekDays>${ex.size ? `<Exceptions>${[...ex].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, x]) => `<Exception><EnteredByOccurrences>0</EnteredByOccurrences><TimePeriod><FromDate>${d}T00:00:00</FromDate><ToDate>${d}T23:59:00</ToDate></TimePeriod><Occurrences>1</Occurrences>${el('Name', x.name || 'Non-work day')}<Type>1</Type><DayWorking>${x.hours.length ? 1 : 0}</DayWorking>${wt(x.hours)}</Exception>`).join('')}</Exceptions>` : ''}</Calendar>`; };
+    const uid = new Map(), out = [], kidsW = new Map(), byW = new Map(); let n = 0, softened = 0, second = 0;
+    for (const w of p.wbs) (kidsW.get(w.parent || '') || kidsW.set(w.parent || '', []).get(w.parent || '')).push(w); for (const a of p.activities) (byW.get(a.wbs || '') || byW.set(a.wbs || '', []).get(a.wbs || '')).push(a);
+    p.activities.forEach((a, i) => uid.set(a.id, i + 1)); const into = new Map(); for (const l of r.links) (into.get(l.to) || into.set(l.to, []).get(l.to)).push(l);
+    const total = (id) => (byW.get(id) || []).length + (kidsW.get(id) || []).reduce((t, w) => t + total(w.id), 0);
+    const task = (a, num_) => {
+      const x = r.acts.get(a.id), k = x.cal, ms = E.isMilestone(a), c = a.constraint && back[a.constraint.type] ? a.constraint : null, dur = x.spans ? k.W(x.ef) - k.W(x.es) : k.minutes(a.duration);
+      if (c && (c.type === 'SO' || c.type === 'FO')) softened++; if (a.constraint2) second++;
+      const cd = c && c.date ? (() => { const q = E.parse(c.date), sp = k.spansOn(Math.floor(q.min / 1440)), end = /^(FN|FO|MF)/.test(c.type); return T(q.dateOnly ? q.min + (sp.length ? (end ? sp[sp.length - 1][1] : sp[0][0]) : 480) : q.min); })() : '';
+      return `<Task><UID>${uid.get(a.id)}</UID><ID>${++n}</ID>${el('Name', a.name)}<Active>1</Active><Manual>0</Manual><Type>1</Type>${el('Contact', a.trade)}<OutlineNumber>${num_}</OutlineNumber><OutlineLevel>${num_.split('.').length}</OutlineLevel><Start>${T(x.es)}</Start><Finish>${T(x.ef)}</Finish><Duration>${pt(dur)}</Duration><DurationFormat>7</DurationFormat>${x.started && !x.done ? `<Resume>${T(x.rs)}</Resume>` : ''}<EffortDriven>0</EffortDriven><Milestone>${ms ? 1 : 0}</Milestone><Summary>0</Summary><Critical>${x.critical ? 1 : 0}</Critical>${x.tfMin != null && !x.done ? `<TotalSlack>${x.tfMin * 10}</TotalSlack>` : ''}<PercentComplete>${x.done ? 100 : Math.round(a.duration ? (1 - x.dur / k.minutes(a.duration)) * 100 : 0) || 0}</PercentComplete>${x.started ? `<ActualStart>${T(x.es)}</ActualStart>` : ''}${x.done ? `<ActualFinish>${T(x.ef)}</ActualFinish>` : ''}<RemainingDuration>${pt(x.done ? 0 : x.spans ? dur : x.dur)}</RemainingDuration><ConstraintType>${c ? back[c.type] : 0}</ConstraintType><CalendarUID>${a.calendar && a.calendar !== s.default_calendar ? calNo.get(a.calendar) : -1}</CalendarUID>${el('ConstraintDate', cd)}${a.id === last ? `<Deadline>${s.must_finish.slice(0, 10)}T17:00:00</Deadline>` : ''}${el('Notes', a.notes)}${(into.get(a.id) || []).map((l) => `<PredecessorLink><PredecessorUID>${uid.get(l.from)}</PredecessorUID><Type>${{ FF: 0, FS: 1, SF: 2, SS: 3 }[l.type]}</Type><CrossProject>0</CrossProject><LinkLag>${Math.round(l.lagMin * 10)}</LinkLag><LagFormat>${l.elapsed ? 8 : 7}</LagFormat></PredecessorLink>`).join('')}<ExtendedAttribute><FieldID>${ID_FIELD}</FieldID>${el('Value', a.id)}</ExtendedAttribute>${a.baseline ? `<Baseline><Number>0</Number><Start>${a.baseline.start}T08:00:00</Start><Finish>${a.baseline.finish}T17:00:00</Finish><Duration>${pt(k.minutes(a.baseline.duration))}</Duration><DurationFormat>7</DurationFormat></Baseline>` : ''}</Task>`;
+    };
+    // the contract finish goes on the last activity to finish, as a Project deadline: it shows a warning, and moves nothing
+    const last = s.must_finish ? p.activities.filter((a) => !E.spansOthers(a)).reduce((m, a) => { const f = r.acts.get(a.id).ef; return !m || f > r.acts.get(m).ef || (f === r.acts.get(m).ef && E.isMilestone(a)) ? a.id : m; }, '') : '';
+    const crews = new Map(), jobs = []; for (const a of p.activities) for (const n1 of new Set(String(a.resources || '').split(',').map((v) => v.trim()).filter(Boolean))) { if (!crews.has(n1)) crews.set(n1, crews.size + 1); jobs.push([uid.get(a.id), crews.get(n1)]); }
+    let sums = 100000;
+    const walk = (id, prefix) => { let i = 0; const at = () => (prefix ? `${prefix}.${++i}` : String(++i)); for (const a of byW.get(id) || []) out.push(task(a, at())); for (const w of kidsW.get(id) || []) { if (!total(w.id)) continue; const o = at(); out.push(`<Task><UID>${++sums}</UID><ID>${++n}</ID>${el('Name', w.name)}<Active>1</Active><Manual>0</Manual><OutlineNumber>${o}</OutlineNumber><OutlineLevel>${o.split('.').length}</OutlineLevel><Summary>1</Summary></Task>`); walk(w.id, o); } };
+    walk('', '');
+    if (p.calendars.some((c) => c.hours_per_day !== dc.hours)) notes.push(`MS Project shows every task in ${dc.hours}-hour days, so durations on other calendars will read differently. The dates are the same.`);
+    if (s.lag_calendar !== 'successor' && r.links.some((l) => l.lagMin && !l.elapsed && l.cal !== r.acts.get(l.to).cal)) notes.push('MS Project counts lag on the successor\'s calendar, so a few dates may move where linked activities use different calendars.');
+    if (softened) notes.push('"Start on" and "Finish on" became MS Project\'s "Must" constraints, which are stricter.'); if (second) notes.push(`${plural(second, 'second constraint')} left out: MS Project allows one per task.`);
+    if (last) notes.push(`The contract finish is a deadline on ${last}.`); if (crews.size) notes.push('Resource names went across. Units and work were not in the schedule, so each is at 100%.');
+    const x = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Project xmlns="http://schemas.microsoft.com/project"><SaveVersion>14</SaveVersion>${el('Name', s.name + '.xml')}${el('Title', s.name)}<ScheduleFromStart>1</ScheduleFromStart><StartDate>${T(dc.nextStart(E.parse(s.start || s.data_date).min))}</StartDate><FinishDate>${T(r.finish)}</FinishDate><CriticalSlackLimit>${Math.max(0, Math.round(s.critical_float))}</CriticalSlackLimit><CalendarUID>${calNo.get(s.default_calendar)}</CalendarUID><DefaultStartTime>08:00:00</DefaultStartTime><DefaultFinishTime>17:00:00</DefaultFinishTime><MinutesPerDay>${dc.hours * 60}</MinutesPerDay><MinutesPerWeek>${dc.hours * 300}</MinutesPerWeek><DaysPerMonth>20</DaysPerMonth><StatusDate>${T(r.dataDate)}</StatusDate><NewTasksAreManual>0</NewTasksAreManual><ExtendedAttributes><ExtendedAttribute><FieldID>${ID_FIELD}</FieldID><FieldName>Text1</FieldName><Alias>Activity ID</Alias></ExtendedAttribute></ExtendedAttributes><Calendars>${p.calendars.map(cal).join('')}</Calendars><Tasks>${out.join('\n')}</Tasks>${crews.size ? `<Resources>${[...crews].map(([n1, i]) => `<Resource><UID>${i}</UID><ID>${i}</ID>${el('Name', n1)}<Type>1</Type></Resource>`).join('')}</Resources><Assignments>${jobs.map(([t, q], i) => `<Assignment><UID>${i + 1}</UID><TaskUID>${t}</TaskUID><ResourceUID>${q}</ResourceUID><Units>1</Units></Assignment>`).join('')}</Assignments>` : ''}</Project>\n`;
+    return { bytes: new TextEncoder().encode(x), notes };
+  }
+
+  /* ═══ Excel and CSV ═══ */
+  function parseCsv(s) {
+    const head = s.slice(0, 2000), sep = [',', ';', '\t'].map((c) => [c, head.split(c).length]).sort((a, b) => b[1] - a[1])[0][0], out = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; } else if (c === '"' && !cell) q = true; else if (c === sep) { row.push(cell); cell = ''; } else if (c === '\n') { row.push(cell.replace(/\r$/, '')); out.push(row); row = []; cell = ''; } else cell += c; }
+    if (cell || row.length) { row.push(cell); out.push(row); } return out;
+  }
+  const HEAD = { id: ['código', 'codigo', 'identifiant', 'vorgangsnr', 'nr', 'kod', 'identificador', '標識號', '标识号', '编号', '番号', '번호', 'المعرف', 'activityid', 'id', 'taskid', 'code', 'activitycode', 'no', 'uniqueid', 'taskcode', 'item'], name: ['nombre', 'nombredetarea', 'nombredelaactividad', 'actividad', 'tarea', 'nomdelatâche', 'tâche', 'activité', 'vorgangsname', 'vorgang', 'aktivität', 'nome', 'nomedatarefa', 'atividade', 'tarefa', 'nomeattività', 'attività', 'nazwazadania', 'zadanie', 'nazwa', 'görevadı', 'görev', 'faaliyet', '任务名称', '名称', '作業名', 'タスク名', '작업이름', '작업명', 'اسمالمهمة', 'المهمة', 'النشاط', 'activityname', 'name', 'taskname', 'description', 'activity', 'task', 'activitydescription', 'work', 'taskdescription'], duration: ['duración', 'duracion', 'durée', 'dauer', 'duração', 'durata', 'czastrwania', 'czas', 'süre', '工期', '期間', '기간', 'المدة', 'duration', 'originalduration', 'origdur', 'od', 'dur', 'days', 'durationdays', 'plannedduration', 'atcompletionduration', 'workingdays'], remaining: ['remainingduration', 'rd', 'remdur', 'remaining'], predecessors: ['predecesoras', 'predecesora', 'predecesores', 'prédécesseurs', 'prédécesseur', 'vorgänger', 'predecessoras', 'predecessora', 'predecessori', 'predecessore', 'poprzedniki', 'poprzednik', 'öncüller', 'öncül', '前置任务', '先行タスク', '先行作業', '선행작업', 'السوابق', 'predecessors', 'predecessor', 'preds', 'pred', 'dependson', 'dependencies', 'predecessordetails', 'after'], start: ['comienzo', 'inicio', 'début', 'anfang', 'beginn', 'início', 'inizio', 'rozpoczęcie', 'początek', 'başlangıç', '开始时间', '开始', '開始日', '開始', '시작', '시작날짜', 'البدء', 'البداية', 'start', 'startdate', 'plannedstart', 'earlystart', 'begin'], finish: ['fin', 'ende', 'término', 'termino', 'conclusão', 'fine', 'zakończenie', 'koniec', 'bitiş', '完成时间', '完成', '終了日', '終了', '완료', '완료날짜', 'الانتهاء', 'النهاية', 'finish', 'finishdate', 'end', 'enddate', 'plannedfinish', 'earlyfinish'], percent: ['completado', 'achevé', 'abgeschlossen', 'concluído', 'completato', 'ukończono', 'tamamlandı', '완료율', '达成率', '達成率', 'مكتمل', 'percentcomplete', 'complete', 'percent', 'progress', 'activitycomplete', 'physicalcomplete', 'durationcomplete'], actual_start: ['actualstart', 'as'], actual_finish: ['actualfinish', 'af', 'actualend'], trade: ['responsable', 'contratista', 'subcontratista', 'entreprise', 'lot', 'gewerk', 'firma', 'responsável', 'empreiteiro', 'impresa', 'wykonawca', 'taşeron', '班组', '분야', 'المقاول', 'trade', 'responsible', 'responsibility', 'responsibleparty', 'subcontractor', 'contractor', 'crew', 'sub', 'company', 'owner'], wbs: ['edt', 'eap', 'fase', 'phase', 'grupo', 'groupe', 'gruppe', 'pspcode', 'sgp', 'aşama', 'wbs', 'wbsname', 'phase', 'section', 'group', 'stage'], area: ['ubicación', 'zona', 'nivel', 'niveau', 'bereich', 'localização', 'posizione', 'piętro', 'kat', '位置', '場所', '위치', 'الموقع', 'area', 'location', 'level', 'zone', 'floor'], cost: ['cost', 'budget', 'value', 'budgetedcost', 'budgetedtotalcost', 'amount'], type: ['type', 'activitytype'], calendar: ['calendar', 'calendarname'], csi: ['csi', 'specsection', 'costcode', 'masterformat'], baseline_start: ['baselinestart', 'blstart', 'blprojectstart'], baseline_finish: ['baselinefinish', 'blfinish', 'blprojectfinish'], notes: ['notes', 'comments', 'remarks'] };
+  // headers in other languages are matched without accents, so "Duración" and "DURACION" are the same
+  const key = (s) => String(s).toLowerCase().replace(/ı/g, 'i').replace(/ł/g, 'l').normalize('NFD').replace(/[^\p{L}]/gu, '').normalize('NFC');
+  for (const k of Object.keys(HEAD)) HEAD[k] = HEAD[k].map(key);
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  /** Dates as people and programs write them. P6 marks an actual date with " A" and a constrained one with "*". */
+  function anyDate(v, dayFirst) {
+    if (v === '' || v == null) return null;
+    if (typeof v === 'number') return v > 20000 && v < 80000 ? { date: E.fromIndex(EPOCH + Math.floor(v)) } : null;
+    let s = String(v).trim(); const actual = /\sA\*?$/.test(s), fixed = /\*$/.test(s); s = s.replace(/\s*A?\*?$/, '').replace(/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+/i, '').replace(/[T ]\d{1,2}:\d{2}.*$/, '').trim();
+    const y4 = (y) => (y.length === 2 ? `20${y}` : y), mk = (y, m, d) => { const t = `${y4(y)}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; return E.isDate(t) ? { date: t, actual, fixed } : null; }; let m;
+    if ((m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s))) return mk(m[1], m[2], m[3]);
+    if ((m = /^(\d{1,2})[-/. ]([a-z]{3})[a-z]*[-/. ,]+(\d{2,4})$/i.exec(s))) return mk(m[3], MON[m[2].toLowerCase()], m[1]);
+    if ((m = /^([a-z]{3})[a-z]*\.?[- ](\d{1,2}),?[- ](\d{2,4})$/i.exec(s))) return mk(m[3], MON[m[1].toLowerCase()], m[2]);
+    if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/.exec(s))) return dayFirst ? mk(m[3], m[2], m[1]) : mk(m[3], m[1], m[2]);
+    return null;
+  }
+  /** Which schedule column a heading names, or ''. */
+  const heading = (t) => { const k = key(t); return k ? Object.keys(HEAD).find((f) => HEAD[f].includes(k)) || '' : ''; };
+  function readRows(rows, name) {
+    const notes = [];
+    let best = -1, map = {}, score = 0;
+    rows.slice(0, 30).forEach((r, i) => { const m = {}; r.forEach((c, x) => { const k = key(c); for (const f of Object.keys(HEAD)) if (m[f] === undefined && HEAD[f].includes(k)) { m[f] = x; break; } }); const n = Object.keys(m).length; if (m.name !== undefined && n > score) { best = i; map = m; score = n; } });
+    if (best < 0 || (map.duration === undefined && map.start === undefined)) throw new ScheduleError('No schedule was found in that sheet. It needs a heading row with an activity name, and a duration or dates.');
+    const body = rows.slice(best + 1).filter((r) => String(r[map.name] == null ? '' : r[map.name]).trim());
+    if (!body.length) throw new ScheduleError('There are no activities under the headings.');
+    const dateCols = ['start', 'finish', 'actual_start', 'actual_finish', 'baseline_start', 'baseline_finish'].filter((k) => map[k] !== undefined);
+    const slashes = body.flatMap((r) => dateCols.map((k) => /^\D*(\d{1,2})[-/.](\d{1,2})[-/.]\d{2,4}/.exec(String(r[map[k]] == null ? '' : r[map[k]])))).filter(Boolean);
+    const dayFirst = slashes.some((m) => +m[1] > 12); if (slashes.length && !dayFirst && !slashes.some((m) => +m[2] > 12)) notes.push('Dates like 3/4/2026 were read as month/day. If yours are day/month, change them to 4-Mar-2026 and import again.');
+    const cell = (r, k) => (map[k] === undefined ? '' : r[map[k]] == null ? '' : r[map[k]]), D = (r, k) => anyDate(cell(r, k), dayFirst);
+    const starts = body.map((r) => D(r, 'start')).filter(Boolean).map((x) => x.date).sort(), p = C.blank({ name: name || 'Imported schedule', start: starts[0] }); if (!starts.length) notes.push(`There are no start dates, so the schedule starts today (${p.project.start}).`);
+    const cal = new E.Calendar(p.calendars[0]), seen = new Set(), raw = []; let guessed = 0, badDur = 0, actuals = false, latest = '';
+    body.forEach((r, i) => {
+      let id = C.text(cell(r, 'id'), 40).replace(/\.0$/, '') || `A${1000 + i * 10}`; while (seen.has(id.toLowerCase())) id += '*'; seen.add(id.toLowerCase());
+      const s = D(r, 'start'), f = D(r, 'finish'), dv = cell(r, 'duration'), dm = /^\s*(\d+(?:\.\d+)?)\s*(e?)(d|day|days|w|wk|wks|week|weeks|h|hr|hrs|hours?|mo|mons?|months?)?\??\s*$/i.exec(String(dv)); let dur;
+      if (dm) dur = +dm[1] * (/^w/i.test(dm[3] || '') ? 5 : /^h/i.test(dm[3] || '') ? 1 / 8 : /^mo/i.test(dm[3] || '') ? 20 : 1); else if (s && f) { dur = Math.max(1, cal.countDays(E.dayIndex(s.date), E.dayIndex(f.date) + 1)); guessed++; } else { dur = 1; badDur++; }
+      const t = key(cell(r, 'type')), loe = /levelofeffort|^loe$/.test(t), as = D(r, 'actual_start') || (s && s.actual ? s : null), af = D(r, 'actual_finish') || (f && f.actual ? f : null);
+      const type = loe ? 'loe' : /startmilestone/.test(t) ? 'start_milestone' : dur === 0 || /milestone/.test(t) ? 'finish_milestone' : 'task';
+      const a = { id, name: cell(r, 'name'), type, wbs: cell(r, 'wbs'), duration: dur, trade: cell(r, 'trade'), area: cell(r, 'area'), csi: cell(r, 'csi'), notes: cell(r, 'notes'), cost: +String(cell(r, 'cost')).replace(/[$,£€\s]/g, '') || 0, percent: 0, _preds: String(cell(r, 'predecessors')), _start: s && s.date };
+      const pc = String(cell(r, 'percent')).replace('%', '').trim(); let pct = pc === '' ? 0 : +pc; if (!/%/.test(String(cell(r, 'percent'))) && typeof cell(r, 'percent') === 'number' && pct <= 1 && pct > 0) pct *= 100;
+      if (af) { a.actual_finish = af.date; a.actual_start = (as || s || af).date; a.percent = 100; } else if (as || (pct > 0 && s)) { a.actual_start = (as || s).date; a.percent = Math.max(0, Math.min(99, pct || 0)); if (pct >= 100 && f) { a.actual_finish = f.date; a.percent = 100; } }
+      if (map.remaining !== undefined && a.actual_start && !a.actual_finish && cell(r, 'remaining') !== '') { const rd = parseFloat(cell(r, 'remaining')); if (rd >= 0) a.remaining = rd; }
+      if (a.actual_start) { actuals = true; for (const d of [a.actual_start, a.actual_finish]) if (d && d > latest) latest = d; }
+      const bs = D(r, 'baseline_start'), bf = D(r, 'baseline_finish'); if (bs && bf) a.baseline = { start: bs.date, finish: bf.date, duration: dur };
+      raw.push(a);
+    });
+    for (const a of raw) if (a.wbs) { let parent = '', path = ''; for (const part of String(a.wbs).split(/\s+>\s+/).slice(0, 20)) { path += '\u0001' + part; let w = p.wbs.find((x) => x._p === path); if (!w) { w = { id: `W${p.wbs.length + 1}`, parent, name: part, _p: path }; p.wbs.push(w); } parent = w.id; } a.wbs = parent; }
+    const ids = raw.map((a) => a.id), bad = [];
+    for (const a of raw) for (const part of a._preds.split(/[,;\n]+/)) { if (!part.trim()) continue; try { for (const l of C.parsePreds(part, ids)) p.links.push({ ...l, to: a.id }); } catch (e) { bad.push(`${a.id}: ${part.trim()}`); } }
+    if (bad.length) notes.push(`${plural(bad.length, 'predecessor')} could not be read: ${bad.slice(0, 5).join('; ')}${bad.length > 5 ? ' and more' : ''}.`);
+    if (!p.links.length) { for (const a of raw) if (a._start && !a.actual_start) a.constraint = { type: 'SNET', date: a._start }; notes.push('There are no predecessors in this sheet, so it is a list of dates, not yet a schedule. Each activity was held to its start date; add logic to get a critical path.'); }
+    if (guessed) notes.push(`${plural(guessed, 'duration')} worked out from start and finish dates on a 5-day week.`); if (badDur) notes.push(`${plural(badDur, 'activity', 'activities')} had no readable duration and got 1 day.`);
+    p.activities = raw.map(({ _preds, _start, ...a }) => a);
+    if (actuals) { p.project.data_date = E.fromIndex(E.dayIndex(latest) + 1); notes.push(`The data date was set to ${p.project.data_date}, the day after the last actual date. Change it if that is wrong.`); }
+    if (raw.some((a) => a.baseline)) p.baseline_info = { name: 'Imported baseline', date: '', finish: raw.map((a) => (a.baseline ? a.baseline.finish : '')).sort().pop() };
+    const project = C.clean(p); E.schedule(project);
+    return { project, notes, source: new Map(), kind: 'spreadsheet' };
+  }
+
+  const COLUMNS = [['Activity ID', 'id'], ['Activity Name', 'name'], ['WBS', 'wbs'], ['Type', 'type'], ['Original Duration', 'duration'], ['Remaining Duration', 'remaining'], ['Percent Complete', 'percent'], ['Start', 'start'], ['Finish', 'finish'], ['Predecessors', 'predecessors'], ['Total Float', 'total_float'], ['Free Float', 'free_float'], ['Critical', 'critical'], ['Responsible', 'trade'], ['Area', 'area'], ['Actual Start', 'actual_start'], ['Actual Finish', 'actual_finish'], ['Baseline Start', 'baseline_start'], ['Baseline Finish', 'baseline_finish'], ['Days Late', 'slip']];
+  const cellOf = (v) => (v == null ? '' : v === true ? 'Yes' : v === false ? '' : v);
+  const grid = (p) => [COLUMNS.map((c) => c[0]), ...C.rows(p).map((r) => COLUMNS.map((c) => cellOf(c[1] === 'percent' ? `${r.percent}%` : /^actual/.test(c[1]) ? String(r[c[1]]).slice(0, 10) : r[c[1]])))];
+  /** The workbook: activities (the sheet other programs read), a summary, a bar chart in cells, the look-ahead and the links.
+   *  `tr` translates headings on the sheets meant for people; the activity and link sheets keep English headings so they open anywhere. */
+  function writeXlsx(p, more, opts = {}) {
+    const brand = opts.brand || {}, footer = [brand.name, brand.contact, brand.footer, brand.plain ? '' : 'OpenSchedule by Constructelligence'].filter(Boolean).join('   '); const tr = opts.tr || ((x) => x), r = E.schedule(p), rows = C.rows(p, r), sm = A().summary(p, r), day = (v) => String(v || '').slice(0, 10), D = (v, s) => ({ v: day(v), s: s || 'date' }), LOOKS = { duration: 'num', remaining: 'num', total_float: 'num', free_float: 'num', slip: 'num' };
+    const acts = { name: 'Activities', filter: true, freeze: 2, rows: [COLUMNS.map((c) => c[0]), ...rows.map((x) => COLUMNS.map(([, k]) => { const v = x[k]; if (/start$|finish$/.test(k)) return D(v); if (k === 'percent') return { v: x.percent / 100, s: 'pct' }; if ((k === 'total_float' && v < 0) || (k === 'slip' && v > 0)) return { v, s: 'badnum' }; return LOOKS[k] ? { v, s: LOOKS[k] } : cellOf(v); }))], widths: [11, 44, 26, 15, 10, 10, 10, 13, 13, 24, 8, 8, 8, 20, 14, 13, 13, 13, 13, 8] };
+    const late = (n) => (n > 0 ? { v: tr(`${n} ${n === 1 ? 'day' : 'days'} late`), s: 'bad' } : { v: tr(n < 0 ? `${-n} ${n === -1 ? 'day' : 'days'} early` : 'on time'), s: 'good' }), path = rows.filter((x) => x.longest_path && x.status !== 'complete').sort((a, b) => (a.start < b.start ? -1 : 1));
+    const facts = [[tr('Finish'), D(sm.finish, 'factdate')], ...(sm.contract_finish ? [[tr('Contract finish'), D(sm.contract_finish, 'factdate'), late(sm.days_late)]] : []), ...(sm.baseline_finish ? [[tr('Baseline'), D(sm.baseline_finish, 'factdate'), late(sm.slip_from_baseline)]] : []), [tr('Data date'), D(sm.data_date, 'factdate')], [tr('Complete'), { v: sm.percent_complete / 100, s: 'factpct' }], [tr('Activities'), { v: sm.activities, s: 'fact' }], [tr('Critical'), { v: sm.critical, s: 'fact' }]].map(([k, ...v]) => [{ v: k, s: 'muted' }, ...v]);
+    const summary = { name: tr('Summary'), head: 0, grid: false, ...(brand.logo ? { picture: { ...brand.logo, col: 0 }, heights: [52] } : {}), rows: [...(brand.logo ? [[]] : []), [{ v: p.project.name, s: 'title' }], [{ v: [brand.name, opts.watermark && opts.watermark !== 'logo' ? tr(opts.watermark) : ''].filter(Boolean).join('   '), s: 'muted' }], ...facts, [], [{ v: tr('Critical path'), s: 'bold' }], ['ID', tr('Activity'), tr('Trade'), tr('Start'), tr('Finish'), tr('Float')].map((v) => ({ v, s: 'head' })), ...path.map((x) => [x.id, x.name, x.trade, D(x.start), D(x.finish), { v: x.total_float, s: x.total_float < 0 ? 'badnum' : 'num' }])], widths: [18, 44, 24, 14, 14, 9] };
+    // the bar chart: one column a week, or a day on a short job
+    const lo0 = Math.floor(Math.min(r.start, r.dataDate) / E.DAY), hi = Math.ceil(r.finish / E.DAY), step = hi - lo0 <= 70 ? 1 : hi - lo0 <= 2100 ? 7 : 28, lo = step === 1 ? lo0 : lo0 - ((E.weekday(lo0) + 6) % 7), n = Math.ceil((hi - lo) / step), list = C.outline(p, rows), now = Math.floor((r.dataDate / E.DAY - lo) / step), LEFT = 6;
+    const paint = (es, ef, look) => Array.from({ length: n }, (_, i) => { const a = (lo + i * step) * E.DAY, b = a + step * E.DAY; return es < b && Math.max(ef, es + 1) > a ? { v: '', s: look(a) } : i === now ? { v: '', s: 'now' } : ''; });
+    const chart = { name: tr('Bar chart'), freeze: 2, grid: false, levels: [0, ...list.map((q) => Math.min(7, q.depth + (q.x ? 1 : 0)))], heights: [42], rows: [[...['ID', tr('Activity'), tr('Days'), tr('Start'), tr('Finish'), tr('Float')].map((v) => ({ v, s: 'head' })), ...Array.from({ length: n }, (_, i) => ({ v: E.fromIndex(lo + i * step), s: 'week' }))], ...list.map((q) => { if (q.w) return [{ v: '', s: 'group' }, { v: q.w.name, s: 'group' }, { v: '', s: 'group' }, D(E.day(q.es), 'groupdate'), D(E.finishDay(q.ef), 'groupdate'), { v: '', s: 'group' }, ...paint(q.es, q.ef, () => 'sum')]; const x = q.x, a = r.acts.get(x.id); return [x.id, x.name, { v: x.duration, s: 'num' }, D(x.start), D(x.finish), { v: x.total_float, s: x.total_float < 0 ? 'badnum' : 'num' }, ...paint(a.es, a.ef, (t) => (a.done || (a.started && t + step * E.DAY <= r.dataDate) ? 'done' : x.critical ? 'crit' : 'bar'))]; })], widths: [11, 40, 7, 13, 13, 7, ...Array(n).fill(step === 1 ? 3 : 2.6)] };
+    const la = A().lookahead(p, 3), look = { name: tr('Look-ahead'), filter: true, rows: [['ID', 'Activity', 'Trade', 'Area', 'Start', 'Finish', 'Float', 'Waiting on', 'Open roadblocks'].map(tr), ...la.rows.map((x) => [x.id, x.name, x.trade, x.area, D(x.start), D(x.finish), { v: x.total_float, s: x.total_float < 0 ? 'badnum' : 'num' }, { v: x.waiting_on.map((w) => w.id).join(', '), s: 'wrap' }, { v: x.roadblocks.map((b) => `${b.what}${b.owner ? ` (${b.owner})` : ''}`).join('; '), s: 'wrap' }])], widths: [11, 40, 20, 14, 13, 13, 8, 20, 40] };
+    return X.workbook([acts, summary, chart, look, { name: 'Relationships', filter: true, rows: [['Predecessor', 'Successor', 'Type', 'Lag (days)', 'Elapsed'], ...p.links.map((l) => [l.from, l.to, l.type, { v: l.lag, s: 'num' }, l.elapsed ? 'Yes' : ''])] }, ...(more || [])].map((x) => ({ footer, ...x })));
+  }
+  // a cell that starts like a formula gets a leading apostrophe, so opening the file in Excel can never run it
+  const writeCsv = (p) => '\uFEFF' + grid(p).map((r) => r.map((v) => { let s = String(v); if (typeof v === 'string' && /^[=+\-@\t]/.test(s)) s = `'${s}`; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(',')).join('\r\n') + '\r\n';
+
+  /** Milestones (and anything else asked for) as all-day calendar entries. */
+  function writeIcs(p, pick) {
+    const t = (s) => String(s).replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, '\\n'), fold = (s) => { const out = []; let line = '', n = 0; for (const ch of s) { const b = new TextEncoder().encode(ch).length; if (n + b > 73) { out.push(line); line = ' '; n = 1; } line += ch; n += b; } return out.concat(line).join('\r\n'); }, d = (s, add) => E.fromIndex(E.dayIndex(s) + (add || 0)).replace(/-/g, '');
+    const now = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), list = C.rows(p).filter((r) => r.status !== 'complete' && (pick ? pick(r) : /milestone/.test(r.type)));
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OpenSchedule//EN', ...list.flatMap((r) => ['BEGIN:VEVENT', `UID:${encodeURIComponent((p.project.id || p.project.name) + '-' + r.id)}@openschedule`, `DTSTAMP:${now}`, `DTSTART;VALUE=DATE:${d(r.start)}`, `DTEND;VALUE=DATE:${d(r.finish, 1)}`, `SUMMARY:${t(`${r.id} ${r.name}`)}`, `DESCRIPTION:${t(`${p.project.name}. Forecast at data date ${p.project.data_date}. Float ${r.total_float} days.`)}`, 'END:VEVENT']), 'END:VCALENDAR', ''].map(fold).join('\r\n');
+  }
+
+  /** Open anything: works out what the file is from its name and contents. */
+  async function open(bytes, name, opts) {
+    const n = String(name || '').toLowerCase(), stem = String(name || '').replace(/^.*[\\/]/, '').replace(/\.[^.]*$/, '');
+    if (bytes.length > 80e6) throw new ScheduleError('That file is over 80 MB.');
+    if (bytes[0] === 0xd0 && bytes[1] === 0xcf) throw new ScheduleError(/\.xls$/.test(n) ? 'That is an old .xls file. Save it as .xlsx and try again.' : 'That is a Microsoft Project .mpp file, which only Project can read. In Project, use File > Save As > XML, then open that.');
+    if (bytes[0] === 0x50 && bytes[1] === 0x4b) { const sheets = await X.read(bytes); let err; for (const s of sheets) { try { return readRows(s.rows, stem); } catch (e) { err = err || e; } } throw err || new ScheduleError('That workbook is empty.'); }
+    const txt = decode(bytes, (opts || {}).encoding), head = txt.trimStart().slice(0, 400);
+    if (/^ERMHDR|^%T\t/.test(head)) return readXer(txt, opts);
+    if (head[0] === '<') return readMsp(txt);
+    if (head[0] === '{') { let o; try { o = JSON.parse(txt); } catch (e) { throw new ScheduleError('That file is not valid JSON.'); } return { project: C.clean(o), notes: [], source: new Map(), kind: 'OpenSchedule' }; }
+    if (/^%PDF/.test(head)) throw new ScheduleError('A PDF holds a picture of a schedule, not its logic. Ask for the .xer, the .xml or an Excel export.');
+    return readRows(parseCsv(txt), stem);
+  }
+
+  return { heading, open, readXer, writeXer, readMsp, writeMsp, readRows, parseCsv, writeXlsx, writeCsv, writeIcs, agreement, anyDate, grid };
+});

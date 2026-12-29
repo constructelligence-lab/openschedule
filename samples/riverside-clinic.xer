@@ -1,0 +1,189 @@
+ERMHDR	19.12	2026-12-29	Project	openschedule	OpenSchedule	dbxDatabaseNoName	Project Management	USD
+%T	PROJECT
+%F	proj_id	proj_short_name	clndr_id	last_recalc_date	plan_start_date	plan_end_date	scd_end_date	critical_path_type	critical_drtn_hr_cnt	def_complete_pct_type	project_flag	task_code_base	task_code_step	task_code_prefix
+%R	1	RC-104	1	2026-05-04 00:00	2026-03-02 08:00	2026-08-07 17:00	2026-08-12 17:00	CT_TotFloat	0	CP_Drtn	Y	1000	10	A
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	1	N	5-day week, 8 hours	1		CA_Project	8	40	172	2000	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||3()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||4()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||5()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||6()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||7()())))(0||Exceptions()((0||0(d|46023)())(0||1(d|46041)())(0||2(d|46069)())(0||3(d|46167)())(0||4(d|46192)())(0||5(d|46206)())(0||6(d|46272)())(0||7(d|46307)())(0||8(d|46337)())(0||9(d|46352)())(0||10(d|46381)())(0||11(d|46388)())(0||12(d|46405)())(0||13(d|46433)())(0||14(d|46538)())(0||15(d|46556)())(0||16(d|46573)())(0||17(d|46636)())(0||18(d|46671)())(0||19(d|46702)())(0||20(d|46716)())(0||21(d|46745)())(0||22(d|46752)())(0||23(d|46769)())(0||24(d|46804)())(0||25(d|46902)())(0||26(d|46923)())(0||27(d|46938)())(0||28(d|47000)())(0||29(d|47035)())(0||30(d|47067)())(0||31(d|47080)())(0||32(d|47112)())(0||33(d|47119)())(0||34(d|47133)())(0||35(d|47168)())(0||36(d|47266)())(0||37(d|47288)())(0||38(d|47303)())(0||39(d|47364)())(0||40(d|47399)())(0||41(d|47434)())(0||42(d|47444)())(0||43(d|47477)())))))
+%R	2	N	6-day week, 8 hours	1		CA_Project	8	48	206	2400	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||3()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||4()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||5()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||6()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||7()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))))(0||Exceptions()((0||0(d|46023)())(0||1(d|46041)())(0||2(d|46069)())(0||3(d|46167)())(0||4(d|46192)())(0||5(d|46206)())(0||6(d|46272)())(0||7(d|46307)())(0||8(d|46337)())(0||9(d|46352)())(0||10(d|46381)())(0||11(d|46388)())(0||12(d|46405)())(0||13(d|46433)())(0||14(d|46538)())(0||15(d|46556)())(0||16(d|46573)())(0||17(d|46636)())(0||18(d|46671)())(0||19(d|46702)())(0||20(d|46716)())(0||21(d|46745)())(0||22(d|46752)())(0||23(d|46769)())(0||24(d|46804)())(0||25(d|46902)())(0||26(d|46923)())(0||27(d|46938)())(0||28(d|47000)())(0||29(d|47035)())(0||30(d|47067)())(0||31(d|47080)())(0||32(d|47112)())(0||33(d|47119)())(0||34(d|47133)())(0||35(d|47168)())(0||36(d|47266)())(0||37(d|47288)())(0||38(d|47303)())(0||39(d|47364)())(0||40(d|47399)())(0||41(d|47434)())(0||42(d|47444)())(0||43(d|47477)())))))
+%R	3	N	7 days, 24 hours (curing, drying)	1		CA_Project	24	168	722	8400	N	(0||CalendarData()((0||DaysOfWeek()((0||1()((0||0(s|00:00|f|00:00)())))(0||2()((0||0(s|00:00|f|00:00)())))(0||3()((0||0(s|00:00|f|00:00)())))(0||4()((0||0(s|00:00|f|00:00)())))(0||5()((0||0(s|00:00|f|00:00)())))(0||6()((0||0(s|00:00|f|00:00)())))(0||7()((0||0(s|00:00|f|00:00)())))))(0||Exceptions()())))
+%T	SCHEDOPTIONS
+%F	schedoptions_id	proj_id	sched_outer_depend_type	sched_open_critical_flag	sched_lag_early_start_flag	sched_retained_logic	sched_setplantoforecast	sched_float_type	sched_calendar_on_relationship_lag	sched_use_expect_end_flag	sched_progress_override
+%R	1	1	SD_Both	N	N	Y	N	FT_FF	rcal_Predecessor	N	N
+%T	PROJWBS
+%F	wbs_id	proj_id	seq_num	proj_node_flag	status_code	wbs_short_name	wbs_name	parent_wbs_id
+%R	1000	1	0	Y	WS_Open	RC-104	Riverside Clinic fit-out	
+%R	1001	1	10	N	WS_Open	1	Preconstruction	1000
+%R	1002	1	20	N	WS_Open	2	Procurement	1000
+%R	1003	1	30	N	WS_Open	3	Demolition and layout	1000
+%R	1004	1	40	N	WS_Open	4	Rough-in	1000
+%R	1005	1	50	N	WS_Open	5	Finishes	1000
+%R	1006	1	60	N	WS_Open	6	Building systems	1000
+%R	1007	1	70	N	WS_Open	7	Closeout	1000
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_short_len	seq_num	actv_code_type	proj_id	wbs_id	actv_code_type_scope
+%R	1	20	1	Responsibility	1		AS_Project
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	rev_fdbk_flag	lock_plan_flag	auto_compute_act_flag	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	total_float_hr_cnt	free_float_hr_cnt	remain_drtn_hr_cnt	act_work_qty	remain_work_qty	target_work_qty	target_drtn_hr_cnt	cstr_date	act_start_date	act_end_date	late_start_date	late_end_date	early_start_date	early_end_date	restart_date	reend_date	target_start_date	target_end_date	cstr_type	priority_type	cstr_date2	cstr_type2	suspend_date	resume_date	driving_path_flag
+%R	10001	1	1001	1	100	N	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_Complete	A1000	Notice to proceed			0	0	0	0	0		2026-03-02 08:00	2026-03-02 17:00							2026-03-02 08:00	2026-03-02 08:00		PT_Normal					N
+%R	10002	1	1001	1	100	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Complete	A1010	Building permit			0	0	0	0	160		2026-03-02 08:00	2026-04-01 17:00							2026-03-02 08:00	2026-03-27 17:00		PT_Normal					N
+%R	10003	1	1001	1	100	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Complete	A1020	Mobilize and protect existing			0	0	0	0	16		2026-04-02 08:00	2026-04-03 17:00							2026-03-30 08:00	2026-03-31 17:00		PT_Normal					N
+%R	10004	1	1002	1	100	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Complete	A1100	Submittals: electrical panels			0	0	0	0	80		2026-03-02 08:00	2026-03-13 17:00							2026-03-02 08:00	2026-03-13 17:00		PT_Normal					N
+%R	10005	1	1002	1	47	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Active	A1110	Fabricate and deliver electrical panels	120	0	256	0	0	0	480		2026-03-16 08:00		2026-05-26 08:00	2026-07-10 17:00	2026-05-04 08:00	2026-06-17 17:00	2026-05-04 08:00	2026-06-17 17:00	2026-03-16 08:00	2026-06-08 17:00		PT_Normal					N
+%R	10006	1	1002	1	100	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Complete	A1120	Submittals: rooftop units			0	0	0	0	80		2026-03-02 08:00	2026-03-13 17:00							2026-03-02 08:00	2026-03-13 17:00		PT_Normal					N
+%R	10007	1	1002	1	64	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Active	A1130	Fabricate and deliver rooftop units	240	0	160	0	0	0	440		2026-03-16 08:00		2026-06-16 08:00	2026-07-15 17:00	2026-05-04 08:00	2026-06-01 17:00	2026-05-04 08:00	2026-06-01 17:00	2026-03-16 08:00	2026-06-01 17:00		PT_Normal					N
+%R	10008	1	1002	1	100	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Complete	A1140	Submittals: doors, frames and hardware			0	0	0	0	80		2026-03-02 08:00	2026-03-18 17:00							2026-03-02 08:00	2026-03-13 17:00		PT_Normal					N
+%R	10009	1	1002	1	64	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Active	A1150	Fabricate and deliver doors and hardware	288	168	128	0	0	0	360		2026-03-19 08:00		2026-06-25 08:00	2026-07-17 17:00	2026-05-04 08:00	2026-05-26 17:00	2026-05-04 08:00	2026-05-26 17:00	2026-03-16 08:00	2026-05-15 17:00		PT_Normal					N
+%R	10010	1	1002	1	100	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Complete	A1160	Submittals: casework			0	0	0	0	120		2026-03-02 08:00	2026-03-20 17:00							2026-03-02 08:00	2026-03-20 17:00		PT_Normal					N
+%R	10011	1	1002	1	86	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Active	A1170	Fabricate and deliver casework	304	256	40	0	0	0	280		2026-03-23 08:00		2026-06-29 08:00	2026-07-06 17:00	2026-05-04 08:00	2026-05-08 17:00	2026-05-04 08:00	2026-05-08 17:00	2026-03-23 08:00	2026-05-08 17:00		PT_Normal					N
+%R	10012	1	1003	1	100	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Complete	A1200	Selective demolition			0	0	0	0	64		2026-04-06 08:00	2026-04-16 17:00							2026-04-01 08:00	2026-04-10 17:00		PT_Normal					N
+%R	10013	1	1003	1	100	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Complete	A1210	Layout walls			0	0	0	0	16		2026-04-17 08:00	2026-04-20 17:00							2026-04-13 08:00	2026-04-14 17:00		PT_Normal					N
+%R	10014	1	1004	1	70	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Active	A1300	Interior framing	-24	0	24	0	0	0	80		2026-04-21 08:00		2026-04-29 08:00	2026-05-01 17:00	2026-05-04 08:00	2026-05-06 17:00	2026-05-04 08:00	2026-05-06 17:00	2026-04-15 08:00	2026-04-28 17:00		PT_Normal					Y
+%R	10015	1	1004	1	58	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Active	A1310	Overhead ductwork	256	40	40	0	0	0	96		2026-04-21 08:00		2026-06-18 08:00	2026-06-25 17:00	2026-05-04 08:00	2026-05-08 17:00	2026-05-04 08:00	2026-05-08 17:00	2026-04-15 08:00	2026-04-30 17:00		PT_Normal					N
+%R	10016	1	1004	1	25	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_Active	A1320	Overhead sprinkler mains and branches	248	32	48	0	0	0	64		2026-04-28 08:00		2026-06-17 08:00	2026-06-25 17:00	2026-05-04 08:00	2026-05-11 17:00	2026-05-04 08:00	2026-05-11 17:00	2026-04-21 08:00	2026-04-30 17:00		PT_Normal					N
+%R	10017	1	1004	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1330	Overhead electrical and data	216	0	80	0	0	0	80				2026-06-11 08:00	2026-06-25 17:00	2026-05-04 08:00	2026-05-15 17:00	2026-05-04 08:00	2026-05-15 17:00	2026-04-22 08:00	2026-05-05 17:00		PT_Normal					N
+%R	10018	1	1004	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1340	In-wall plumbing rough-in	-8	16	48	0	0	0	48				2026-05-06 08:00	2026-05-13 17:00	2026-05-07 08:00	2026-05-14 17:00	2026-05-07 08:00	2026-05-14 17:00	2026-04-29 08:00	2026-05-06 17:00		PT_Normal					N
+%R	10019	1	1004	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1350	In-wall electrical rough-in	-24	0	64	0	0	0	64				2026-05-04 08:00	2026-05-13 17:00	2026-05-07 08:00	2026-05-18 17:00	2026-05-07 08:00	2026-05-18 17:00	2026-04-29 08:00	2026-05-08 17:00		PT_Normal					Y
+%R	10020	1	1004	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1360	In-wall rough-in inspection	-24	0	16	0	0	0	16				2026-05-14 08:00	2026-05-15 17:00	2026-05-19 08:00	2026-05-20 17:00	2026-05-19 08:00	2026-05-20 17:00	2026-05-11 08:00	2026-05-12 17:00		PT_Normal					Y
+%R	10021	1	1004	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1370	Above-ceiling inspection	216	240	16	0	0	0	16				2026-06-26 08:00	2026-06-29 17:00	2026-05-18 08:00	2026-05-19 17:00	2026-05-18 08:00	2026-05-19 17:00	2026-05-06 08:00	2026-05-07 17:00		PT_Normal					N
+%R	10022	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1400	Insulate walls	-24	0	24	0	0	0	24				2026-05-18 08:00	2026-05-20 17:00	2026-05-21 08:00	2026-05-26 17:00	2026-05-21 08:00	2026-05-26 17:00	2026-05-13 08:00	2026-05-15 17:00		PT_Normal					Y
+%R	10023	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1410	Hang drywall	-24	0	64	0	0	0	64				2026-05-21 08:00	2026-06-02 17:00	2026-05-27 08:00	2026-06-05 17:00	2026-05-27 08:00	2026-06-05 17:00	2026-05-18 08:00	2026-05-28 17:00		PT_Normal					Y
+%R	10024	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1420	Tape and finish drywall	-24	0	64	0	0	0	64				2026-06-03 08:00	2026-06-12 17:00	2026-06-08 08:00	2026-06-17 17:00	2026-06-08 08:00	2026-06-17 17:00	2026-05-29 08:00	2026-06-09 17:00		PT_Normal					Y
+%R	10025	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1430	Prime and first coat paint	-24	0	40	0	0	0	40				2026-06-15 08:00	2026-06-22 17:00	2026-06-18 08:00	2026-06-25 17:00	2026-06-18 08:00	2026-06-25 17:00	2026-06-10 08:00	2026-06-16 17:00		PT_Normal					Y
+%R	10026	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1440	Install ceiling grid	-24	0	40	0	0	0	40				2026-06-23 08:00	2026-06-29 17:00	2026-06-26 08:00	2026-07-02 17:00	2026-06-26 08:00	2026-07-02 17:00	2026-06-17 08:00	2026-06-24 17:00		PT_Normal					Y
+%R	10027	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1450	Install lights, diffusers and heads in grid	-24	0	48	0	0	0	48				2026-06-30 08:00	2026-07-08 17:00	2026-07-06 08:00	2026-07-13 17:00	2026-07-06 08:00	2026-07-13 17:00	2026-06-25 08:00	2026-07-02 17:00		PT_Normal					Y
+%R	10028	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1460	Install ceiling tile	-24	0	32	0	0	0	32				2026-07-09 08:00	2026-07-14 17:00	2026-07-14 08:00	2026-07-17 17:00	2026-07-14 08:00	2026-07-17 17:00	2026-07-06 08:00	2026-07-09 17:00		PT_Normal					Y
+%R	10029	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1470	Install casework	48	72	48	0	0	0	48				2026-07-07 08:00	2026-07-14 17:00	2026-06-26 08:00	2026-07-06 17:00	2026-06-26 08:00	2026-07-06 17:00	2026-06-17 08:00	2026-06-25 17:00		PT_Normal					N
+%R	10030	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1480	Install flooring	-24	0	56	0	0	0	56				2026-07-15 08:00	2026-07-23 17:00	2026-07-20 08:00	2026-07-28 17:00	2026-07-20 08:00	2026-07-28 17:00	2026-07-10 08:00	2026-07-20 17:00		PT_Normal					Y
+%R	10031	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1490	Install doors and hardware	120	144	32	0	0	0	32				2026-07-20 08:00	2026-07-23 17:00	2026-06-26 08:00	2026-07-01 17:00	2026-06-26 08:00	2026-07-01 17:00	2026-06-17 08:00	2026-06-23 17:00		PT_Normal					N
+%R	10032	1	1005	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1500	Final paint	-24	0	32	0	0	0	32				2026-07-24 08:00	2026-07-29 17:00	2026-07-29 08:00	2026-08-03 17:00	2026-07-29 08:00	2026-08-03 17:00	2026-07-21 08:00	2026-07-24 17:00		PT_Normal					Y
+%R	10033	1	1006	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1600	Install electrical panels	120	0	32	0	0	0	32				2026-07-13 08:00	2026-07-16 17:00	2026-06-18 08:00	2026-06-24 17:00	2026-06-18 08:00	2026-06-24 17:00	2026-06-09 08:00	2026-06-12 17:00		PT_Normal					N
+%R	10034	1	1006	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1610	Energize permanent power	120	80	16	0	0	0	16				2026-07-17 08:00	2026-07-20 17:00	2026-06-25 08:00	2026-06-26 17:00	2026-06-25 08:00	2026-06-26 17:00	2026-06-15 08:00	2026-06-16 17:00		PT_Normal					N
+%R	10035	1	1006	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1620	Set rooftop units	240	200	24	0	0	0	24				2026-07-16 08:00	2026-07-20 17:00	2026-06-02 08:00	2026-06-04 17:00	2026-06-02 08:00	2026-06-04 17:00	2026-06-02 08:00	2026-06-04 17:00		PT_Normal					N
+%R	10036	1	1006	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1630	HVAC start-up	40	8	24	0	0	0	24				2026-07-21 08:00	2026-07-23 17:00	2026-07-14 08:00	2026-07-16 17:00	2026-07-14 08:00	2026-07-16 17:00	2026-07-06 08:00	2026-07-08 17:00		PT_Normal					N
+%R	10037	1	1006	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1640	Test and balance	32	56	32	0	0	0	32				2026-07-24 08:00	2026-07-29 17:00	2026-07-20 08:00	2026-07-23 17:00	2026-07-20 08:00	2026-07-23 17:00	2026-07-10 08:00	2026-07-15 17:00		PT_Normal					N
+%R	10038	1	1006	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1650	Fire alarm and sprinkler test	112	104	16	0	0	0	16				2026-08-03 08:00	2026-08-04 17:00	2026-07-14 08:00	2026-07-15 17:00	2026-07-14 08:00	2026-07-15 17:00	2026-07-06 08:00	2026-07-07 17:00		PT_Normal					N
+%R	10039	1	1007	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1700	Final building inspection	8	0	24	0	0	0	24				2026-08-05 08:00	2026-08-07 17:00	2026-08-04 08:00	2026-08-06 17:00	2026-08-04 08:00	2026-08-06 17:00	2026-07-27 08:00	2026-07-29 17:00		PT_Normal					N
+%R	10040	1	1007	1	0	N	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A1710	Punch list	-24	0	56	0	0	0	56				2026-07-30 08:00	2026-08-07 17:00	2026-08-04 08:00	2026-08-12 17:00	2026-08-04 08:00	2026-08-12 17:00	2026-07-27 08:00	2026-08-04 17:00		PT_Normal					Y
+%R	10041	1	1007	1	0	N	N	N	CP_Drtn	TT_FinMile	DT_FixedDrtn	TK_NotStart	A1720	Certificate of occupancy	8	32	0	0	0	0	0				2026-08-07 17:00	2026-08-07 17:00	2026-08-06 17:00	2026-08-06 17:00	2026-08-06 17:00	2026-08-06 17:00	2026-07-29 08:00	2026-07-29 17:00		PT_Normal					N
+%R	10042	1	1007	1	0	N	N	N	CP_Drtn	TT_FinMile	DT_FixedDrtn	TK_NotStart	A1730	Substantial completion	-24	0	0	0	0	0	0				2026-08-07 17:00	2026-08-07 17:00	2026-08-12 17:00	2026-08-12 17:00	2026-08-12 17:00	2026-08-12 17:00	2026-08-04 08:00	2026-08-04 17:00		PT_Normal					Y
+%T	ACTVCODE
+%F	actv_code_id	parent_actv_code_id	actv_code_type_id	actv_code_name	short_name	seq_num
+%R	1		1	General contractor	General contractor	1
+%R	2		1	Electrical	Electrical	2
+%R	3		1	HVAC	HVAC	3
+%R	4		1	Doors	Doors	4
+%R	5		1	Millwork	Millwork	5
+%R	6		1	Demolition	Demolition	6
+%R	7		1	Drywall	Drywall	7
+%R	8		1	Fire protection	Fire protection	8
+%R	9		1	Plumbing	Plumbing	9
+%R	10		1	Painting	Painting	10
+%R	11		1	Ceilings	Ceilings	11
+%R	12		1	Flooring	Flooring	12
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt
+%R	50001	10002	10001	1	1	PR_FS	0
+%R	50002	10003	10002	1	1	PR_FS	0
+%R	50003	10004	10001	1	1	PR_FS	0
+%R	50004	10005	10004	1	1	PR_FS	0
+%R	50005	10006	10001	1	1	PR_FS	0
+%R	50006	10007	10006	1	1	PR_FS	0
+%R	50007	10008	10001	1	1	PR_FS	0
+%R	50008	10009	10008	1	1	PR_FS	0
+%R	50009	10010	10001	1	1	PR_FS	0
+%R	50010	10011	10010	1	1	PR_FS	0
+%R	50011	10012	10003	1	1	PR_FS	0
+%R	50012	10013	10012	1	1	PR_FS	0
+%R	50013	10014	10013	1	1	PR_FS	0
+%R	50014	10015	10013	1	1	PR_FS	0
+%R	50015	10016	10015	1	1	PR_SS	32
+%R	50016	10017	10015	1	1	PR_SS	40
+%R	50017	10018	10014	1	1	PR_FS	0
+%R	50018	10019	10014	1	1	PR_FS	0
+%R	50019	10020	10018	1	1	PR_FS	0
+%R	50020	10020	10019	1	1	PR_FS	0
+%R	50021	10021	10015	1	1	PR_FS	0
+%R	50022	10021	10016	1	1	PR_FS	0
+%R	50023	10021	10017	1	1	PR_FS	0
+%R	50024	10022	10020	1	1	PR_FS	0
+%R	50025	10023	10022	1	1	PR_FS	0
+%R	50026	10024	10023	1	1	PR_FS	0
+%R	50027	10025	10024	1	1	PR_FS	0
+%R	50028	10026	10025	1	1	PR_FS	0
+%R	50029	10027	10026	1	1	PR_FS	0
+%R	50030	10027	10021	1	1	PR_FS	0
+%R	50031	10028	10027	1	1	PR_FS	0
+%R	50032	10029	10025	1	1	PR_FS	0
+%R	50033	10029	10011	1	1	PR_FS	0
+%R	50034	10030	10028	1	1	PR_FS	0
+%R	50035	10030	10029	1	1	PR_FS	0
+%R	50036	10031	10025	1	1	PR_FS	0
+%R	50037	10031	10009	1	1	PR_FS	0
+%R	50038	10032	10030	1	1	PR_FS	0
+%R	50039	10032	10031	1	1	PR_FS	0
+%R	50040	10033	10005	1	1	PR_FS	0
+%R	50041	10033	10019	1	1	PR_FS	0
+%R	50042	10034	10033	1	1	PR_FS	0
+%R	50043	10035	10007	1	1	PR_FS	0
+%R	50044	10035	10015	1	1	PR_FS	0
+%R	50045	10036	10035	1	1	PR_FS	0
+%R	50046	10036	10034	1	1	PR_FS	0
+%R	50047	10036	10027	1	1	PR_FS	0
+%R	50048	10037	10036	1	1	PR_FS	0
+%R	50049	10037	10028	1	1	PR_FS	0
+%R	50050	10038	10027	1	1	PR_FS	0
+%R	50051	10038	10034	1	1	PR_FS	0
+%R	50052	10039	10037	1	1	PR_FS	0
+%R	50053	10039	10038	1	1	PR_FS	0
+%R	50054	10039	10032	1	1	PR_FS	0
+%R	50055	10040	10032	1	1	PR_FS	0
+%R	50056	10040	10037	1	1	PR_FS	0
+%R	50057	10041	10039	1	1	PR_FS	0
+%R	50058	10042	10041	1	1	PR_FS	0
+%R	50059	10042	10040	1	1	PR_FS	0
+%T	TASKACTV
+%F	task_id	actv_code_type_id	actv_code_id	proj_id
+%R	10001	1	1	1
+%R	10002	1	1	1
+%R	10003	1	1	1
+%R	10020	1	1	1
+%R	10021	1	1	1
+%R	10039	1	1	1
+%R	10040	1	1	1
+%R	10041	1	1	1
+%R	10042	1	1	1
+%R	10004	1	2	1
+%R	10005	1	2	1
+%R	10017	1	2	1
+%R	10019	1	2	1
+%R	10027	1	2	1
+%R	10033	1	2	1
+%R	10034	1	2	1
+%R	10006	1	3	1
+%R	10007	1	3	1
+%R	10015	1	3	1
+%R	10035	1	3	1
+%R	10036	1	3	1
+%R	10037	1	3	1
+%R	10008	1	4	1
+%R	10009	1	4	1
+%R	10031	1	4	1
+%R	10010	1	5	1
+%R	10011	1	5	1
+%R	10029	1	5	1
+%R	10012	1	6	1
+%R	10013	1	7	1
+%R	10014	1	7	1
+%R	10022	1	7	1
+%R	10023	1	7	1
+%R	10024	1	7	1
+%R	10016	1	8	1
+%R	10038	1	8	1
+%R	10018	1	9	1
+%R	10025	1	10	1
+%R	10032	1	10	1
+%R	10026	1	11	1
+%R	10028	1	11	1
+%R	10030	1	12	1
+%E

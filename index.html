@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenSchedule: free construction scheduling, opens P6 and MS Project files</title>
+<meta name="description" content="Open a Primavera P6, Microsoft Project or Excel schedule in your browser. Critical path, schedule health checks, look-aheads and delay analysis for construction. Free, no account, nothing uploaded.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1f21" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><img src="assets/icon.svg" width="26" height="26" alt=""><b>OpenSchedule</b></div>
+    <nav class="nav" role="tablist" aria-orientation="vertical">
+      <button role="tab" data-tab="schedule">Schedule</button>
+      <button role="tab" data-tab="lookahead">Look-ahead</button>
+      <button role="tab" data-tab="places">Locations</button>
+      <button role="tab" data-tab="health">Health</button>
+      <button role="tab" data-tab="progress">Progress</button>
+      <button role="tab" data-tab="compare">Compare</button>
+      <button role="tab" data-tab="delays">Delays</button>
+    </nav>
+    <p class="private">Stays in this browser</p>
+    <a class="by" href="https://constructelligence.co" target="_blank" rel="noopener">by Constructelligence</a>
+  </aside>
+  <div class="content">
+    <header class="top">
+      <div class="title"><h1 id="project-name">OpenSchedule</h1><span id="project-sub"></span></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="btn-open">Open file</button>
+        <div class="menu-wrap" data-needs><button class="btn" type="button" id="btn-export" aria-haspopup="menu" aria-expanded="false">Export</button>
+          <div class="menu" role="menu" hidden>
+            <button role="menuitem" type="button" data-export="pdf">PDF, with your logo</button>
+            <button role="menuitem" type="button" data-export="xer">Primavera P6 (.xer)</button>
+            <button role="menuitem" type="button" data-export="xml">Microsoft Project (.xml)</button>
+            <button role="menuitem" type="button" data-export="xlsx">Excel (.xlsx)</button>
+            <button role="menuitem" type="button" data-export="csv">CSV</button>
+            <button role="menuitem" type="button" data-export="ics">Milestones to calendar (.ics)</button>
+            <button role="menuitem" type="button" data-export="json">Save file (.schedule.json)</button>
+            <button role="menuitem" type="button" data-export="print">Print this view</button>
+          </div></div>
+        <div class="menu-wrap"><button class="btn" type="button" id="btn-more" aria-haspopup="menu" aria-expanded="false">More</button>
+          <div class="menu" role="menu" hidden>
+            <button role="menuitem" type="button" id="m-settings" data-needs>Project settings</button>
+            <button role="menuitem" type="button" id="m-company">Company logo and details</button>
+            <button role="menuitem" type="button" id="m-datadate" data-needs>Move data date</button>
+            <button role="menuitem" type="button" id="m-baseline" data-needs>Set baseline</button>
+            <button role="menuitem" type="button" id="m-repeat" data-needs>Repeat work by location</button>
+            <button role="menuitem" type="button" id="m-history" data-needs>History</button>
+            <button role="menuitem" type="button" id="m-undo" data-needs>Undo</button>
+            <button role="menuitem" type="button" id="m-new">New schedule</button>
+            <button role="menuitem" type="button" id="m-ai">Connect AI</button>
+            <button role="menuitem" type="button" id="m-lang">Language</button>
+          </div></div>
+      </div>
+    </header>
+    <main id="view" role="tabpanel"></main>
+  </div>
+</div>
+<dialog id="dlg"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept=".xer,.xml,.xlsx,.csv,.json,.txt,.mpp" hidden>
+<input type="file" id="file-earlier" accept=".xer,.xml,.xlsx,.csv,.json" multiple hidden>
+<input type="file" id="file-changes" accept=".json" hidden>
+<div id="drop" aria-hidden="true"><div><b>Drop to open</b><span>Primavera .xer, Project .xml, Excel or CSV</span></div></div>
+<script src="src/engine.js"></script><script src="src/places.js"></script><script src="src/core.js"></script><script src="src/xlsx.js"></script><script src="src/formats.js"></script><script src="src/analyze.js"></script><script src="src/templates.js"></script><script src="src/pdf.js"></script><script src="src/build.js"></script><script src="src/i18n.js"></script><script src="src/app.js"></script>
+</body>
+</html>
