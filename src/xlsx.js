@@ -120,29 +120,33 @@
   const textOf = (xml) => (xml.match(/<(?:\w+:)?t(?:\s[^>]*)?>[\s\S]*?<\/(?:\w+:)?t>/g) || []).map((t) => unesc(t.replace(/^<[^>]*>|<\/[^>]*>$/g, ''))).join('');
   const colIndex = (ref) => [...ref.replace(/\d+$/, '')].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
 
-  /** Uint8Array of an .xlsx -> [{ name, rows }], in workbook order. Values are strings or numbers. */
+  /** Which cell styles are dates, and which have a colour or an indent. */
+  function styles(xml) {
+    const part = (n) => { const m = new RegExp(`<(?:\\w+:)?${n}\\b[^>]*>([\\s\\S]*?)</(?:\\w+:)?${n}>`).exec(xml); return m ? m[1] : ''; }, custom = new Map((part('numFmts').match(/<(?:\w+:)?numFmt\b[^>]*>/g) || []).map((t) => [(/numFmtId="(\d+)"/.exec(t) || [])[1], unesc((/formatCode="([^"]*)"/.exec(t) || [])[1] || '')]));
+    const fills = part('fills').split(/<(?:\w+:)?fill>|<(?:\w+:)?fill\s*\/>/).slice(1).map((t) => { if (!/patternType="(?!none|gray125)/.test(t)) return ''; const c = (/<(?:\w+:)?fgColor\b([^>]*)>/.exec(t) || [])[1] || ''; return /rgb="(FF|00)?FFFFFF"/i.test(c) || (/theme="0"/.test(c) && !/tint/.test(c)) ? '' : c.replace(/["\s/]/g, ''); });
+    return (part('cellXfs').match(/<(?:\w+:)?xf\b[^>]*?(?:\/>|>[\s\S]*?<\/(?:\w+:)?xf>)/g) || []).map((t) => { const n = +(/numFmtId="(\d+)"/.exec(t) || [])[1] || 0; return { date: (n >= 14 && n <= 17) || n === 22 || (n >= 27 && n <= 36) || (n >= 50 && n <= 58) || /[dy]/i.test((custom.get(String(n)) || '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')), fill: fills[+(/fillId="(\d+)"/.exec(t) || [])[1]] || '', indent: +(/\bindent="(\d+)"/.exec(t) || [])[1] || 0 }; });
+  }
+  /** Uint8Array of an .xlsx -> [{ name, rows, hidden }], in workbook order. Values are strings, numbers or true/false. A row's `meta` (not
+   *  listed with its cells) has its number, outline level, colours and indents, and `rows.merges` the joined cells: layouts carry meaning. */
   async function read(bytes) {
-    const files = await unzip(bytes);
-    const shared = ((files['xl/sharedStrings.xml'] || '').match(/<(?:\w+:)?si>[\s\S]*?<\/(?:\w+:)?si>/g) || []).map(textOf);
+    const files = await unzip(bytes, 200e6);
+    const shared = (files['xl/sharedStrings.xml'] || '').split(/<(?:\w+:)?si(?:\s[^>]*)?>/).slice(1).map((t) => textOf(t.replace(/<(?:\w+:)?rPh\b[\s\S]*?<\/(?:\w+:)?rPh>/g, '')));
     const attr = (tag, name) => { const m = new RegExp(`\\s${name}="([^"]*)"`).exec(tag); return m ? unesc(m[1]) : ''; };
-    const rels = {};
+    const rels = {}, looks = styles(files['xl/styles.xml'] || ''), late = /<(?:\w+:)?workbookPr\b[^>]*date1904="(1|true)"/.test(files['xl/workbook.xml'] || '') ? 1462 : 0; // old Mac workbooks count days from 1904
     for (const r of (files['xl/_rels/workbook.xml.rels'] || '').match(/<(?:\w+:)?Relationship\b[^>]*>/g) || []) rels[attr(r, 'Id')] = attr(r, 'Target').replace(/^\//, '').replace(/^(?!xl\/)/, 'xl/');
     return ((files['xl/workbook.xml'] || '').match(/<(?:\w+:)?sheet\b[^>]*>/g) || []).map((tag) => {
-      const xml = files[rels[attr(tag, 'r:id')]] || '';
-      const rows = [];
-      for (const row of xml.match(/<(?:\w+:)?row\b[^>]*?(?:\/>|>[\s\S]*?<\/(?:\w+:)?row>)/g) || []) {
-        const cells = [];
-        let next = 0;
-        for (const c of row.match(/<(?:\w+:)?c\b[^>]*?(?:\/>|>[\s\S]*?<\/(?:\w+:)?c>)/g) || []) {
-          const open = c.slice(0, c.indexOf('>') + 1), ref = attr(open, 'r'), type = attr(open, 't');
-          const i = ref ? colIndex(ref) : next;
-          next = i + 1;
-          const v = /<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/.exec(c);
-          cells[i] = type === 's' ? shared[+v?.[1]] ?? '' : type === 'inlineStr' ? textOf(c) : v ? (type === 'str' || type === 'e' ? unesc(v[1]) : Number(v[1])) : '';
-        }
-        rows.push(Array.from(cells, (x) => (x === undefined ? '' : x)));
+      const xml = files[rels[attr(tag, 'r:id')]] || '', rows = [], end = Math.max(0, xml.search(/<\/(?:\w+:)?sheetData>/)), re = /<(?:\w+:)?(row|c)\b([^>]*)>/g; let m, row = null, count = 0;
+      const close = () => { if (row) { while (row.length && row[row.length - 1] === '') row.pop(); rows.push(row); } };
+      while (end && (m = re.exec(xml)) && m.index < end) { // one pass, tag by tag: some workbooks have millions of empty cells
+        const a = m[2], shut = a.endsWith('/');
+        if (m[1] === 'row') { close(); row = []; count = +(/\br="(\d+)"/.exec(a) || [])[1] || count + 1; Object.defineProperty(row, 'meta', { value: { r: count, level: +(/\boutlineLevel="(\d+)"/.exec(a) || [])[1] || 0, hidden: /\bhidden="(1|true)"/.test(a), fills: {}, indent: {} } }); row.next = 0; Object.defineProperty(row, 'next', { enumerable: false }); continue; }
+        if (!row) continue; const ref = /\br="([A-Z]+)\d*"/.exec(a), i = ref ? colIndex(ref[1]) : row.next, look = looks[+(/\bs="(\d+)"/.exec(a) || [])[1]]; row.next = i + 1; if (i > 2000) continue; if (look && look.fill) row.meta.fills[i] = look.fill; if (shut) continue;
+        const pre = /^<(\w+:)?/.exec(m[0])[1] || '', to = xml.indexOf(`</${pre}c>`, re.lastIndex), c = xml.slice(re.lastIndex, to), type = (/\bt="(\w+)"/.exec(a) || [])[1], v = /<(?:\w+:)?v(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?v>/.exec(c); re.lastIndex = to;
+        const val = type === 's' ? shared[+v?.[1]] ?? '' : type === 'inlineStr' ? textOf(c) : !v ? '' : type === 'str' || type === 'd' ? unesc(v[1]) : type === 'e' ? '' : type === 'b' ? v[1] === '1' : Number(v[1]) + (late && look && look.date ? late : 0);
+        if (val === '') continue; while (row.length < i) row.push(''); row[i] = val; if (look && look.indent) row.meta.indent[i] = look.indent;
       }
-      return { name: attr(tag, 'name'), rows };
+      close(); Object.defineProperty(rows, 'merges', { value: (xml.slice(end).match(/<(?:\w+:)?mergeCell\b[^>]*>/g) || []).map((t) => /ref="([A-Z]+)(\d+):([A-Z]+)(\d+)"/.exec(t)).filter(Boolean).map((q) => ({ r1: +q[2], r2: +q[4], c1: colIndex(q[1]), c2: colIndex(q[3]) })) });
+      return { name: attr(tag, 'name'), rows, hidden: /hidden/i.test(attr(tag, 'state')) };
     });
   }
 

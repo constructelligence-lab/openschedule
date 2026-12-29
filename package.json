@@ -7,12 +7,12 @@
   "homepage": "https://constructelligence-lab.github.io/openschedule/",
   "mcpName": "io.github.constructelligence-lab/openschedule",
   "bin": { "openschedule": "mcp/server.js" },
-  "files": ["mcp/server.js", "src/engine.js", "src/places.js", "src/core.js", "src/formats.js", "src/xlsx.js", "src/analyze.js", "src/templates.js", "README.md", "LICENSE"],
+  "files": ["mcp/server.js", "src/engine.js", "src/places.js", "src/core.js", "src/formats.js", "src/xlsx.js", "src/tables.js", "src/xls.js", "src/analyze.js", "src/views.js", "src/i18n.js", "src/templates.js", "src/pdf.js", "src/build.js", "src/contract.js", "src/share.js", "vendor/pdfjs", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
   "scripts": {
     "start": "node scripts/serve.js",
-    "test": "node --test tests/engine.test.mjs tests/features.test.mjs tests/mcp.test.mjs",
-    "test:e2e": "node --test --test-timeout=120000 tests/e2e.test.mjs tests/e2e-analysis.test.mjs tests/e2e-company.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/features.test.mjs tests/files.test.mjs tests/tables.test.mjs tests/views.test.mjs tests/mcp.test.mjs",
+    "test:e2e": "node --test --test-timeout=120000 tests/e2e.test.mjs tests/e2e-analysis.test.mjs tests/e2e-company.test.mjs tests/e2e-share.test.mjs tests/e2e-views.test.mjs",
     "demo": "node scripts/demo.mjs",
     "check:p6": "node scripts/check-p6.js"
   },

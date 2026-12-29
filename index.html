@@ -15,7 +15,7 @@
 <body>
 <div class="shell">
   <aside class="side">
-    <div class="brand"><img src="assets/icon.svg" width="26" height="26" alt=""><b>OpenSchedule</b></div>
+    <div class="brand"><img src="assets/icon.svg" width="26" height="26" alt=""><b><span>Open</span>Schedule</b></div>
     <nav class="nav" role="tablist" aria-orientation="vertical">
       <button role="tab" data-tab="schedule">Schedule</button>
       <button role="tab" data-tab="lookahead">Look-ahead</button>
@@ -26,13 +26,14 @@
       <button role="tab" data-tab="delays">Delays</button>
     </nav>
     <p class="private">Stays in this browser</p>
-    <a class="by" href="https://constructelligence.co" target="_blank" rel="noopener">by Constructelligence</a>
+    <a class="by" href="https://constructelligence.co" target="_blank" rel="noopener"><img src="assets/constructelligence.svg" width="16" height="16" alt=""><span>by Constructelligence</span></a>
   </aside>
   <div class="content">
     <header class="top">
       <div class="title"><h1 id="project-name">OpenSchedule</h1><span id="project-sub"></span></div>
       <div class="actions">
         <button class="btn primary" type="button" id="btn-open">Open file</button>
+        <button class="btn" type="button" id="btn-share" data-needs>Share</button>
         <div class="menu-wrap" data-needs><button class="btn" type="button" id="btn-export" aria-haspopup="menu" aria-expanded="false">Export</button>
           <div class="menu" role="menu" hidden>
             <button role="menuitem" type="button" data-export="pdf">PDF, with your logo</button>
@@ -53,9 +54,11 @@
             <button role="menuitem" type="button" id="m-repeat" data-needs>Repeat work by location</button>
             <button role="menuitem" type="button" id="m-history" data-needs>History</button>
             <button role="menuitem" type="button" id="m-undo" data-needs>Undo</button>
+            <button role="menuitem" type="button" id="m-redo" data-needs>Redo</button>
             <button role="menuitem" type="button" id="m-new">New schedule</button>
             <button role="menuitem" type="button" id="m-ai">Connect AI</button>
             <button role="menuitem" type="button" id="m-lang">Language</button>
+            <button role="menuitem" type="button" id="m-install">Install app</button>
           </div></div>
       </div>
     </header>
@@ -65,10 +68,10 @@
 <dialog id="dlg"></dialog>
 <div id="tip" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<input type="file" id="file" accept=".xer,.xml,.xlsx,.csv,.json,.txt,.mpp" hidden>
-<input type="file" id="file-earlier" accept=".xer,.xml,.xlsx,.csv,.json" multiple hidden>
+<input type="file" id="file" accept=".xer,.xml,.xlsx,.xls,.csv,.json,.txt,.md,.mpp,.pdf,.docx" hidden>
+<input type="file" id="file-earlier" accept=".xer,.xml,.xlsx,.xls,.csv,.json" multiple hidden>
 <input type="file" id="file-changes" accept=".json" hidden>
-<div id="drop" aria-hidden="true"><div><b>Drop to open</b><span>Primavera .xer, Project .xml, Excel or CSV</span></div></div>
-<script src="src/engine.js"></script><script src="src/places.js"></script><script src="src/core.js"></script><script src="src/xlsx.js"></script><script src="src/formats.js"></script><script src="src/analyze.js"></script><script src="src/templates.js"></script><script src="src/pdf.js"></script><script src="src/build.js"></script><script src="src/i18n.js"></script><script src="src/app.js"></script>
+<div id="drop" aria-hidden="true"><div><b>Drop to open</b><span>A schedule, or a contract as PDF or Word</span></div></div>
+<script src="src/engine.js"></script><script src="src/places.js"></script><script src="src/core.js"></script><script src="src/xlsx.js"></script><script src="src/tables.js"></script><script src="src/xls.js"></script><script src="src/formats.js"></script><script src="src/analyze.js"></script><script src="src/views.js"></script><script src="src/templates.js"></script><script src="src/pdf.js"></script><script src="src/build.js"></script><script src="src/i18n.js"></script><script src="src/contract.js"></script><script src="src/share.js"></script><script src="src/dialogs.js"></script><script src="src/app.js"></script>
 </body>
 </html>

@@ -2,10 +2,10 @@
  * delay does to the finish. Everything here reads a schedule; nothing changes it. */
 (function (root, factory) {
   const node = typeof require === 'function' && typeof module === 'object';
-  const api = factory(node ? require('./engine.js') : root.OSEngine, node ? require('./core.js') : root.OSCore);
+  const api = factory(node ? require('./engine.js') : root.OSEngine, node ? require('./core.js') : root.OSCore, () => (node ? require('./i18n.js') : root.OSLang));
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSAnalyze = api;
-})(typeof self !== 'undefined' ? self : this, function (E, C) {
+})(typeof self !== 'undefined' ? self : this, function (E, C, lang) {
   'use strict';
   const { ScheduleError } = E;
   const pct = (n, d) => (d ? Math.round((n / d) * 1000) / 10 : 0), copy = (p) => JSON.parse(JSON.stringify(p)), s_ = (n, w, many) => `${n} ${n === 1 ? w : many || w + 's'}`;
@@ -80,7 +80,7 @@
 
   function construction(p, r) {
     r = r || E.schedule(p);
-    const out = [], X = (a) => r.acts.get(a.id), work = p.activities.filter((a) => a.type !== 'loe' && a.type !== 'summary').map((a) => ({ a, n: a.name.toLowerCase() })), open = work.filter(({ a }) => !X(a).done);
+    const out = [], X = (a) => r.acts.get(a.id), work = p.activities.filter((a) => a.type !== 'loe' && a.type !== 'summary').map((a) => ({ a, n: lang().english(a.name).toLowerCase() })), open = work.filter(({ a }) => !X(a).done);
     const add = (level, title, items, why) => out.push({ level, title, items: items.slice(0, 200), why });
     const before = new Map(); // everything upstream of an activity
     const up = (id) => { if (before.has(id)) return before.get(id); const seen = new Set(), q = [id]; while (q.length) for (const l of r.into.get(q.pop())) if (!seen.has(l.from)) { seen.add(l.from); q.push(l.from); } before.set(id, seen); return seen; };

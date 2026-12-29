@@ -1,0 +1,27 @@
+/* Filters, paths, grouping, sorting and bar colors, as the Gantt, the PDF and the MCP server all use them. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url), R = (n) => require(`../src/${n}.js`), E = R('engine'), C = R('core'), V = R('views'), P = R('pdf'), T = R('templates');
+const p = C.fromText ? C.blank({ start: '2027-03-01' }) : null, add = (id, name, duration, o = {}) => C.addActivity(p, { id, name, duration, ...o });
+add('A1', 'Dig footings', 5, { trade: 'Concrete', area: 'Level 1', wbs: 'Ground' }); add('A2', 'Pour footings', 3, { trade: 'Concrete', area: 'Level 1', wbs: 'Ground', predecessors: 'A1' }); add('A3', 'Steel frame', 10, { trade: 'Steel', area: 'Level 2', wbs: 'Frame', predecessors: 'A2' }); add('A4', 'Order windows', 4, { trade: 'Glazing', wbs: 'Buying' }); add('A5', 'Hang windows', 2, { trade: 'Glazing', area: 'Level 2', wbs: 'Frame', predecessors: 'A3, A4' }); add('A6', 'Clean', 1, {});
+const r = E.schedule(p), rows = C.rows(p, r), ids = (q) => rows.filter(V.matcher(p, V.clean(q))).map((x) => x.id).join(' ');
+
+test('filter: choices in a list widen it, different lists narrow it', () => {
+  assert.equal(ids({}), 'A1 A2 A3 A4 A5 A6'); assert.equal(ids({ trade: ['Concrete', 'steel'] }), 'A1 A2 A3'); assert.equal(ids({ trade: ['Glazing'], area: ['Level 2'] }), 'A5'); assert.equal(ids({ trade: [V.NONE] }), 'A6'); assert.equal(ids({ group: ['Frame'] }), 'A3 A5'); assert.equal(ids({ checks: ['nopred'] }), 'A1 A4 A6'); assert.equal(ids({ checks: ['critical'] }), 'A1 A2 A3 A5');
+});
+test('filter: words, quoted words and words to leave out', () => { assert.equal(ids({ text: 'windows' }), 'A4 A5'); assert.equal(ids({ text: 'windows -order' }), 'A5'); assert.equal(ids({ text: 'footings pour' }), 'A2'); assert.equal(ids({ text: '"dig foot"' }), 'A1'); assert.equal(ids({ text: '-' }), ''); assert.equal(ids({ text: '  ' }).length, 17); });
+test('filter: dates include work under way at either end', () => { assert.equal(ids({ from: '2027-03-05', to: '2027-03-08' }), 'A1 A2'); assert.equal(ids({ float: 0 }), 'A1 A2 A3 A5'); });
+test('filter: nonsense from storage is dropped', () => { assert.deepEqual(V.clean({ checks: ['constructor', 'late'], from: 'x', float: 'y', trade: 5 }), { ...V.blank(), checks: ['late'], trade: ['5'] }); assert.equal(V.ready({ sort: ['__proto__', 1], color: 'toString', group: 'x' }, '2027-03-01').sort, null); });
+test('counts: each choice says what it would give', () => { const n = V.counts(p, rows, V.clean({ area: ['Level 2'], trade: ['Steel'] }), 'trade'); assert.deepEqual([...n], [['Concrete', 0], ['Glazing', 1], ['Steel', 1], [V.NONE, 0]]); });
+test('paths: driving is narrower than everything before', () => { const s = (id, k) => [...V.path(r, id, k)].sort().join(' '); assert.equal(s('A5', 'driving'), 'A1 A2 A3 A5'); assert.equal(s('A5', 'before'), 'A1 A2 A3 A4 A5'); assert.equal(s('A2', 'after'), 'A2 A3 A5'); assert.equal(s('A4', 'driven'), 'A4'); assert.throws(() => V.path(r, 'A5', 'sideways'), /path/); assert.throws(() => V.path(r, 'zz', 'after'), /no activity/); });
+test('colors: filtering never repaints, and an eighth trade is Other', () => {
+  const c = V.color(p, rows, 'trade'); assert.equal(c.of(rows[0]), 'k0'); assert.equal(c.legend.at(-1).name, 'Not set'); assert.equal(V.color(p, rows, 'critical'), null);
+  const many = rows.flatMap((x, i) => Array.from({ length: 2 }, (_, k) => ({ ...x, trade: `T${i}${k}` }))), m = V.color(p, many, 'trade'); assert.equal(m.legend.length, 8); assert.equal(m.legend.at(-1).name, 'Other'); assert.equal(m.legend.reduce((n, k) => n + k.n, 0), many.length); for (const by of Object.keys(V.COLORS)) { const z = V.color(p, rows, by); if (z) for (const x of rows) assert.match(z.hex[z.of(x)], /^#/, by); }
+});
+test('outline: every grouping holds every activity once, and sorting keeps to its group', () => {
+  for (const group of Object.keys(V.GROUPS)) { const l = V.outline(p, r, rows, { group, sort: ['duration', -1] }); assert.deepEqual(l.filter((q) => q.x).map((q) => q.x.id).sort(), ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'], group); } const show = (o) => V.outline(p, r, rows, o).map((q) => (q.w ? `[${q.w.name}]` : q.x.id)).join(' ');
+  assert.equal(show({ group: 'trade', sort: ['duration', 1] }), '[Concrete] A2 A1 [Glazing] A5 A4 [Steel] A3 [Not set] A6'); assert.equal(show({ group: 'trade', closed: new Set(['=trade:Concrete']), hit: (x) => x.trade === 'Concrete' }), '[Concrete]'); assert.deepEqual(V.outline(p, r, rows).map((q) => q.x ? q.x.id : q.w.id), C.outline(p, rows).map((q) => q.x ? q.x.id : q.w.id));
+});
+test('highlight: kept with the activity, and only in the pens there are', () => { const q = C.clean(JSON.parse(JSON.stringify(p))); C.updateActivity(q, 'A2', { mark: 'yellow' }); assert.equal(C.clean(q).activities[1].mark, 'yellow'); C.updateActivity(q, 'A2', { mark: 'url(x)' }); assert.equal(C.clean(q).activities[1].mark, undefined); });
+test('PDF: prints the view, and says what was left out', async () => { const x = T.example(), n = x.activities.length, some = x.activities.slice(0, 4).map((a) => a.id), s = Buffer.from((await P.schedule(x, { parts: ['chart'], view: { ids: some, dim: false, color: 'trade', group: 'trade', sort: ['start', 1], label: 'Steel' } })).bytes).toString('latin1'), full = Buffer.from((await P.schedule(x, { parts: ['chart'] })).bytes); assert.ok(s.length < full.length); assert.ok(n > 4); });

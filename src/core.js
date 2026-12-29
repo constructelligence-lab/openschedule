@@ -73,6 +73,7 @@
     if (o.actual_finish && E.parse(o.actual_finish).min + (E.parse(o.actual_finish).dateOnly ? 1439 : 0) < E.parse(o.actual_start).min) throw new ScheduleError(`${id}: the actual finish is before the actual start.`);
     for (const k of ['constraint', 'constraint2']) { const c = cleanConstraint(a[k]); if (c) o[k] = c; }
     for (const [k, n] of [['area', 100], ['csi', 20], ['resources', 300], ['notes', 4000], ['unit', 20]]) { const t = text(a[k], n); if (t) o[k] = t; }
+    if (['yellow', 'green', 'blue', 'pink'].includes(a.mark)) o.mark = a.mark; // a highlighter pen
     for (const k of ['cost', 'quantity', 'rate_per_day']) if (a[k] != null && a[k] !== '' && +a[k] !== 0) o[k] = num(a[k], -1e12, 1e12, `${id}: ${k}`);
     if (a.baseline && a.baseline.start) o.baseline = { start: date(a.baseline.start, 'Baseline start').slice(0, 10), finish: date(a.baseline.finish, 'Baseline finish').slice(0, 10), duration: num(a.baseline.duration || 0, 0, 5000, 'Baseline duration') };
     return o;
@@ -164,10 +165,10 @@
     log(p, `Added ${id} ${a.name}`, by);
     return a;
   }
-  const FIELDS = ['name', 'type', 'duration', 'trade', 'area', 'csi', 'calendar', 'constraint', 'constraint2', 'notes', 'resources', 'cost', 'quantity', 'unit', 'rate_per_day', 'wbs'];
+  const FIELDS = ['name', 'type', 'duration', 'trade', 'area', 'csi', 'calendar', 'constraint', 'constraint2', 'notes', 'resources', 'cost', 'quantity', 'unit', 'rate_per_day', 'wbs', 'mark'];
   function updateActivity(p, id, o, by) {
     const a = get(p, id), next = { ...a }, said = [];
-    for (const k of FIELDS) if (o[k] !== undefined) { next[k] = k === 'wbs' ? wbsFor(p, o[k]) : o[k]; if (JSON.stringify(next[k] ?? '') !== JSON.stringify(a[k] ?? '')) said.push(typeof next[k] === 'object' || typeof a[k] === 'object' || k === 'notes' ? k : `${k} ${a[k] ?? 'blank'} to ${next[k] || 'blank'}`); }
+    for (const k of FIELDS) if (o[k] !== undefined) { next[k] = k === 'wbs' ? wbsFor(p, o[k]) : o[k]; if (JSON.stringify(next[k] ?? '') !== JSON.stringify(a[k] ?? '')) said.push(k === 'mark' ? 'highlight' : typeof next[k] === 'object' || typeof a[k] === 'object' || k === 'notes' ? k : `${k} ${a[k] ?? 'blank'} to ${next[k] || 'blank'}`); }
     if (o.calendar && !p.calendars.some((c) => c.id === o.calendar)) throw new ScheduleError(`No calendar ${o.calendar}. There are: ${p.calendars.map((c) => c.id).join(', ')}.`);
     const c = cleanActivity(next);
     if (o.duration !== undefined && c.remaining != null && !a.actual_start) delete c.remaining;

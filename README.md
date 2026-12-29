@@ -1,4 +1,4 @@
-# OpenSchedule
+# <img src="assets/icon.svg" width="34" height="34" alt=""> OpenSchedule
 
 By [Constructelligence](https://constructelligence.co).
 
@@ -16,6 +16,7 @@ The jobs and companies in these pictures are made up.
 
 | | |
 | --- | --- |
+| **Color by trade**, and pick one out <br> ![Bars colored by trade, with electrical work picked out, the rest dimmed and the filter open](docs/filter.png) | **What drives it**: the path to one activity <br> ![The chain of work that decides when final paint can happen, with everything else dimmed](docs/path.png) |
 | **Look-ahead**, with roadblocks <br> ![Three-week look-ahead with each activity's trade, float and roadblocks](docs/lookahead.png) | **Health**: the DCMA checks and building sequence <br> ![Health page listing schedule checks that pass or need a look](docs/health.png) |
 | **Progress**: where the days went <br> ![Progress page showing the work that lost days and the finish date at each update](docs/progress.png) | **Delays**: test one before adding it <br> ![A ten-day delay is tested and moves the finish 14 calendar days](docs/delay.png) |
 | **Your company's logo, color and details** <br> ![Company details with a preview of the printed header and footer](docs/company.png) | **The PDF**, with a watermark <br> ![A bar chart PDF with a company logo and a For review watermark](docs/pdf.png) |
@@ -26,13 +27,20 @@ The jobs and companies in these pictures are made up.
 Use the [live demo](https://constructelligence-lab.github.io/openschedule/), or download this repository and open `index.html`, or run
 `npm start` and go to http://localhost:5176/. There are no dependencies to install.
 
+To keep it as an app, open the live demo and choose *More > Install app*. It then has its own window and works without a connection.
+In Chrome and Edge the installed app can also open schedule files straight from your file browser.
+
 ## What it does
 
 | | |
 | --- | --- |
-| **Opens and saves** | Primavera P6 `.xer`, Microsoft Project `.xml`, Excel, CSV, and milestones to a calendar (`.ics`). Saves PDF from A4 to Arch D. On import it says how many of the file's own dates it reproduced |
+| **Opens and saves** | Primavera P6 `.xer`, Microsoft Project `.xml`, Excel (`.xlsx` and the older `.xls`), CSV, and milestones to a calendar (`.ics`). Saves PDF from A4 to Arch D. On import it says how many of the file's own dates it reproduced |
+| **Shows what you ask for** | Filter by status, trade, location, group, dates, float, missing links and more, and hide or dim the rest. Follow what drives an activity, or everything that waits for it. Color bars and group rows by trade, location, float or slip. Mark activities with a highlighter. Save views, and print them to PDF |
 | **Carries your brand** | Your logo, color and contact line on PDF and Excel files, and a watermark on PDFs: Draft, For review, Not for construction, your logo or your own words. These details stay in your browser |
-| **Makes schedules** | From the size and type of building, with the working week and national holidays of 31 countries, from four templates, from a list you paste, one line at a time (`Hang drywall, 5d, after A1060`), or with an AI assistant |
+| **Makes schedules** | From the size and type of building, with the working week and national holidays of 31 countries, from a contract, from four templates, from a list you paste, one line at a time (`Hang drywall, 5d, after A1060`), or with an AI assistant |
+| **Reads contracts** | A PDF, Word or text contract: start date, contract time, completion dates, milestones, damages and working hours, each with the sentence it came from. You tick what is right before a schedule is made. Printed schedules in PDF open too |
+| **Edits quickly** | Type in the table, drag bars, draw a link from one bar to the next, change many activities at once, copy and paste rows to and from Excel, group and reorder, undo and redo |
+| **Shares** | A link that holds a copy of the schedule, a file, or an email draft with the PDF, Excel or schedule file attached. The app sends and uploads nothing itself |
 | **Calculates** | Several work calendars, holidays and weather days; FS, SS, FF and SF links with lead and lag; constraints; retained logic or progress override; total and free float; the longest path |
 | **Explains slippage** | Which work lost or won back days, before starting or while working, adding up to the whole slip. On-time starts and finishes, days lost by trade, and the finish if the work left goes at the pace of the work done |
 | **Compares versions** | Two versions side by side: what moved, lost float, critical path changes and edits worth asking about. Every update is split into movement from the work and movement from edits. Copes with renumbered activities. Exports to Excel |
@@ -66,7 +74,8 @@ For Claude Desktop, Cursor and others:
 ```
 
 Then ask, for example, *"Build a schedule for a two-storey clinic starting 2 March"* or *"Import june.xer and tell me what moved since
-may.xer"*. There are 29 tools and three ready-made prompts: build a schedule, review an update, prepare the weekly meeting.
+may.xer"*. There are 35 tools and three ready-made prompts: build a schedule, review an update, prepare the weekly meeting.
+It can also read a contract, export a branded PDF and write an email draft. It never sends the email.
 
 **Watch it work:** in Chrome or Edge, **More > Connect AI** links the page to a file in that folder. The assistant's changes appear in
 the app, and yours are saved for it. With any other AI chat, copy the schedule as text or paste a list back.
@@ -76,8 +85,9 @@ the app, and yours are saved for it. With any other AI chat, copy the schedule a
 English, Spanish, French, German, Portuguese, Italian, Polish, Turkish, Arabic, Hindi, Chinese, Japanese and Korean. The app follows
 your browser; change it under **More > Language**. Spreadsheets with column headings in most of these languages open too.
 
-The translations were machine-written and have not been checked by native speakers in the trade. Longer explanations are still in
-English, and the building sequence check only reads English activity names. Corrections are welcome in
+The translations were machine-written and have not been checked by native speakers in the trade. Some longer explanations are still in
+English. A schedule built from size and type is written in your language. The building sequence check reads those names, but not other
+wording that isn't English. Corrections are welcome in
 [src/i18n.js](src/i18n.js), one row per phrase.
 
 ## How far to trust it
@@ -91,7 +101,14 @@ English, and the building sequence check only reads English activity names. Corr
   P6, `npm run check:p6 -- file.xer` compares its dates with ours.
 - **Schedules built from size and type are a starting point.** The durations come from rough outputs, not records from real jobs. Replace
   them before anyone relies on the dates. State and local holidays are not included, and holidays set by the moon can be a day out.
+- **Contract reading is a first pass, not legal advice.** It looks for common wording in English, Spanish, French and German, and has only been tried
+  on sample text we wrote. It can miss a term or misread one, so compare every finding with the contract. Scanned pages have no text to
+  read and are refused.
+- **A share link is not private.** Anyone with the link can open the copy, and very large schedules need a file instead.
+- Email drafts have been checked as files, not opened in Outlook or Apple Mail.
 - `.mpp` files cannot be read. In Project, use *Save As > XML*.
+- Excel and PDF schedules come in many layouts. The reader looks for the headings, groups, dates and links, and lists what it worked out or left out. Check that list.
+- A PDF needs real text. Scanned pages need OCR first. Most PDFs do not print the links between activities, so add those yourself.
 - Resource levelling is not included. Resources in a file are not used to move dates.
 - Finish risk covers how long the planned work takes, not events missing from the schedule.
 - Delay and slippage results come from the logic in the file. Whether time is owed depends on the contract, concurrent delay and cause.
@@ -105,7 +122,8 @@ npm run test:e2e                           # the app, in Chrome
 npm run demo                               # the GIF, screenshots and icons above (macOS)
 ```
 
-`src/engine.js` calculates, `core.js` edits, `formats.js` reads and writes files, `analyze.js` holds the analysis, `places.js` the working weeks and holidays,
-`build.js` the first schedule, `pdf.js` the PDF, and `app.js` draws.
+`src/engine.js` calculates, `core.js` edits, `formats.js` reads and writes files, `analyze.js` holds the analysis, `views.js` filters, paths and colors, `tables.js` finds a schedule in a spreadsheet or PDF,
+`places.js` the working weeks and holidays,
+`build.js` the first schedule, `contract.js` reads contracts, `share.js` makes links and email drafts, `pdf.js` the PDF, and `app.js` draws.
 
-MIT license.
+MIT license. PDF reading uses [PDF.js](https://mozilla.github.io/pdf.js/), Apache 2.0, in `vendor/pdfjs`.
