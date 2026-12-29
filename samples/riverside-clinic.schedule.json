@@ -248,6 +248,50 @@
     {
      "date": "2029-12-25",
      "name": "Christmas Day"
+    },
+    {
+     "date": "2030-01-01",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2030-01-21",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2030-02-18",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2030-05-27",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2030-06-19",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2030-07-04",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2030-09-02",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2030-10-14",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2030-11-11",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2030-11-28",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2030-12-25",
+     "name": "Christmas Day"
     }
    ],
    "exceptions": []
@@ -495,6 +539,50 @@
     {
      "date": "2029-12-25",
      "name": "Christmas Day"
+    },
+    {
+     "date": "2030-01-01",
+     "name": "New Year's Day"
+    },
+    {
+     "date": "2030-01-21",
+     "name": "Martin Luther King Jr. Day"
+    },
+    {
+     "date": "2030-02-18",
+     "name": "Presidents' Day"
+    },
+    {
+     "date": "2030-05-27",
+     "name": "Memorial Day"
+    },
+    {
+     "date": "2030-06-19",
+     "name": "Juneteenth"
+    },
+    {
+     "date": "2030-07-04",
+     "name": "Independence Day"
+    },
+    {
+     "date": "2030-09-02",
+     "name": "Labor Day"
+    },
+    {
+     "date": "2030-10-14",
+     "name": "Columbus Day"
+    },
+    {
+     "date": "2030-11-11",
+     "name": "Veterans Day"
+    },
+    {
+     "date": "2030-11-28",
+     "name": "Thanksgiving"
+    },
+    {
+     "date": "2030-12-25",
+     "name": "Christmas Day"
     }
    ],
    "exceptions": []
@@ -618,10 +706,13 @@
    "remaining": 0,
    "actual_start": "2026-03-02",
    "actual_finish": "2026-04-01",
+   "cost": 6500,
+   "actual_cost": 6500,
    "baseline": {
     "start": "2026-03-02",
     "finish": "2026-03-27",
-    "duration": 20
+    "duration": 20,
+    "cost": 6500
    }
   },
   {
@@ -637,10 +728,20 @@
    "actual_start": "2026-04-02",
    "actual_finish": "2026-04-03",
    "csi": "01 50 00",
+   "resources": "Laborers (3)",
+   "cost": 2400,
+   "actual_cost": 5400,
+   "assign": [
+    {
+     "resource": "R9",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-03-30",
     "finish": "2026-03-31",
-    "duration": 2
+    "duration": 2,
+    "cost": 5184
    }
   },
   {
@@ -656,10 +757,13 @@
    "actual_start": "2026-03-02",
    "actual_finish": "2026-03-13",
    "csi": "26 24 16",
+   "cost": 1800,
+   "actual_cost": 1800,
    "baseline": {
     "start": "2026-03-02",
     "finish": "2026-03-13",
-    "duration": 10
+    "duration": 10,
+    "cost": 1800
    }
   },
   {
@@ -674,10 +778,13 @@
    "remaining": 32,
    "actual_start": "2026-03-16",
    "csi": "26 24 16",
+   "cost": 84000,
+   "actual_cost": 42000,
    "baseline": {
     "start": "2026-03-16",
     "finish": "2026-06-08",
-    "duration": 60
+    "duration": 60,
+    "cost": 84000
    }
   },
   {
@@ -693,10 +800,13 @@
    "actual_start": "2026-03-02",
    "actual_finish": "2026-03-13",
    "csi": "23 74 00",
+   "cost": 1800,
+   "actual_cost": 1800,
    "baseline": {
     "start": "2026-03-02",
     "finish": "2026-03-13",
-    "duration": 10
+    "duration": 10,
+    "cost": 1800
    }
   },
   {
@@ -711,10 +821,13 @@
    "remaining": 20,
    "actual_start": "2026-03-16",
    "csi": "23 74 00",
+   "cost": 128000,
+   "actual_cost": 83000,
    "baseline": {
     "start": "2026-03-16",
     "finish": "2026-06-01",
-    "duration": 55
+    "duration": 55,
+    "cost": 128000
    }
   },
   {
@@ -730,10 +843,13 @@
    "actual_start": "2026-03-02",
    "actual_finish": "2026-03-18",
    "csi": "08 71 00",
+   "cost": 1200,
+   "actual_cost": 1450,
    "baseline": {
     "start": "2026-03-02",
     "finish": "2026-03-13",
-    "duration": 10
+    "duration": 10,
+    "cost": 1200
    }
   },
   {
@@ -748,10 +864,13 @@
    "remaining": 16,
    "actual_start": "2026-03-19",
    "csi": "08 71 00",
+   "cost": 38000,
+   "actual_cost": 24500,
    "baseline": {
     "start": "2026-03-16",
     "finish": "2026-05-15",
-    "duration": 45
+    "duration": 45,
+    "cost": 38000
    }
   },
   {
@@ -767,10 +886,13 @@
    "actual_start": "2026-03-02",
    "actual_finish": "2026-03-20",
    "csi": "06 41 00",
+   "cost": 2200,
+   "actual_cost": 2200,
    "baseline": {
     "start": "2026-03-02",
     "finish": "2026-03-20",
-    "duration": 15
+    "duration": 15,
+    "cost": 2200
    }
   },
   {
@@ -785,10 +907,13 @@
    "remaining": 5,
    "actual_start": "2026-03-23",
    "csi": "06 41 00",
+   "cost": 56000,
+   "actual_cost": 49000,
    "baseline": {
     "start": "2026-03-23",
     "finish": "2026-05-08",
-    "duration": 35
+    "duration": 35,
+    "cost": 56000
    }
   },
   {
@@ -804,10 +929,20 @@
    "actual_start": "2026-04-06",
    "actual_finish": "2026-04-16",
    "csi": "02 41 19",
+   "resources": "Laborers (4)",
+   "cost": 9500,
+   "actual_cost": 27800,
+   "assign": [
+    {
+     "resource": "R9",
+     "units": 4
+    }
+   ],
    "baseline": {
     "start": "2026-04-01",
     "finish": "2026-04-10",
-    "duration": 8
+    "duration": 8,
+    "cost": 24348
    }
   },
   {
@@ -823,10 +958,19 @@
    "actual_start": "2026-04-17",
    "actual_finish": "2026-04-20",
    "csi": "09 22 16",
+   "resources": "Drywall crew (2)",
+   "actual_cost": 2700,
+   "assign": [
+    {
+     "resource": "R1",
+     "units": 2
+    }
+   ],
    "baseline": {
     "start": "2026-04-13",
     "finish": "2026-04-14",
-    "duration": 2
+    "duration": 2,
+    "cost": 2496
    }
   },
   {
@@ -841,10 +985,20 @@
    "remaining": 3,
    "actual_start": "2026-04-21",
    "csi": "09 22 16",
+   "resources": "Drywall crew (4)",
+   "cost": 14500,
+   "actual_cost": 31500,
+   "assign": [
+    {
+     "resource": "R1",
+     "units": 4
+    }
+   ],
    "baseline": {
     "start": "2026-04-15",
     "finish": "2026-04-28",
-    "duration": 10
+    "duration": 10,
+    "cost": 39460
    }
   },
   {
@@ -859,10 +1013,24 @@
    "remaining": 5,
    "actual_start": "2026-04-21",
    "csi": "23 31 00",
+   "resources": "Sheet metal crew (4), Scissor lift",
+   "cost": 26000,
+   "actual_cost": 30200,
+   "assign": [
+    {
+     "resource": "R3",
+     "units": 4
+    },
+    {
+     "resource": "R11",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-04-15",
     "finish": "2026-04-30",
-    "duration": 12
+    "duration": 12,
+    "cost": 63632
    }
   },
   {
@@ -877,10 +1045,24 @@
    "remaining": 6,
    "actual_start": "2026-04-28",
    "csi": "21 13 13",
+   "resources": "Sprinkler fitters (2), Scissor lift",
+   "cost": 12500,
+   "actual_cost": 8600,
+   "assign": [
+    {
+     "resource": "R4",
+     "units": 2
+    },
+    {
+     "resource": "R11",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-04-21",
     "finish": "2026-04-30",
-    "duration": 8
+    "duration": 8,
+    "cost": 26068
    }
   },
   {
@@ -893,10 +1075,23 @@
    "trade": "Electrical",
    "percent": 0,
    "csi": "26 05 33",
+   "resources": "Electricians (4), Scissor lift",
+   "cost": 18500,
+   "assign": [
+    {
+     "resource": "R2",
+     "units": 4
+    },
+    {
+     "resource": "R11",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-04-22",
     "finish": "2026-05-05",
-    "duration": 10
+    "duration": 10,
+    "cost": 51140
    }
   },
   {
@@ -909,10 +1104,19 @@
    "trade": "Plumbing",
    "percent": 0,
    "csi": "22 11 00",
+   "resources": "Plumbers (2)",
+   "cost": 9800,
+   "assign": [
+    {
+     "resource": "R5",
+     "units": 2
+    }
+   ],
    "baseline": {
     "start": "2026-04-29",
     "finish": "2026-05-06",
-    "duration": 6
+    "duration": 6,
+    "cost": 18920
    }
   },
   {
@@ -925,10 +1129,19 @@
    "trade": "Electrical",
    "percent": 0,
    "csi": "26 05 33",
+   "resources": "Electricians (3)",
+   "cost": 11200,
+   "assign": [
+    {
+     "resource": "R2",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-04-29",
     "finish": "2026-05-08",
-    "duration": 8
+    "duration": 8,
+    "cost": 29632
    }
   },
   {
@@ -940,10 +1153,19 @@
    "duration": 2,
    "trade": "General contractor",
    "percent": 0,
+   "resources": "Superintendent",
+   "cost": 600,
+   "assign": [
+    {
+     "resource": "R10",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-05-11",
     "finish": "2026-05-12",
-    "duration": 2
+    "duration": 2,
+    "cost": 2360
    }
   },
   {
@@ -955,10 +1177,19 @@
    "duration": 2,
    "trade": "General contractor",
    "percent": 0,
+   "resources": "Superintendent",
+   "cost": 600,
+   "assign": [
+    {
+     "resource": "R10",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-05-06",
     "finish": "2026-05-07",
-    "duration": 2
+    "duration": 2,
+    "cost": 2360
    }
   },
   {
@@ -971,10 +1202,19 @@
    "trade": "Drywall",
    "percent": 0,
    "csi": "07 21 00",
+   "resources": "Drywall crew (3)",
+   "cost": 5200,
+   "assign": [
+    {
+     "resource": "R1",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-05-13",
     "finish": "2026-05-15",
-    "duration": 3
+    "duration": 3,
+    "cost": 10816
    }
   },
   {
@@ -987,10 +1227,19 @@
    "trade": "Drywall",
    "percent": 0,
    "csi": "09 29 00",
+   "resources": "Drywall crew (6)",
+   "cost": 13800,
+   "assign": [
+    {
+     "resource": "R1",
+     "units": 6
+    }
+   ],
    "baseline": {
     "start": "2026-05-18",
     "finish": "2026-05-28",
-    "duration": 8
+    "duration": 8,
+    "cost": 43752
    }
   },
   {
@@ -1003,10 +1252,19 @@
    "trade": "Drywall",
    "percent": 0,
    "csi": "09 29 00",
+   "resources": "Drywall crew (3)",
+   "cost": 3600,
+   "assign": [
+    {
+     "resource": "R1",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-05-29",
     "finish": "2026-06-09",
-    "duration": 8
+    "duration": 8,
+    "cost": 18576
    }
   },
   {
@@ -1019,10 +1277,19 @@
    "trade": "Painting",
    "percent": 0,
    "csi": "09 91 23",
+   "resources": "Painters (3)",
+   "cost": 2900,
+   "assign": [
+    {
+     "resource": "R6",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-06-10",
     "finish": "2026-06-16",
-    "duration": 5
+    "duration": 5,
+    "cost": 10820
    }
   },
   {
@@ -1035,10 +1302,23 @@
    "trade": "Ceilings",
    "percent": 0,
    "csi": "09 51 00",
+   "resources": "Ceiling crew (3), Scissor lift",
+   "cost": 8800,
+   "assign": [
+    {
+     "resource": "R7",
+     "units": 3
+    },
+    {
+     "resource": "R11",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-06-17",
     "finish": "2026-06-24",
-    "duration": 5
+    "duration": 5,
+    "cost": 18640
    }
   },
   {
@@ -1051,10 +1331,23 @@
    "trade": "Electrical",
    "percent": 0,
    "csi": "26 51 00",
+   "resources": "Electricians (3), Scissor lift",
+   "cost": 31000,
+   "assign": [
+    {
+     "resource": "R2",
+     "units": 3
+    },
+    {
+     "resource": "R11",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-06-25",
     "finish": "2026-07-02",
-    "duration": 6
+    "duration": 6,
+    "cost": 45976
    }
   },
   {
@@ -1067,10 +1360,19 @@
    "trade": "Ceilings",
    "percent": 0,
    "csi": "09 51 13",
+   "resources": "Ceiling crew (3)",
+   "cost": 9400,
+   "assign": [
+    {
+     "resource": "R7",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-07-06",
     "finish": "2026-07-09",
-    "duration": 4
+    "duration": 4,
+    "cost": 16504
    }
   },
   {
@@ -1083,10 +1385,19 @@
    "trade": "Millwork",
    "percent": 0,
    "csi": "06 41 00",
+   "resources": "Carpenters (3)",
+   "cost": 1500,
+   "assign": [
+    {
+     "resource": "R8",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-06-17",
     "finish": "2026-06-25",
-    "duration": 6
+    "duration": 6,
+    "cost": 13020
    }
   },
   {
@@ -1099,10 +1410,19 @@
    "trade": "Flooring",
    "percent": 0,
    "csi": "09 65 00",
+   "resources": "Laborers (3)",
+   "cost": 27500,
+   "assign": [
+    {
+     "resource": "R9",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-07-10",
     "finish": "2026-07-20",
-    "duration": 7
+    "duration": 7,
+    "cost": 37244
    }
   },
   {
@@ -1115,10 +1435,19 @@
    "trade": "Doors",
    "percent": 0,
    "csi": "08 71 00",
+   "resources": "Carpenters (3)",
+   "cost": 900,
+   "assign": [
+    {
+     "resource": "R8",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-06-17",
     "finish": "2026-06-23",
-    "duration": 4
+    "duration": 4,
+    "cost": 8580
    }
   },
   {
@@ -1131,10 +1460,19 @@
    "trade": "Painting",
    "percent": 0,
    "csi": "09 91 23",
+   "resources": "Painters (4)",
+   "cost": 3100,
+   "assign": [
+    {
+     "resource": "R6",
+     "units": 4
+    }
+   ],
    "baseline": {
     "start": "2026-07-21",
     "finish": "2026-07-24",
-    "duration": 4
+    "duration": 4,
+    "cost": 11548
    }
   },
   {
@@ -1147,10 +1485,19 @@
    "trade": "Electrical",
    "percent": 0,
    "csi": "26 24 16",
+   "resources": "Electricians (3)",
+   "cost": 2200,
+   "assign": [
+    {
+     "resource": "R2",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-06-09",
     "finish": "2026-06-12",
-    "duration": 4
+    "duration": 4,
+    "cost": 11416
    }
   },
   {
@@ -1163,10 +1510,19 @@
    "trade": "Electrical",
    "percent": 0,
    "csi": "26 24 16",
+   "resources": "Electricians (2)",
+   "cost": 1500,
+   "assign": [
+    {
+     "resource": "R2",
+     "units": 2
+    }
+   ],
    "baseline": {
     "start": "2026-06-15",
     "finish": "2026-06-16",
-    "duration": 2
+    "duration": 2,
+    "cost": 4572
    }
   },
   {
@@ -1179,10 +1535,19 @@
    "trade": "HVAC",
    "percent": 0,
    "csi": "23 74 00",
+   "resources": "Sheet metal crew (3)",
+   "cost": 7800,
+   "assign": [
+    {
+     "resource": "R3",
+     "units": 3
+    }
+   ],
    "baseline": {
     "start": "2026-06-02",
     "finish": "2026-06-04",
-    "duration": 3
+    "duration": 3,
+    "cost": 14424
    }
   },
   {
@@ -1195,10 +1560,18 @@
    "trade": "HVAC",
    "percent": 0,
    "csi": "23 08 00",
+   "resources": "Sheet metal crew (2)",
+   "assign": [
+    {
+     "resource": "R3",
+     "units": 2
+    }
+   ],
    "baseline": {
     "start": "2026-07-06",
     "finish": "2026-07-08",
-    "duration": 3
+    "duration": 3,
+    "cost": 4416
    }
   },
   {
@@ -1211,10 +1584,19 @@
    "trade": "HVAC",
    "percent": 0,
    "csi": "23 05 93",
+   "resources": "Sheet metal crew (2)",
+   "cost": 4200,
+   "assign": [
+    {
+     "resource": "R3",
+     "units": 2
+    }
+   ],
    "baseline": {
     "start": "2026-07-10",
     "finish": "2026-07-15",
-    "duration": 4
+    "duration": 4,
+    "cost": 10088
    }
   },
   {
@@ -1227,10 +1609,19 @@
    "trade": "Fire protection",
    "percent": 0,
    "csi": "21 08 00",
+   "resources": "Sprinkler fitters (2)",
+   "cost": 1600,
+   "assign": [
+    {
+     "resource": "R4",
+     "units": 2
+    }
+   ],
    "baseline": {
     "start": "2026-07-06",
     "finish": "2026-07-07",
-    "duration": 2
+    "duration": 2,
+    "cost": 4608
    }
   },
   {
@@ -1242,10 +1633,18 @@
    "duration": 3,
    "trade": "General contractor",
    "percent": 0,
+   "resources": "Superintendent",
+   "assign": [
+    {
+     "resource": "R10",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-07-27",
     "finish": "2026-07-29",
-    "duration": 3
+    "duration": 3,
+    "cost": 2640
    }
   },
   {
@@ -1258,10 +1657,23 @@
    "trade": "General contractor",
    "percent": 0,
    "csi": "01 77 00",
+   "resources": "Laborers (2), Superintendent",
+   "cost": 3000,
+   "assign": [
+    {
+     "resource": "R9",
+     "units": 2
+    },
+    {
+     "resource": "R10",
+     "units": 1
+    }
+   ],
    "baseline": {
     "start": "2026-07-27",
     "finish": "2026-08-04",
-    "duration": 7
+    "duration": 7,
+    "cost": 15656
    }
   },
   {
@@ -1652,7 +2064,354 @@
    "lag": 0
   }
  ],
- "history": [],
+ "history": [
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "Baseline set: Contract baseline, finish 2026-08-04"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "Saved Update 2026-03-02"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "Data date 2026-03-02 to 2026-04-06"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1000 progress: finished 2026-03-02"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1010 progress: finished 2026-04-01"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1020 progress: finished 2026-04-03"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1100 progress: finished 2026-03-13"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1120 progress: finished 2026-03-13"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1140 progress: finished 2026-03-18"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1160 progress: finished 2026-03-20"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1110 progress: started 2026-03-16, 25%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1130 progress: started 2026-03-16, 27%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1150 progress: started 2026-03-19, 27%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1170 progress: started 2026-03-23, 29%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1010: actual_cost blank to 6500"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1020: actual_cost blank to 5400"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1100: actual_cost blank to 1800"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1120: actual_cost blank to 1800"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1140: actual_cost blank to 1450"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1160: actual_cost blank to 2200"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1110: actual_cost blank to 21000"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1130: actual_cost blank to 32000"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1150: actual_cost blank to 9500"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1170: actual_cost blank to 14000"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "Saved Update 2026-04-06"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "Data date 2026-04-06 to 2026-05-04"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1000 progress: finished 2026-03-02"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1010 progress: finished 2026-04-01"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1020 progress: finished 2026-04-03"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1100 progress: finished 2026-03-13"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1120 progress: finished 2026-03-13"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1140 progress: finished 2026-03-18"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1160 progress: finished 2026-03-20"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1200 progress: finished 2026-04-16"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1210 progress: finished 2026-04-20"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1110 progress: started 2026-03-16, 47%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1130 progress: started 2026-03-16, 64%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1150 progress: started 2026-03-19, 64%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1170 progress: started 2026-03-23, 86%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1300 progress: started 2026-04-21, 70%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1310 progress: started 2026-04-21, 58%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1320 progress: started 2026-04-28, 25%"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1110: actual_cost 21000 to 42000"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1130: actual_cost 32000 to 83000"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1150: actual_cost 9500 to 24500"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1170: actual_cost 14000 to 49000"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1200: actual_cost blank to 27800"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1210: actual_cost blank to 2700"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1300: actual_cost blank to 31500"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1310: actual_cost blank to 30200"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "A1320: actual_cost blank to 8600"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "Roadblock R1 on A1350: Panel schedule RFI not answered"
+  },
+  {
+   "at": "2026-12-29T23:52",
+   "by": "example",
+   "what": "Roadblock R2 on A1360: Inspection not booked"
+  }
+ ],
+ "resources": [
+  {
+   "id": "R1",
+   "name": "Drywall crew",
+   "kind": "labor",
+   "limit": 6,
+   "rate": 78
+  },
+  {
+   "id": "R2",
+   "name": "Electricians",
+   "kind": "labor",
+   "limit": 5,
+   "rate": 96
+  },
+  {
+   "id": "R3",
+   "name": "Sheet metal crew",
+   "kind": "labor",
+   "limit": 4,
+   "rate": 92
+  },
+  {
+   "id": "R4",
+   "name": "Sprinkler fitters",
+   "kind": "labor",
+   "limit": 2,
+   "rate": 94
+  },
+  {
+   "id": "R5",
+   "name": "Plumbers",
+   "kind": "labor",
+   "limit": 2,
+   "rate": 95
+  },
+  {
+   "id": "R6",
+   "name": "Painters",
+   "kind": "labor",
+   "limit": 4,
+   "rate": 66
+  },
+  {
+   "id": "R7",
+   "name": "Ceiling crew",
+   "kind": "labor",
+   "limit": 3,
+   "rate": 74
+  },
+  {
+   "id": "R8",
+   "name": "Carpenters",
+   "kind": "labor",
+   "limit": 4,
+   "rate": 80
+  },
+  {
+   "id": "R9",
+   "name": "Laborers",
+   "kind": "labor",
+   "limit": 4,
+   "rate": 58
+  },
+  {
+   "id": "R10",
+   "name": "Superintendent",
+   "kind": "labor",
+   "limit": 1,
+   "rate": 110
+  },
+  {
+   "id": "R11",
+   "name": "Scissor lift",
+   "kind": "equipment",
+   "limit": 2,
+   "rate": 24
+  }
+ ],
+ "codes": [],
+ "fields": [],
  "weekly": [
   {
    "week": "2026-04-20",
@@ -1987,6 +2746,50 @@
        {
         "date": "2029-12-25",
         "name": "Christmas Day"
+       },
+       {
+        "date": "2030-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2030-01-21",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2030-02-18",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2030-05-27",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2030-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2030-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2030-09-02",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2030-10-14",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2030-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2030-11-28",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2030-12-25",
+        "name": "Christmas Day"
        }
       ],
       "exceptions": []
@@ -2234,6 +3037,50 @@
        {
         "date": "2029-12-25",
         "name": "Christmas Day"
+       },
+       {
+        "date": "2030-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2030-01-21",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2030-02-18",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2030-05-27",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2030-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2030-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2030-09-02",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2030-10-14",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2030-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2030-11-28",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2030-12-25",
+        "name": "Christmas Day"
        }
       ],
       "exceptions": []
@@ -2352,10 +3199,12 @@
       "duration": 20,
       "trade": "General contractor",
       "percent": 0,
+      "cost": 6500,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-27",
-       "duration": 20
+       "duration": 20,
+       "cost": 6500
       }
      },
      {
@@ -2368,10 +3217,19 @@
       "trade": "General contractor",
       "percent": 0,
       "csi": "01 50 00",
+      "resources": "Laborers (3)",
+      "cost": 2400,
+      "assign": [
+       {
+        "resource": "R9",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-03-30",
        "finish": "2026-03-31",
-       "duration": 2
+       "duration": 2,
+       "cost": 5184
       }
      },
      {
@@ -2384,10 +3242,12 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 24 16",
+      "cost": 1800,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-13",
-       "duration": 10
+       "duration": 10,
+       "cost": 1800
       }
      },
      {
@@ -2400,10 +3260,12 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 24 16",
+      "cost": 84000,
       "baseline": {
        "start": "2026-03-16",
        "finish": "2026-06-08",
-       "duration": 60
+       "duration": 60,
+       "cost": 84000
       }
      },
      {
@@ -2416,10 +3278,12 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 74 00",
+      "cost": 1800,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-13",
-       "duration": 10
+       "duration": 10,
+       "cost": 1800
       }
      },
      {
@@ -2432,10 +3296,12 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 74 00",
+      "cost": 128000,
       "baseline": {
        "start": "2026-03-16",
        "finish": "2026-06-01",
-       "duration": 55
+       "duration": 55,
+       "cost": 128000
       }
      },
      {
@@ -2448,10 +3314,12 @@
       "trade": "Doors",
       "percent": 0,
       "csi": "08 71 00",
+      "cost": 1200,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-13",
-       "duration": 10
+       "duration": 10,
+       "cost": 1200
       }
      },
      {
@@ -2464,10 +3332,12 @@
       "trade": "Doors",
       "percent": 0,
       "csi": "08 71 00",
+      "cost": 38000,
       "baseline": {
        "start": "2026-03-16",
        "finish": "2026-05-15",
-       "duration": 45
+       "duration": 45,
+       "cost": 38000
       }
      },
      {
@@ -2480,10 +3350,12 @@
       "trade": "Millwork",
       "percent": 0,
       "csi": "06 41 00",
+      "cost": 2200,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-20",
-       "duration": 15
+       "duration": 15,
+       "cost": 2200
       }
      },
      {
@@ -2496,10 +3368,12 @@
       "trade": "Millwork",
       "percent": 0,
       "csi": "06 41 00",
+      "cost": 56000,
       "baseline": {
        "start": "2026-03-23",
        "finish": "2026-05-08",
-       "duration": 35
+       "duration": 35,
+       "cost": 56000
       }
      },
      {
@@ -2512,10 +3386,19 @@
       "trade": "Demolition",
       "percent": 0,
       "csi": "02 41 19",
+      "resources": "Laborers (4)",
+      "cost": 9500,
+      "assign": [
+       {
+        "resource": "R9",
+        "units": 4
+       }
+      ],
       "baseline": {
        "start": "2026-04-01",
        "finish": "2026-04-10",
-       "duration": 8
+       "duration": 8,
+       "cost": 24348
       }
      },
      {
@@ -2528,10 +3411,18 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "09 22 16",
+      "resources": "Drywall crew (2)",
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-04-13",
        "finish": "2026-04-14",
-       "duration": 2
+       "duration": 2,
+       "cost": 2496
       }
      },
      {
@@ -2544,10 +3435,19 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "09 22 16",
+      "resources": "Drywall crew (4)",
+      "cost": 14500,
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 4
+       }
+      ],
       "baseline": {
        "start": "2026-04-15",
        "finish": "2026-04-28",
-       "duration": 10
+       "duration": 10,
+       "cost": 39460
       }
      },
      {
@@ -2560,10 +3460,23 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 31 00",
+      "resources": "Sheet metal crew (4), Scissor lift",
+      "cost": 26000,
+      "assign": [
+       {
+        "resource": "R3",
+        "units": 4
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-04-15",
        "finish": "2026-04-30",
-       "duration": 12
+       "duration": 12,
+       "cost": 63632
       }
      },
      {
@@ -2576,10 +3489,23 @@
       "trade": "Fire protection",
       "percent": 0,
       "csi": "21 13 13",
+      "resources": "Sprinkler fitters (2), Scissor lift",
+      "cost": 12500,
+      "assign": [
+       {
+        "resource": "R4",
+        "units": 2
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-04-21",
        "finish": "2026-04-30",
-       "duration": 8
+       "duration": 8,
+       "cost": 26068
       }
      },
      {
@@ -2592,10 +3518,23 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 05 33",
+      "resources": "Electricians (4), Scissor lift",
+      "cost": 18500,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 4
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-04-22",
        "finish": "2026-05-05",
-       "duration": 10
+       "duration": 10,
+       "cost": 51140
       }
      },
      {
@@ -2608,10 +3547,19 @@
       "trade": "Plumbing",
       "percent": 0,
       "csi": "22 11 00",
+      "resources": "Plumbers (2)",
+      "cost": 9800,
+      "assign": [
+       {
+        "resource": "R5",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-04-29",
        "finish": "2026-05-06",
-       "duration": 6
+       "duration": 6,
+       "cost": 18920
       }
      },
      {
@@ -2624,10 +3572,19 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 05 33",
+      "resources": "Electricians (3)",
+      "cost": 11200,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-04-29",
        "finish": "2026-05-08",
-       "duration": 8
+       "duration": 8,
+       "cost": 29632
       }
      },
      {
@@ -2639,10 +3596,19 @@
       "duration": 2,
       "trade": "General contractor",
       "percent": 0,
+      "resources": "Superintendent",
+      "cost": 600,
+      "assign": [
+       {
+        "resource": "R10",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-05-11",
        "finish": "2026-05-12",
-       "duration": 2
+       "duration": 2,
+       "cost": 2360
       }
      },
      {
@@ -2654,10 +3620,19 @@
       "duration": 2,
       "trade": "General contractor",
       "percent": 0,
+      "resources": "Superintendent",
+      "cost": 600,
+      "assign": [
+       {
+        "resource": "R10",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-05-06",
        "finish": "2026-05-07",
-       "duration": 2
+       "duration": 2,
+       "cost": 2360
       }
      },
      {
@@ -2670,10 +3645,19 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "07 21 00",
+      "resources": "Drywall crew (3)",
+      "cost": 5200,
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-05-13",
        "finish": "2026-05-15",
-       "duration": 3
+       "duration": 3,
+       "cost": 10816
       }
      },
      {
@@ -2686,10 +3670,19 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "09 29 00",
+      "resources": "Drywall crew (6)",
+      "cost": 13800,
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 6
+       }
+      ],
       "baseline": {
        "start": "2026-05-18",
        "finish": "2026-05-28",
-       "duration": 8
+       "duration": 8,
+       "cost": 43752
       }
      },
      {
@@ -2702,10 +3695,19 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "09 29 00",
+      "resources": "Drywall crew (3)",
+      "cost": 3600,
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-05-29",
        "finish": "2026-06-09",
-       "duration": 8
+       "duration": 8,
+       "cost": 18576
       }
      },
      {
@@ -2718,10 +3720,19 @@
       "trade": "Painting",
       "percent": 0,
       "csi": "09 91 23",
+      "resources": "Painters (3)",
+      "cost": 2900,
+      "assign": [
+       {
+        "resource": "R6",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-10",
        "finish": "2026-06-16",
-       "duration": 5
+       "duration": 5,
+       "cost": 10820
       }
      },
      {
@@ -2734,10 +3745,23 @@
       "trade": "Ceilings",
       "percent": 0,
       "csi": "09 51 00",
+      "resources": "Ceiling crew (3), Scissor lift",
+      "cost": 8800,
+      "assign": [
+       {
+        "resource": "R7",
+        "units": 3
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-06-17",
        "finish": "2026-06-24",
-       "duration": 5
+       "duration": 5,
+       "cost": 18640
       }
      },
      {
@@ -2750,10 +3774,23 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 51 00",
+      "resources": "Electricians (3), Scissor lift",
+      "cost": 31000,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 3
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-06-25",
        "finish": "2026-07-02",
-       "duration": 6
+       "duration": 6,
+       "cost": 45976
       }
      },
      {
@@ -2766,10 +3803,19 @@
       "trade": "Ceilings",
       "percent": 0,
       "csi": "09 51 13",
+      "resources": "Ceiling crew (3)",
+      "cost": 9400,
+      "assign": [
+       {
+        "resource": "R7",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-07-06",
        "finish": "2026-07-09",
-       "duration": 4
+       "duration": 4,
+       "cost": 16504
       }
      },
      {
@@ -2782,10 +3828,19 @@
       "trade": "Millwork",
       "percent": 0,
       "csi": "06 41 00",
+      "resources": "Carpenters (3)",
+      "cost": 1500,
+      "assign": [
+       {
+        "resource": "R8",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-17",
        "finish": "2026-06-25",
-       "duration": 6
+       "duration": 6,
+       "cost": 13020
       }
      },
      {
@@ -2798,10 +3853,19 @@
       "trade": "Flooring",
       "percent": 0,
       "csi": "09 65 00",
+      "resources": "Laborers (3)",
+      "cost": 27500,
+      "assign": [
+       {
+        "resource": "R9",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-07-10",
        "finish": "2026-07-20",
-       "duration": 7
+       "duration": 7,
+       "cost": 37244
       }
      },
      {
@@ -2814,10 +3878,19 @@
       "trade": "Doors",
       "percent": 0,
       "csi": "08 71 00",
+      "resources": "Carpenters (3)",
+      "cost": 900,
+      "assign": [
+       {
+        "resource": "R8",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-17",
        "finish": "2026-06-23",
-       "duration": 4
+       "duration": 4,
+       "cost": 8580
       }
      },
      {
@@ -2830,10 +3903,19 @@
       "trade": "Painting",
       "percent": 0,
       "csi": "09 91 23",
+      "resources": "Painters (4)",
+      "cost": 3100,
+      "assign": [
+       {
+        "resource": "R6",
+        "units": 4
+       }
+      ],
       "baseline": {
        "start": "2026-07-21",
        "finish": "2026-07-24",
-       "duration": 4
+       "duration": 4,
+       "cost": 11548
       }
      },
      {
@@ -2846,10 +3928,19 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 24 16",
+      "resources": "Electricians (3)",
+      "cost": 2200,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-09",
        "finish": "2026-06-12",
-       "duration": 4
+       "duration": 4,
+       "cost": 11416
       }
      },
      {
@@ -2862,10 +3953,19 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 24 16",
+      "resources": "Electricians (2)",
+      "cost": 1500,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-06-15",
        "finish": "2026-06-16",
-       "duration": 2
+       "duration": 2,
+       "cost": 4572
       }
      },
      {
@@ -2878,10 +3978,19 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 74 00",
+      "resources": "Sheet metal crew (3)",
+      "cost": 7800,
+      "assign": [
+       {
+        "resource": "R3",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-02",
        "finish": "2026-06-04",
-       "duration": 3
+       "duration": 3,
+       "cost": 14424
       }
      },
      {
@@ -2894,10 +4003,18 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 08 00",
+      "resources": "Sheet metal crew (2)",
+      "assign": [
+       {
+        "resource": "R3",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-07-06",
        "finish": "2026-07-08",
-       "duration": 3
+       "duration": 3,
+       "cost": 4416
       }
      },
      {
@@ -2910,10 +4027,19 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 05 93",
+      "resources": "Sheet metal crew (2)",
+      "cost": 4200,
+      "assign": [
+       {
+        "resource": "R3",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-07-10",
        "finish": "2026-07-15",
-       "duration": 4
+       "duration": 4,
+       "cost": 10088
       }
      },
      {
@@ -2926,10 +4052,19 @@
       "trade": "Fire protection",
       "percent": 0,
       "csi": "21 08 00",
+      "resources": "Sprinkler fitters (2)",
+      "cost": 1600,
+      "assign": [
+       {
+        "resource": "R4",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-07-06",
        "finish": "2026-07-07",
-       "duration": 2
+       "duration": 2,
+       "cost": 4608
       }
      },
      {
@@ -2941,10 +4076,18 @@
       "duration": 3,
       "trade": "General contractor",
       "percent": 0,
+      "resources": "Superintendent",
+      "assign": [
+       {
+        "resource": "R10",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-07-27",
        "finish": "2026-07-29",
-       "duration": 3
+       "duration": 3,
+       "cost": 2640
       }
      },
      {
@@ -2957,10 +4100,23 @@
       "trade": "General contractor",
       "percent": 0,
       "csi": "01 77 00",
+      "resources": "Laborers (2), Superintendent",
+      "cost": 3000,
+      "assign": [
+       {
+        "resource": "R9",
+        "units": 2
+       },
+       {
+        "resource": "R10",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-07-27",
        "finish": "2026-08-04",
-       "duration": 7
+       "duration": 7,
+       "cost": 15656
       }
      },
      {
@@ -3357,6 +4513,87 @@
      "date": "2026-03-02",
      "finish": "2026-08-04"
     },
+    "resources": [
+     {
+      "id": "R1",
+      "name": "Drywall crew",
+      "kind": "labor",
+      "limit": 6,
+      "rate": 78
+     },
+     {
+      "id": "R2",
+      "name": "Electricians",
+      "kind": "labor",
+      "limit": 5,
+      "rate": 96
+     },
+     {
+      "id": "R3",
+      "name": "Sheet metal crew",
+      "kind": "labor",
+      "limit": 4,
+      "rate": 92
+     },
+     {
+      "id": "R4",
+      "name": "Sprinkler fitters",
+      "kind": "labor",
+      "limit": 2,
+      "rate": 94
+     },
+     {
+      "id": "R5",
+      "name": "Plumbers",
+      "kind": "labor",
+      "limit": 2,
+      "rate": 95
+     },
+     {
+      "id": "R6",
+      "name": "Painters",
+      "kind": "labor",
+      "limit": 4,
+      "rate": 66
+     },
+     {
+      "id": "R7",
+      "name": "Ceiling crew",
+      "kind": "labor",
+      "limit": 3,
+      "rate": 74
+     },
+     {
+      "id": "R8",
+      "name": "Carpenters",
+      "kind": "labor",
+      "limit": 4,
+      "rate": 80
+     },
+     {
+      "id": "R9",
+      "name": "Laborers",
+      "kind": "labor",
+      "limit": 4,
+      "rate": 58
+     },
+     {
+      "id": "R10",
+      "name": "Superintendent",
+      "kind": "labor",
+      "limit": 1,
+      "rate": 110
+     },
+     {
+      "id": "R11",
+      "name": "Scissor lift",
+      "kind": "equipment",
+      "limit": 2,
+      "rate": 24
+     }
+    ],
+    "codes": [],
+    "fields": [],
     "weekly": [],
     "roadblocks": []
    }
@@ -3613,6 +4850,50 @@
        {
         "date": "2029-12-25",
         "name": "Christmas Day"
+       },
+       {
+        "date": "2030-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2030-01-21",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2030-02-18",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2030-05-27",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2030-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2030-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2030-09-02",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2030-10-14",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2030-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2030-11-28",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2030-12-25",
+        "name": "Christmas Day"
        }
       ],
       "exceptions": []
@@ -3860,6 +5141,50 @@
        {
         "date": "2029-12-25",
         "name": "Christmas Day"
+       },
+       {
+        "date": "2030-01-01",
+        "name": "New Year's Day"
+       },
+       {
+        "date": "2030-01-21",
+        "name": "Martin Luther King Jr. Day"
+       },
+       {
+        "date": "2030-02-18",
+        "name": "Presidents' Day"
+       },
+       {
+        "date": "2030-05-27",
+        "name": "Memorial Day"
+       },
+       {
+        "date": "2030-06-19",
+        "name": "Juneteenth"
+       },
+       {
+        "date": "2030-07-04",
+        "name": "Independence Day"
+       },
+       {
+        "date": "2030-09-02",
+        "name": "Labor Day"
+       },
+       {
+        "date": "2030-10-14",
+        "name": "Columbus Day"
+       },
+       {
+        "date": "2030-11-11",
+        "name": "Veterans Day"
+       },
+       {
+        "date": "2030-11-28",
+        "name": "Thanksgiving"
+       },
+       {
+        "date": "2030-12-25",
+        "name": "Christmas Day"
        }
       ],
       "exceptions": []
@@ -3983,10 +5308,13 @@
       "remaining": 0,
       "actual_start": "2026-03-02",
       "actual_finish": "2026-04-01",
+      "cost": 6500,
+      "actual_cost": 6500,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-27",
-       "duration": 20
+       "duration": 20,
+       "cost": 6500
       }
      },
      {
@@ -4002,10 +5330,20 @@
       "actual_start": "2026-04-02",
       "actual_finish": "2026-04-03",
       "csi": "01 50 00",
+      "resources": "Laborers (3)",
+      "cost": 2400,
+      "actual_cost": 5400,
+      "assign": [
+       {
+        "resource": "R9",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-03-30",
        "finish": "2026-03-31",
-       "duration": 2
+       "duration": 2,
+       "cost": 5184
       }
      },
      {
@@ -4021,10 +5359,13 @@
       "actual_start": "2026-03-02",
       "actual_finish": "2026-03-13",
       "csi": "26 24 16",
+      "cost": 1800,
+      "actual_cost": 1800,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-13",
-       "duration": 10
+       "duration": 10,
+       "cost": 1800
       }
      },
      {
@@ -4039,10 +5380,13 @@
       "remaining": 45,
       "actual_start": "2026-03-16",
       "csi": "26 24 16",
+      "cost": 84000,
+      "actual_cost": 21000,
       "baseline": {
        "start": "2026-03-16",
        "finish": "2026-06-08",
-       "duration": 60
+       "duration": 60,
+       "cost": 84000
       }
      },
      {
@@ -4058,10 +5402,13 @@
       "actual_start": "2026-03-02",
       "actual_finish": "2026-03-13",
       "csi": "23 74 00",
+      "cost": 1800,
+      "actual_cost": 1800,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-13",
-       "duration": 10
+       "duration": 10,
+       "cost": 1800
       }
      },
      {
@@ -4076,10 +5423,13 @@
       "remaining": 40,
       "actual_start": "2026-03-16",
       "csi": "23 74 00",
+      "cost": 128000,
+      "actual_cost": 32000,
       "baseline": {
        "start": "2026-03-16",
        "finish": "2026-06-01",
-       "duration": 55
+       "duration": 55,
+       "cost": 128000
       }
      },
      {
@@ -4095,10 +5445,13 @@
       "actual_start": "2026-03-02",
       "actual_finish": "2026-03-18",
       "csi": "08 71 00",
+      "cost": 1200,
+      "actual_cost": 1450,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-13",
-       "duration": 10
+       "duration": 10,
+       "cost": 1200
       }
      },
      {
@@ -4113,10 +5466,13 @@
       "remaining": 33,
       "actual_start": "2026-03-19",
       "csi": "08 71 00",
+      "cost": 38000,
+      "actual_cost": 9500,
       "baseline": {
        "start": "2026-03-16",
        "finish": "2026-05-15",
-       "duration": 45
+       "duration": 45,
+       "cost": 38000
       }
      },
      {
@@ -4132,10 +5488,13 @@
       "actual_start": "2026-03-02",
       "actual_finish": "2026-03-20",
       "csi": "06 41 00",
+      "cost": 2200,
+      "actual_cost": 2200,
       "baseline": {
        "start": "2026-03-02",
        "finish": "2026-03-20",
-       "duration": 15
+       "duration": 15,
+       "cost": 2200
       }
      },
      {
@@ -4150,10 +5509,13 @@
       "remaining": 25,
       "actual_start": "2026-03-23",
       "csi": "06 41 00",
+      "cost": 56000,
+      "actual_cost": 14000,
       "baseline": {
        "start": "2026-03-23",
        "finish": "2026-05-08",
-       "duration": 35
+       "duration": 35,
+       "cost": 56000
       }
      },
      {
@@ -4166,10 +5528,19 @@
       "trade": "Demolition",
       "percent": 0,
       "csi": "02 41 19",
+      "resources": "Laborers (4)",
+      "cost": 9500,
+      "assign": [
+       {
+        "resource": "R9",
+        "units": 4
+       }
+      ],
       "baseline": {
        "start": "2026-04-01",
        "finish": "2026-04-10",
-       "duration": 8
+       "duration": 8,
+       "cost": 24348
       }
      },
      {
@@ -4182,10 +5553,18 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "09 22 16",
+      "resources": "Drywall crew (2)",
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-04-13",
        "finish": "2026-04-14",
-       "duration": 2
+       "duration": 2,
+       "cost": 2496
       }
      },
      {
@@ -4198,10 +5577,19 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "09 22 16",
+      "resources": "Drywall crew (4)",
+      "cost": 14500,
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 4
+       }
+      ],
       "baseline": {
        "start": "2026-04-15",
        "finish": "2026-04-28",
-       "duration": 10
+       "duration": 10,
+       "cost": 39460
       }
      },
      {
@@ -4214,10 +5602,23 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 31 00",
+      "resources": "Sheet metal crew (4), Scissor lift",
+      "cost": 26000,
+      "assign": [
+       {
+        "resource": "R3",
+        "units": 4
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-04-15",
        "finish": "2026-04-30",
-       "duration": 12
+       "duration": 12,
+       "cost": 63632
       }
      },
      {
@@ -4230,10 +5631,23 @@
       "trade": "Fire protection",
       "percent": 0,
       "csi": "21 13 13",
+      "resources": "Sprinkler fitters (2), Scissor lift",
+      "cost": 12500,
+      "assign": [
+       {
+        "resource": "R4",
+        "units": 2
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-04-21",
        "finish": "2026-04-30",
-       "duration": 8
+       "duration": 8,
+       "cost": 26068
       }
      },
      {
@@ -4246,10 +5660,23 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 05 33",
+      "resources": "Electricians (4), Scissor lift",
+      "cost": 18500,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 4
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-04-22",
        "finish": "2026-05-05",
-       "duration": 10
+       "duration": 10,
+       "cost": 51140
       }
      },
      {
@@ -4262,10 +5689,19 @@
       "trade": "Plumbing",
       "percent": 0,
       "csi": "22 11 00",
+      "resources": "Plumbers (2)",
+      "cost": 9800,
+      "assign": [
+       {
+        "resource": "R5",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-04-29",
        "finish": "2026-05-06",
-       "duration": 6
+       "duration": 6,
+       "cost": 18920
       }
      },
      {
@@ -4278,10 +5714,19 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 05 33",
+      "resources": "Electricians (3)",
+      "cost": 11200,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-04-29",
        "finish": "2026-05-08",
-       "duration": 8
+       "duration": 8,
+       "cost": 29632
       }
      },
      {
@@ -4293,10 +5738,19 @@
       "duration": 2,
       "trade": "General contractor",
       "percent": 0,
+      "resources": "Superintendent",
+      "cost": 600,
+      "assign": [
+       {
+        "resource": "R10",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-05-11",
        "finish": "2026-05-12",
-       "duration": 2
+       "duration": 2,
+       "cost": 2360
       }
      },
      {
@@ -4308,10 +5762,19 @@
       "duration": 2,
       "trade": "General contractor",
       "percent": 0,
+      "resources": "Superintendent",
+      "cost": 600,
+      "assign": [
+       {
+        "resource": "R10",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-05-06",
        "finish": "2026-05-07",
-       "duration": 2
+       "duration": 2,
+       "cost": 2360
       }
      },
      {
@@ -4324,10 +5787,19 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "07 21 00",
+      "resources": "Drywall crew (3)",
+      "cost": 5200,
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-05-13",
        "finish": "2026-05-15",
-       "duration": 3
+       "duration": 3,
+       "cost": 10816
       }
      },
      {
@@ -4340,10 +5812,19 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "09 29 00",
+      "resources": "Drywall crew (6)",
+      "cost": 13800,
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 6
+       }
+      ],
       "baseline": {
        "start": "2026-05-18",
        "finish": "2026-05-28",
-       "duration": 8
+       "duration": 8,
+       "cost": 43752
       }
      },
      {
@@ -4356,10 +5837,19 @@
       "trade": "Drywall",
       "percent": 0,
       "csi": "09 29 00",
+      "resources": "Drywall crew (3)",
+      "cost": 3600,
+      "assign": [
+       {
+        "resource": "R1",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-05-29",
        "finish": "2026-06-09",
-       "duration": 8
+       "duration": 8,
+       "cost": 18576
       }
      },
      {
@@ -4372,10 +5862,19 @@
       "trade": "Painting",
       "percent": 0,
       "csi": "09 91 23",
+      "resources": "Painters (3)",
+      "cost": 2900,
+      "assign": [
+       {
+        "resource": "R6",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-10",
        "finish": "2026-06-16",
-       "duration": 5
+       "duration": 5,
+       "cost": 10820
       }
      },
      {
@@ -4388,10 +5887,23 @@
       "trade": "Ceilings",
       "percent": 0,
       "csi": "09 51 00",
+      "resources": "Ceiling crew (3), Scissor lift",
+      "cost": 8800,
+      "assign": [
+       {
+        "resource": "R7",
+        "units": 3
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-06-17",
        "finish": "2026-06-24",
-       "duration": 5
+       "duration": 5,
+       "cost": 18640
       }
      },
      {
@@ -4404,10 +5916,23 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 51 00",
+      "resources": "Electricians (3), Scissor lift",
+      "cost": 31000,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 3
+       },
+       {
+        "resource": "R11",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-06-25",
        "finish": "2026-07-02",
-       "duration": 6
+       "duration": 6,
+       "cost": 45976
       }
      },
      {
@@ -4420,10 +5945,19 @@
       "trade": "Ceilings",
       "percent": 0,
       "csi": "09 51 13",
+      "resources": "Ceiling crew (3)",
+      "cost": 9400,
+      "assign": [
+       {
+        "resource": "R7",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-07-06",
        "finish": "2026-07-09",
-       "duration": 4
+       "duration": 4,
+       "cost": 16504
       }
      },
      {
@@ -4436,10 +5970,19 @@
       "trade": "Millwork",
       "percent": 0,
       "csi": "06 41 00",
+      "resources": "Carpenters (3)",
+      "cost": 1500,
+      "assign": [
+       {
+        "resource": "R8",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-17",
        "finish": "2026-06-25",
-       "duration": 6
+       "duration": 6,
+       "cost": 13020
       }
      },
      {
@@ -4452,10 +5995,19 @@
       "trade": "Flooring",
       "percent": 0,
       "csi": "09 65 00",
+      "resources": "Laborers (3)",
+      "cost": 27500,
+      "assign": [
+       {
+        "resource": "R9",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-07-10",
        "finish": "2026-07-20",
-       "duration": 7
+       "duration": 7,
+       "cost": 37244
       }
      },
      {
@@ -4468,10 +6020,19 @@
       "trade": "Doors",
       "percent": 0,
       "csi": "08 71 00",
+      "resources": "Carpenters (3)",
+      "cost": 900,
+      "assign": [
+       {
+        "resource": "R8",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-17",
        "finish": "2026-06-23",
-       "duration": 4
+       "duration": 4,
+       "cost": 8580
       }
      },
      {
@@ -4484,10 +6045,19 @@
       "trade": "Painting",
       "percent": 0,
       "csi": "09 91 23",
+      "resources": "Painters (4)",
+      "cost": 3100,
+      "assign": [
+       {
+        "resource": "R6",
+        "units": 4
+       }
+      ],
       "baseline": {
        "start": "2026-07-21",
        "finish": "2026-07-24",
-       "duration": 4
+       "duration": 4,
+       "cost": 11548
       }
      },
      {
@@ -4500,10 +6070,19 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 24 16",
+      "resources": "Electricians (3)",
+      "cost": 2200,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-09",
        "finish": "2026-06-12",
-       "duration": 4
+       "duration": 4,
+       "cost": 11416
       }
      },
      {
@@ -4516,10 +6095,19 @@
       "trade": "Electrical",
       "percent": 0,
       "csi": "26 24 16",
+      "resources": "Electricians (2)",
+      "cost": 1500,
+      "assign": [
+       {
+        "resource": "R2",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-06-15",
        "finish": "2026-06-16",
-       "duration": 2
+       "duration": 2,
+       "cost": 4572
       }
      },
      {
@@ -4532,10 +6120,19 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 74 00",
+      "resources": "Sheet metal crew (3)",
+      "cost": 7800,
+      "assign": [
+       {
+        "resource": "R3",
+        "units": 3
+       }
+      ],
       "baseline": {
        "start": "2026-06-02",
        "finish": "2026-06-04",
-       "duration": 3
+       "duration": 3,
+       "cost": 14424
       }
      },
      {
@@ -4548,10 +6145,18 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 08 00",
+      "resources": "Sheet metal crew (2)",
+      "assign": [
+       {
+        "resource": "R3",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-07-06",
        "finish": "2026-07-08",
-       "duration": 3
+       "duration": 3,
+       "cost": 4416
       }
      },
      {
@@ -4564,10 +6169,19 @@
       "trade": "HVAC",
       "percent": 0,
       "csi": "23 05 93",
+      "resources": "Sheet metal crew (2)",
+      "cost": 4200,
+      "assign": [
+       {
+        "resource": "R3",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-07-10",
        "finish": "2026-07-15",
-       "duration": 4
+       "duration": 4,
+       "cost": 10088
       }
      },
      {
@@ -4580,10 +6194,19 @@
       "trade": "Fire protection",
       "percent": 0,
       "csi": "21 08 00",
+      "resources": "Sprinkler fitters (2)",
+      "cost": 1600,
+      "assign": [
+       {
+        "resource": "R4",
+        "units": 2
+       }
+      ],
       "baseline": {
        "start": "2026-07-06",
        "finish": "2026-07-07",
-       "duration": 2
+       "duration": 2,
+       "cost": 4608
       }
      },
      {
@@ -4595,10 +6218,18 @@
       "duration": 3,
       "trade": "General contractor",
       "percent": 0,
+      "resources": "Superintendent",
+      "assign": [
+       {
+        "resource": "R10",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-07-27",
        "finish": "2026-07-29",
-       "duration": 3
+       "duration": 3,
+       "cost": 2640
       }
      },
      {
@@ -4611,10 +6242,23 @@
       "trade": "General contractor",
       "percent": 0,
       "csi": "01 77 00",
+      "resources": "Laborers (2), Superintendent",
+      "cost": 3000,
+      "assign": [
+       {
+        "resource": "R9",
+        "units": 2
+       },
+       {
+        "resource": "R10",
+        "units": 1
+       }
+      ],
       "baseline": {
        "start": "2026-07-27",
        "finish": "2026-08-04",
-       "duration": 7
+       "duration": 7,
+       "cost": 15656
       }
      },
      {
@@ -5011,6 +6655,87 @@
      "date": "2026-03-02",
      "finish": "2026-08-04"
     },
+    "resources": [
+     {
+      "id": "R1",
+      "name": "Drywall crew",
+      "kind": "labor",
+      "limit": 6,
+      "rate": 78
+     },
+     {
+      "id": "R2",
+      "name": "Electricians",
+      "kind": "labor",
+      "limit": 5,
+      "rate": 96
+     },
+     {
+      "id": "R3",
+      "name": "Sheet metal crew",
+      "kind": "labor",
+      "limit": 4,
+      "rate": 92
+     },
+     {
+      "id": "R4",
+      "name": "Sprinkler fitters",
+      "kind": "labor",
+      "limit": 2,
+      "rate": 94
+     },
+     {
+      "id": "R5",
+      "name": "Plumbers",
+      "kind": "labor",
+      "limit": 2,
+      "rate": 95
+     },
+     {
+      "id": "R6",
+      "name": "Painters",
+      "kind": "labor",
+      "limit": 4,
+      "rate": 66
+     },
+     {
+      "id": "R7",
+      "name": "Ceiling crew",
+      "kind": "labor",
+      "limit": 3,
+      "rate": 74
+     },
+     {
+      "id": "R8",
+      "name": "Carpenters",
+      "kind": "labor",
+      "limit": 4,
+      "rate": 80
+     },
+     {
+      "id": "R9",
+      "name": "Laborers",
+      "kind": "labor",
+      "limit": 4,
+      "rate": 58
+     },
+     {
+      "id": "R10",
+      "name": "Superintendent",
+      "kind": "labor",
+      "limit": 1,
+      "rate": 110
+     },
+     {
+      "id": "R11",
+      "name": "Scissor lift",
+      "kind": "equipment",
+      "limit": 2,
+      "rate": 24
+     }
+    ],
+    "codes": [],
+    "fields": [],
     "weekly": [],
     "roadblocks": []
    }

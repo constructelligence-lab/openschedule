@@ -117,7 +117,7 @@
 
   /** Work out every date and float. Never changes the project it is given.
    *  Returns { acts: Map(id -> dates), links, order, start, finish, dataDate, cals, warnings }. All times are minutes. */
-  function schedule(p, ready) { // `ready`: calendars from an earlier result, to save building them again on repeat runs
+  function schedule(p, ready, opts = {}) { // `ready`: calendars from an earlier result, to save building them again on repeat runs. `opts`: { rank, hold }, used by leveling to take work in turn and hold it back
     const set = p.project || {}, warnings = [];
     const cals = ready || new Map(p.calendars.map((c) => [c.id, new Calendar(c)]));
     const defaultCal = cals.get(set.default_calendar) || cals.values().next().value;
@@ -140,8 +140,12 @@
     for (const l of real) { into.get(l.to).push(l); out.get(l.from).push(l); }
 
     // order the network; whatever is left over is a loop
-    const need = new Map([...into].map(([id, l]) => [id, l.length])), order = [...need].filter(([, n]) => !n).map(([id]) => id);
-    for (let i = 0; i < order.length; i++) for (const l of out.get(order[i])) { need.set(l.to, need.get(l.to) - 1); if (!need.get(l.to)) order.push(l.to); }
+    const need = new Map([...into].map(([id, l]) => [id, l.length])), first = [...need].filter(([, n]) => !n).map(([id]) => id), order = opts.rank ? [] : first;
+    if (opts.rank) { // leveling: of the work that is ready, the one with the least room goes next
+      const heap = [], less = (a, b) => { const x = opts.rank.get(a), y = opts.rank.get(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i]; return false; }, swap = (i, j) => { const t = heap[i]; heap[i] = heap[j]; heap[j] = t; };
+      const push = (v) => { heap.push(v); for (let i = heap.length - 1; i > 0;) { const u = (i - 1) >> 1; if (!less(heap[i], heap[u])) break; swap(i, u); i = u; } }, pop = () => { const v = heap[0], end = heap.pop(); if (heap.length) { heap[0] = end; for (let i = 0; ;) { let m = i; for (const k of [2 * i + 1, 2 * i + 2]) if (k < heap.length && less(heap[k], heap[m])) m = k; if (m === i) break; swap(i, m); i = m; } } return v; };
+      first.forEach(push); while (heap.length) { const id = pop(); order.push(id); for (const l of out.get(id)) { need.set(l.to, need.get(l.to) - 1); if (!need.get(l.to)) push(l.to); } }
+    } else for (let i = 0; i < order.length; i++) for (const l of out.get(order[i])) { need.set(l.to, need.get(l.to) - 1); if (!need.get(l.to)) order.push(l.to); }
     if (order.length < acts.size) {
       const done = new Set(order), loop = findLoop([...acts.keys()].filter((id) => !done.has(id)), out);
       throw new ScheduleError(`The logic goes round in a loop: ${loop.join(' → ')}. Remove one of those links.`, { loop });
@@ -189,8 +193,11 @@
         if ((c.type === 'SNET' || c.type === 'SO' || c.type === 'FNET' || c.type === 'FO') && cw > w) { w = cw; r.held = 'constraint'; }
         if (c.type === 'MS' || c.type === 'MF') { r.broken = w > cw; w = cw; r.held = 'constraint'; }
       }
+      const firm = [a.constraint, a.constraint2].some((c) => c && (c.type === 'MS' || c.type === 'MF'));
+      if (!r.started && a.level && !firm) { const t = at(a.level, cal, false), lw = t == null ? -Infinity : cal.W(t); if (lw > w) { w = lw; r.held = 'leveling'; } }
+      if (opts.hold && !r.started && !firm) { const lw = opts.hold(a, r, w); if (lw > w) { w = lw; r.held = 'leveling'; } }
       r.drivers = into.get(id).filter((l) => l.w === w);
-      if (r.drivers.length && r.held !== 'constraint' && r.held !== 'resume date') r.held = 'logic';
+      if (r.drivers.length && !['constraint', 'resume date', 'leveling'].includes(r.held)) r.held = 'logic';
       r.w = w;
       place(a, r);
     }

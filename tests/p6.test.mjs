@@ -1,0 +1,43 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module'; import { richXer } from './rich-xer.mjs';
+const need = createRequire(import.meta.url), E = need('../src/engine.js'), C = need('../src/core.js'), F = need('../src/formats.js'), R = need('../src/resources.js');
+const read = (t) => { const T = {}; let n, f; for (const l of t.split('\r\n')) { const p = l.split('\t'); if (p[0] === '%T') { n = p[1]; T[n] = []; } else if (p[0] === '%F') f = p.slice(1); else if (p[0] === '%R') T[n].push(Object.fromEntries(f.map((k, i) => [k, p[i + 1] ?? '']))); } return T; };
+const out = (p) => { const o = F.writeXer(p), text = new TextDecoder('windows-1252').decode(o.bytes); return { ...o, text, T: read(text) }; }, by = (l, k, v) => l.find((x) => x[k] === String(v)), act = (p, id) => p.activities.find((a) => a.id === id);
+
+test('P6: codes, custom fields, resources, costs and notes are read', () => {
+  const { project: p, notes } = F.readXer(richXer(), { project: 'HARBOR' }), a = act(p, 'A10'), c = act(p, 'A30');
+  assert.deepEqual(p.codes.map((x) => [x.name, x.as || '']), [['Responsibility', 'trade'], ['Floor', 'area'], ['Bid Package', '']]); assert.equal(a.trade, 'Forming crew'); assert.equal(a.area, 'Level 1'); assert.deepEqual(a.codes, { 43: '66' }); assert.equal(p.codes[2].values[1].parent, '65');
+  assert.deepEqual(p.fields.map((x) => [x.name, x.type]), [['Work Package', 'text'], ['Crane Hours', 'number'], ['Permit Date', 'date']]); assert.deepEqual(a.fields, { 11: 'WP-01' }); assert.equal(act(p, 'A20').fields['12'], 12.5); assert.equal(c.fields['13'], '2027-03-10 00:00');
+  assert.deepEqual(p.resources.map((x) => [x.name, x.kind, x.limit ?? null, x.rate ?? null, x.unit || '']), [['Carpenters', 'labor', 6, 50, ''], ['Tower crane', 'equipment', 1, 200, ''], ['Concrete', 'material', null, 150, 'CY'], ['Superintendent', 'labor', 1, null, '']]);
+  assert.equal(a.resources, 'Carpenters (4)'); assert.equal(a.assign[0].actual_cost, 3950); assert.equal(R.budget(p, a), 8000); assert.equal(R.budget(p, c), 10000); assert.equal(c.cost, 1000); assert.equal(c.actual_cost, 25); assert.equal(c.notes, 'Pump from the north gate.\nTest cubes & slump.');
+  assert.ok(notes.some((n) => /Bid Package/.test(n)) && notes.some((n) => /Work Package/.test(n)) && notes.some((n) => /steps, documents/.test(n))); assert.ok(!notes.some((n) => /were not/.test(n)));
+});
+
+test('P6: a file opened and exported untouched keeps every record, under the same numbers', () => {
+  const src = read(richXer()), { project } = F.readXer(richXer(), { project: 'HARBOR' }), p = C.clean(JSON.parse(JSON.stringify(project))), { T, text } = out(p); assert.match(text, /^ERMHDR\t20\.12\t.*\tEUR\r\n/);
+  const mine = (n) => src[n].filter((r) => !('proj_id' in r) || r.proj_id !== '88'), same = (n, key, skip = []) => { for (const r of mine(n)) { const o = by(T[n], key, r[key]); assert.ok(o, `${n} ${r[key]} is gone`); for (const k of Object.keys(r)) if (!skip.includes(k)) assert.equal(/^-?[\d.]+$/.test(r[k]) ? +o[k] : o[k], /^-?[\d.]+$/.test(r[k]) ? +r[k] : r[k], `${n} ${r[key]} ${k}`); } assert.equal(T[n].length, mine(n).length, n); };
+  for (const [n, k] of [['CURRTYPE', 'curr_id'], ['OBS', 'obs_id'], ['MEMOTYPE', 'memo_type_id'], ['UMEASURE', 'unit_id'], ['UDFTYPE', 'udf_type_id'], ['ROLES', 'role_id'], ['ROLELIMIT', 'rolelimit_id'], ['RSRC', 'rsrc_id'], ['RSRCRATE', 'rsrc_rate_id'], ['ACTVTYPE', 'actv_code_type_id'], ['ACTVCODE', 'actv_code_id'], ['PROJCOST', 'cost_item_id'], ['TASKPROC', 'proc_id'], ['TASKMEMO', 'memo_id'], ['TASKRISKTHING', 'thing_id']]) same(n, k);
+  same('TASKRSRC', 'taskrsrc_id'); same('PROJWBS', 'wbs_id', ['seq_num']); same('CALENDAR', 'clndr_id', ['clndr_data']); same('SCHEDOPTIONS', 'schedoptions_id'); same('PROJECT', 'proj_id', ['plan_end_date']); same('TASK', 'task_id', ['target_start_date', 'target_end_date']);
+  const key = (l) => l.map((r) => Object.values(r).join('|')).sort(); assert.deepEqual(key(T.UDFVALUE), key(src.UDFVALUE)); assert.deepEqual(key(T.TASKACTV), key(mine('TASKACTV'))); assert.equal(T.TASKPRED[0].comments, 'Cure first'); assert.equal(T.TASKPRED[0].lag_hr_cnt, '8');
+  const names = Object.keys(T); for (const [a, b] of [['UDFTYPE', 'UDFVALUE'], ['ACTVTYPE', 'ACTVCODE'], ['RSRC', 'TASKRSRC'], ['TASK', 'TASKACTV'], ['PROJECT', 'TASK']]) assert.ok(names.indexOf(a) < names.indexOf(b), `${a} before ${b}`);
+  assert.equal(text, out(F.readXer(text).project).text, 'a second trip changes nothing');
+});
+
+test('P6: changes made here land on the right records, and new ones get new numbers', () => {
+  const { project: p } = F.readXer(richXer(), { project: 'HARBOR' }); C.updateActivity(p, 'A20', { codes: { 'Bid Package': 'Package A' }, fields: { 'Crane Hours': 20, 'Work Package': '' }, resources: 'Carpenters (5), Laborers (2)', cost: 500, notes: 'New note', trade: 'Night crew' }); C.updateActivity(p, 'A30', { cost: 1200, notes: 'Changed' }); C.removeActivity(p, 'A10'); C.addActivity(p, { id: 'B1', name: 'Extra', duration: 2, wbs: 'Roof', codes: { 'Bid Package': 'Package C' } });
+  const { T } = out(C.clean(p)); assert.deepEqual(T.TASK.map((t) => t.task_id).sort(), ['10001', '702', '703']); assert.equal(by(T.TASK, 'task_code', 'B1').task_id, '10001'); assert.ok(!T.TASKPROC.some((r) => r.task_id === '701')); assert.ok(!T.UDFVALUE.some((r) => r.fk_id === '701')); assert.equal(by(T.TASKRISKTHING, 'thing_id', 1), undefined);
+  assert.equal(T.UDFVALUE.find((r) => r.fk_id === '702' && r.udf_type_id === '12').udf_number, '20'); assert.ok(!T.UDFVALUE.some((r) => r.fk_id === '702' && r.udf_type_id === '11')); const pkg = by(T.ACTVCODE, 'actv_code_name', 'Package C'); assert.equal(pkg.actv_code_type_id, '43'); assert.ok(+pkg.actv_code_id > 66);
+  const carp = by(T.TASKRSRC, 'taskrsrc_id', 102); assert.equal(carp.target_qty_per_hr, '5'); assert.equal(carp.target_qty, '200'); assert.equal(carp.target_cost, '10000'); assert.equal(carp.guid, 'tr102'); const lab = by(T.RSRC, 'rsrc_name', 'Laborers'); assert.equal(T.TASKRSRC.find((r) => r.rsrc_id === lab.rsrc_id).target_qty, '80');
+  const c = T.PROJCOST; assert.equal(c.filter((r) => r.task_id === '703').reduce((n, r) => n + +r.target_cost, 0), 1200); assert.equal(by(c, 'cost_item_id', 71).target_cost, '900'); assert.equal(c.find((r) => r.task_id === '702').target_cost, '500'); assert.match(by(T.TASKMEMO, 'memo_id', 111).task_memo, /Changed/); assert.match(T.TASKMEMO.find((r) => r.task_id === '702').task_memo, /New note/);
+  assert.equal(by(T.TASK, 'task_id', 702).guid, 'guid-702'); assert.equal(by(T.TASK, 'task_id', 702).target_work_qty, '280'); assert.ok(by(T.ACTVCODE, 'actv_code_name', 'Night crew'));
+  const back = F.readXer(out(p).text).project; assert.equal(act(back, 'A20').trade, 'Night crew'); assert.equal(act(back, 'A20').resources, 'Carpenters (5), Laborers (2)'); assert.equal(act(back, 'A30').cost, 1200); assert.equal(act(back, 'A20').notes, 'New note');
+});
+
+test('P6 export from a schedule made here carries crews, codes, fields and costs', () => {
+  const p = C.blank({ name: 'Shed', start: '2027-01-04' }); C.addCode(p, 'Phase'); C.addField(p, 'Inspector', 'text'); C.addField(p, 'Allowance', 'cost'); C.addActivity(p, { id: 'A1', name: 'Frame', duration: 5, trade: 'Carpentry', area: 'Yard', resources: 'Framers (3)', cost: 250, codes: { Phase: 'One' }, fields: { Inspector: 'City', Allowance: 90 } }); C.setResource(p, { name: 'Framers', limit: 4, rate: 60 }); C.setBaseline(p); assert.equal(act(p, 'A1').baseline.cost, 7450);
+  const q = F.readXer(out(p).text).project, a = act(q, 'A1'); assert.equal(R.budget(q, a), 7450); assert.equal(a.resources, 'Framers (3)'); assert.deepEqual(q.resources.map((r) => [r.name, r.limit, r.rate]), [['Framers', 4, 60]]); assert.equal(q.codes.find((c) => c.name === 'Phase').values[0].name, 'One'); assert.deepEqual(Object.values(a.fields), ['City', 90]); assert.equal(a.trade, 'Carpentry'); assert.equal(a.area, 'Yard');
+});
+
+test('Kept P6 data is checked when a file is opened', () => {
+  const { project: p } = F.readXer(richXer()), raw = JSON.parse(JSON.stringify(p)); raw.p6.tables.TASKPROC.r[0][4] = 'a\tb\r\n%T\tEVIL'; raw.p6.tables['BAD NAME\t'] = { f: ['x'], r: [['1']] }; raw.p6.tables.X = { f: ['a\tb'], r: [['1']] }; const q = C.clean(raw), t = out(q); assert.ok(!('EVIL' in t.T)); assert.ok(!q.p6.tables.X); assert.equal(Object.keys(q.p6.tables).includes('BAD NAME\t'), false);
+  raw.activities[0].codes = { 43: 'nope', zz: '1' }; raw.activities[0].assign = [{ resource: 'ghost', units: 2 }]; const z = C.clean(raw); assert.equal(z.activities[0].codes, undefined); assert.equal(z.activities[0].assign, undefined);
+});

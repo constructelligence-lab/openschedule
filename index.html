@@ -20,6 +20,8 @@
       <button role="tab" data-tab="schedule">Schedule</button>
       <button role="tab" data-tab="lookahead">Look-ahead</button>
       <button role="tab" data-tab="places">Locations</button>
+      <button role="tab" data-tab="crews">Crews</button>
+      <button role="tab" data-tab="cost">Cost</button>
       <button role="tab" data-tab="health">Health</button>
       <button role="tab" data-tab="progress">Progress</button>
       <button role="tab" data-tab="compare">Compare</button>
@@ -38,9 +40,13 @@
           <div class="menu" role="menu" hidden>
             <button role="menuitem" type="button" data-export="pdf">PDF, with your logo</button>
             <button role="menuitem" type="button" data-export="xer">Primavera P6 (.xer)</button>
+            <button role="menuitem" type="button" data-export="p6xml">Primavera P6 (.xml)</button>
             <button role="menuitem" type="button" data-export="xml">Microsoft Project (.xml)</button>
             <button role="menuitem" type="button" data-export="xlsx">Excel (.xlsx)</button>
             <button role="menuitem" type="button" data-export="csv">CSV</button>
+            <button role="menuitem" type="button" data-export="data">Data for Power BI (.xlsx)</button>
+            <button role="menuitem" type="button" data-export="ifc">BIM schedule (.ifc)</button>
+            <button role="menuitem" type="button" data-export="timeliner">Navisworks 4D (.csv)</button>
             <button role="menuitem" type="button" data-export="ics">Milestones to calendar (.ics)</button>
             <button role="menuitem" type="button" data-export="json">Save file (.schedule.json)</button>
             <button role="menuitem" type="button" data-export="print">Print this view</button>
@@ -51,6 +57,9 @@
             <button role="menuitem" type="button" id="m-company">Company logo and details</button>
             <button role="menuitem" type="button" id="m-datadate" data-needs>Move data date</button>
             <button role="menuitem" type="button" id="m-baseline" data-needs>Set baseline</button>
+            <button role="menuitem" type="button" id="m-field" data-needs>Ask the field for an update</button>
+            <button role="menuitem" type="button" id="m-progress" data-needs>Update progress from a file</button>
+            <button role="menuitem" type="button" id="m-columns" data-needs>Codes and custom fields</button>
             <button role="menuitem" type="button" id="m-repeat" data-needs>Repeat work by location</button>
             <button role="menuitem" type="button" id="m-history" data-needs>History</button>
             <button role="menuitem" type="button" id="m-undo" data-needs>Undo</button>
@@ -70,8 +79,9 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept=".xer,.xml,.xlsx,.xls,.csv,.json,.txt,.md,.mpp,.pdf,.docx" hidden>
 <input type="file" id="file-earlier" accept=".xer,.xml,.xlsx,.xls,.csv,.json" multiple hidden>
+<input type="file" id="file-progress" accept=".xer,.xml,.xlsx,.xls,.csv,.json" hidden>
 <input type="file" id="file-changes" accept=".json" hidden>
 <div id="drop" aria-hidden="true"><div><b>Drop to open</b><span>A schedule, or a contract as PDF or Word</span></div></div>
-<script src="src/engine.js"></script><script src="src/places.js"></script><script src="src/core.js"></script><script src="src/xlsx.js"></script><script src="src/tables.js"></script><script src="src/xls.js"></script><script src="src/formats.js"></script><script src="src/analyze.js"></script><script src="src/views.js"></script><script src="src/templates.js"></script><script src="src/pdf.js"></script><script src="src/build.js"></script><script src="src/i18n.js"></script><script src="src/contract.js"></script><script src="src/share.js"></script><script src="src/dialogs.js"></script><script src="src/app.js"></script>
+<script src="src/engine.js"></script><script src="src/places.js"></script><script src="src/resources.js"></script><script src="src/core.js"></script><script src="src/xlsx.js"></script><script src="src/tables.js"></script><script src="src/xls.js"></script><script src="src/p6.js"></script><script src="src/p6xml.js"></script><script src="src/formats.js"></script><script src="src/analyze.js"></script><script src="src/views.js"></script><script src="src/cost.js"></script><script src="src/exchange.js"></script><script src="src/field.js"></script><script src="src/store.js"></script><script src="src/templates.js"></script><script src="src/pdf.js"></script><script src="src/build.js"></script><script src="src/i18n.js"></script><script src="src/contract.js"></script><script src="src/share.js"></script><script src="src/dialogs.js"></script><script src="src/work.js"></script><script src="src/app.js"></script>
 </body>
 </html>

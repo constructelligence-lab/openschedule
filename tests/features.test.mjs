@@ -1,4 +1,5 @@
 import test from 'node:test';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -57,7 +58,7 @@ test('the example survives every format, statused and with a baseline', async ()
   const sheet = (await X.read(F.writeXlsx(ex)))[0].rows; assert.equal(sheet.length, ex.activities.length + 1); assert.match(F.writeIcs(ex), /SUMMARY:A1730 Substantial completion/);
 });
 test('hostile files are refused or made harmless', async () => {
-  await assert.rejects(F.open(bytes('<?xml version="1.0"?><!DOCTYPE a [<!ENTITY x "y">]><Project/>'), 'a.xml'), /entities/); await assert.rejects(F.open(bytes('<Project><Tasks>'), 'a.xml'), /cut short/); await assert.rejects(F.open(new Uint8Array([0xd0, 0xcf, 0x11, 0xe0]), 'a.mpp'), /Save As > XML/); await assert.rejects(F.open(bytes('%PDF-1.7'), 'a.pdf'), /not its logic/); await assert.rejects(F.open(bytes('<APIBusinessObjects/>'), 'a.xml'), /XER/);
+  await assert.rejects(F.open(bytes('<?xml version="1.0"?><!DOCTYPE a [<!ENTITY x "y">]><Project/>'), 'a.xml'), /entities/); await assert.rejects(F.open(bytes('<Project><Tasks>'), 'a.xml'), /cut short/); await assert.rejects(F.open(new Uint8Array([0xd0, 0xcf, 0x11, 0xe0]), 'a.mpp'), /Save As > XML/); await assert.rejects(F.open(bytes('%PDF-1.7'), 'a.pdf'), /not its logic/); await assert.rejects(F.open(bytes('<APIBusinessObjects/>'), 'a.xml'), /no project in it/);
   const p = C.blank({ start: '2026-03-02' }); C.addActivity(p, { name: '=HYPERLINK("http://x")' }); assert.match(F.writeCsv(p), /'=HYPERLINK/); assert.doesNotMatch(F.writeMsp({ ...p, project: { ...p.project, name: '<x>' } }).bytes.toString(), /<x>/);
   assert.throws(() => C.clean({ format: 'openschedule', calendars: [{ id: 'a', week: { mon: [['08:00', '12:00'], ['11:00', '13:00']] } }] }), /overlap/); assert.throws(() => C.clean({ ...ex, activities: [ex.activities[0], ex.activities[0]] }), /share the ID/);
 });
@@ -154,4 +155,7 @@ test('names in any alphabet survive a round trip, and old regional files can be 
   const p = C.fromText('A | 基础 Ławy تأسيس | 5 | | 土建', { start: '2026-03-02' }); for (const [w, n] of [[F.writeXer(p), 'a.xer'], [F.writeMsp(p), 'a.xml'], [{ bytes: F.writeXlsx(p) }, 'a.xlsx']]) assert.equal((await F.open(w.bytes, n)).project.activities[0].name, '基础 Ławy تأسيس', n); assert.match(F.writeXer(p).notes.join(' '), /UTF-8/);
   const west = F.writeXer(C.fromText('A | Béton | 5', { start: '2026-03-02' })); assert.ok(west.bytes.includes(0xe9)); assert.equal(west.notes.length, 0);
   const swap = (hex) => { const b = [...west.bytes], i = b.indexOf(0xe9); b.splice(i, 1, ...hex); return new Uint8Array(b); }; assert.equal((await F.open(swap([0xb3]), 'a.xer', { encoding: 'windows-1250' })).project.activities[0].name, 'Błton'); assert.equal((await F.open(swap([0xbb, 0xf9]), 'a.xer', { encoding: 'gbk' })).project.activities[0].name, 'B基ton'); await assert.rejects(F.open(swap([0xb3]), 'a.xer', { encoding: 'nope' }), /no text encoding/);
+});
+test('the published site and the offline copy hold every page and script', () => {
+  const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), pages = read('.github/workflows/pages.yml'), offline = read('sw.js'); for (const h of ['index.html', 'field.html']) { assert.ok(new RegExp(`cp -r .*\\b${h.replace('.', '\\.')}`).test(pages), `${h} is published`); assert.ok(offline.includes(h), `${h} works offline`); for (const [, f] of read(h).matchAll(/<script[^>]* src="([^"]+)"/g)) assert.ok(offline.includes(f), `${f} works offline`); }
 });

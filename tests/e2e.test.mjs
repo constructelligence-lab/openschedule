@@ -17,7 +17,7 @@ test('add work in one line, stretch a bar, remove it', async () => {
 });
 test('look-ahead, health, progress', async () => {
   await tabTo('Look-ahead'); assert.match(await page.locator('main').innerText(), /In-wall plumbing rough-in/); await shot('04-lookahead'); await page.getByRole('button', { name: 'By trade' }).click(); assert.ok(await page.locator('tr.trade').count() > 3);
-  await tabTo('Health'); assert.match(await page.locator('.big').innerText(), /of 13/); await shot('05-health'); await tabTo('Progress'); assert.ok(await page.locator('.curve').last().isVisible()); await shot('06-progress');
+  await tabTo('Health'); assert.match(await page.locator('.big').innerText(), /of 14/); await shot('05-health'); await tabTo('Progress'); assert.ok(await page.locator('.curve').last().isVisible()); await shot('06-progress');
   const was = T.example(); C.updateActivity(was, 'A1420', { duration: 3 }); await upload('#file-earlier', 'april.xer', F.writeXer(was).bytes); await page.waitForSelector('.over'); assert.match(await page.locator('main').innerText(), /days? later|No change/);
 });
 test('test a delay, then add it', async () => {
