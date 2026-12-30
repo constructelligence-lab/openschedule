@@ -19,7 +19,7 @@ test.after(() => { child.kill(); fs.rmSync(dir, { recursive: true, force: true }
 
 test('initialize and list tools', async () => {
   const m = await rpc('initialize', { protocolVersion: '2025-06-18' }); assert.equal(m.result.serverInfo.name, 'openschedule'); assert.match(m.result.instructions, /Never invent/);
-  const { result } = await rpc('tools/list', {}); assert.ok(result.tools.length === 42); assert.equal(result.tools.find((t) => t.name === 'get_schedule').annotations.readOnlyHint, true); assert.equal(result.tools.find((t) => t.name === 'update_progress').annotations.readOnlyHint, false);
+  const { result } = await rpc('tools/list', {}); assert.ok(result.tools.length === 49); assert.equal(result.tools.find((t) => t.name === 'get_schedule').annotations.readOnlyHint, true); assert.equal(result.tools.find((t) => t.name === 'update_progress').annotations.readOnlyHint, false);
 });
 test('filters: lists and PDFs follow the same one, and paths need both halves', async () => {
   const file = 'views.schedule.json'; await ok('create_schedule', { file, name: 'Views', start: '2027-03-01' }); await ok('add_activities', { file, activities: [{ name: 'Dig', duration: 5, trade: 'Concrete', wbs: 'Ground' }, { name: 'Steel', duration: 10, trade: 'Steel', wbs: 'Frame', predecessors: 'A1000' }, { name: 'Order glass', duration: 2, trade: 'Glazing', wbs: 'Frame' }] }); const list = async (o) => (await ok('list_activities', { file, ...o })).structuredContent.activities.map((a) => a.id).join(' ');

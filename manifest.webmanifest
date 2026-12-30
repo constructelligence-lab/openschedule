@@ -35,6 +35,9 @@
     "application/octet-stream": [
      ".xer"
     ],
+    "application/vnd.ms-project": [
+     ".mpp"
+    ],
     "application/xml": [
      ".xml"
     ],

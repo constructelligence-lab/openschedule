@@ -18,6 +18,7 @@
     <div class="brand"><img src="assets/icon.svg" width="26" height="26" alt=""><b><span>Open</span>Schedule</b></div>
     <nav class="nav" role="tablist" aria-orientation="vertical">
       <button role="tab" data-tab="schedule">Schedule</button>
+      <button role="tab" data-tab="summary">Summary</button>
       <button role="tab" data-tab="lookahead">Look-ahead</button>
       <button role="tab" data-tab="places">Locations</button>
       <button role="tab" data-tab="crews">Crews</button>
@@ -26,6 +27,7 @@
       <button role="tab" data-tab="progress">Progress</button>
       <button role="tab" data-tab="compare">Compare</button>
       <button role="tab" data-tab="delays">Delays</button>
+      <button role="tab" data-tab="jobs">All jobs</button>
     </nav>
     <p class="private">Stays in this browser</p>
     <a class="by" href="https://constructelligence.co" target="_blank" rel="noopener"><img src="assets/constructelligence.svg" width="16" height="16" alt=""><span>by Constructelligence</span></a>
@@ -39,6 +41,8 @@
         <div class="menu-wrap" data-needs><button class="btn" type="button" id="btn-export" aria-haspopup="menu" aria-expanded="false">Export</button>
           <div class="menu" role="menu" hidden>
             <button role="menuitem" type="button" data-export="pdf">PDF, with your logo</button>
+            <button role="menuitem" type="button" data-export="onepage">One-page summary</button>
+            <button role="menuitem" type="button" data-export="report">Update report (.docx)</button>
             <button role="menuitem" type="button" data-export="xer">Primavera P6 (.xer)</button>
             <button role="menuitem" type="button" data-export="p6xml">Primavera P6 (.xml)</button>
             <button role="menuitem" type="button" data-export="xml">Microsoft Project (.xml)</button>
@@ -47,6 +51,7 @@
             <button role="menuitem" type="button" data-export="data">Data for Power BI (.xlsx)</button>
             <button role="menuitem" type="button" data-export="ifc">BIM schedule (.ifc)</button>
             <button role="menuitem" type="button" data-export="timeliner">Navisworks 4D (.csv)</button>
+            <button role="menuitem" type="button" data-export="send">Procore or Autodesk</button>
             <button role="menuitem" type="button" data-export="ics">Milestones to calendar (.ics)</button>
             <button role="menuitem" type="button" data-export="json">Save file (.schedule.json)</button>
             <button role="menuitem" type="button" data-export="print">Print this view</button>
@@ -65,6 +70,7 @@
             <button role="menuitem" type="button" id="m-undo" data-needs>Undo</button>
             <button role="menuitem" type="button" id="m-redo" data-needs>Redo</button>
             <button role="menuitem" type="button" id="m-new">New schedule</button>
+            <button role="menuitem" type="button" id="m-ask" data-needs>Ask an AI</button>
             <button role="menuitem" type="button" id="m-ai">Connect AI</button>
             <button role="menuitem" type="button" id="m-lang">Language</button>
             <button role="menuitem" type="button" id="m-install">Install app</button>
@@ -78,10 +84,11 @@
 <div id="tip" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept=".xer,.xml,.xlsx,.xls,.csv,.json,.txt,.md,.mpp,.pdf,.docx" hidden>
-<input type="file" id="file-earlier" accept=".xer,.xml,.xlsx,.xls,.csv,.json" multiple hidden>
-<input type="file" id="file-progress" accept=".xer,.xml,.xlsx,.xls,.csv,.json" hidden>
+<input type="file" id="file-earlier" accept=".xer,.mpp,.xml,.xlsx,.xls,.csv,.json" multiple hidden>
+<input type="file" id="file-progress" accept=".xer,.mpp,.xml,.xlsx,.xls,.csv,.json" hidden>
 <input type="file" id="file-changes" accept=".json" hidden>
+<input type="file" id="file-jobs" accept=".xer,.mpp,.xml,.xlsx,.xls,.csv,.json,.pdf" multiple hidden>
 <div id="drop" aria-hidden="true"><div><b>Drop to open</b><span>A schedule, or a contract as PDF or Word</span></div></div>
-<script src="src/engine.js"></script><script src="src/places.js"></script><script src="src/resources.js"></script><script src="src/core.js"></script><script src="src/xlsx.js"></script><script src="src/tables.js"></script><script src="src/xls.js"></script><script src="src/p6.js"></script><script src="src/p6xml.js"></script><script src="src/formats.js"></script><script src="src/analyze.js"></script><script src="src/views.js"></script><script src="src/cost.js"></script><script src="src/exchange.js"></script><script src="src/field.js"></script><script src="src/store.js"></script><script src="src/templates.js"></script><script src="src/pdf.js"></script><script src="src/build.js"></script><script src="src/i18n.js"></script><script src="src/contract.js"></script><script src="src/share.js"></script><script src="src/dialogs.js"></script><script src="src/work.js"></script><script src="src/app.js"></script>
+<script src="src/engine.js"></script><script src="src/places.js"></script><script src="src/resources.js"></script><script src="src/core.js"></script><script src="src/xlsx.js"></script><script src="src/tables.js"></script><script src="src/xls.js"></script><script src="src/mpp.js"></script><script src="src/p6.js"></script><script src="src/p6xml.js"></script><script src="src/formats.js"></script><script src="src/analyze.js"></script><script src="src/ai.js"></script><script src="src/report.js"></script><script src="src/views.js"></script><script src="src/cost.js"></script><script src="src/exchange.js"></script><script src="src/field.js"></script><script src="src/store.js"></script><script src="src/templates.js"></script><script src="src/jobs.js"></script><script src="src/pdf.js"></script><script src="src/build.js"></script><script src="src/i18n.js"></script><script src="src/contract.js"></script><script src="src/share.js"></script><script src="src/dialogs.js"></script><script src="src/work.js"></script><script src="src/ask.js"></script><script src="src/pages.js"></script><script src="src/app.js"></script>
 </body>
 </html>

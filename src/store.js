@@ -22,7 +22,10 @@
   const light = (p) => !p.p6 && !p.photos && JSON.stringify(p).length <= 1e6;
   async function shelve(p) { const { p6, photos, ...light } = p, big = JSON.stringify(light).length > 1e6, id = `shelf:${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; if (!big && !p6 && !photos) return { project: p }; await put(id, big ? p : { p6, photos }); return big ? { project: { project: { name: p.project.name } }, shelf: id, whole: true } : { project: light, shelf: id }; }
   async function unshelve(e) { if (!e.shelf) return e.project; const x = await get(e.shelf); if (!x) { if (e.whole) throw new Error('missing'); return e.project; } return e.whole ? x : { ...e.project, ...(x.p6 ? { p6: x.p6 } : {}), ...(x.photos ? { photos: x.photos } : {}) }; }
+  /** Earlier states of the open schedule, kept aside on their own so they never crowd out the schedule itself. */
+  async function keep(p) { const id = `point:${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; await put(id, p); return id; }
+  const drop = (id) => del(id).catch(() => {});
   /** Things nothing points at any more are cleared when the app starts. */
-  async function tidy(entries) { const keep = new Set(entries.map((e) => e && e.shelf)); for (const k of await keys()) if (/^shelf:/.test(k) && !keep.has(k)) await del(k); }
-  window.OSStore = { save, load, forget, light, shelve, unshelve, tidy };
+  async function tidy(entries, points) { const used = new Set([...entries.map((e) => e && e.shelf), ...(points || []).map((e) => e && e.id)]); for (const k of await keys()) if (/^(shelf|point):/.test(k) && !used.has(k)) await del(k); }
+  window.OSStore = { save, load, forget, light, shelve, unshelve, tidy, keep, fetch: get, drop };
 })();

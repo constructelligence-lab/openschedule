@@ -1,0 +1,85 @@
+/* AI assistants: connecting one, asking one that has no connection, checking what it suggests, and starting from a list. The formats are in ai.js.
+ * An assistant never changes a schedule here on its own: everything it suggests is shown first, with what it does to the finish. */
+(function () {
+  'use strict';
+  const E = window.OSEngine, C = window.OSCore, A = window.OSAnalyze, AI = window.OSAi, R = window.OSReport, L = window.OSLang, tr = L.tr;
+  window.OSAsk = function (app) {
+    const { h, raw, btn, dialog, dlg, toast, oops, nice, many, copy, change, use, seg, stat, undo, canLink, linkFile } = app, end = (...b) => h('div', { class: 'end' }, ...b), field = (label, el, wide) => h('label', { class: wide ? 'wide' : '' }, label, el), GIT = 'github:constructelligence-lab/openschedule', BY = 'you, from an AI answer';
+
+    /* ── connecting one ── */
+    let kind = 'desktop';
+    function connect() {
+      const folder = h('input', { value: '/path/to/schedules', spellcheck: 'false' }), out = h('pre', {}), tabs = h('div', {}), how = h('div', {}), q = (v) => (/[^\w./~:\\-]/.test(v) ? `"${v}"` : v), run = () => ({ command: 'npx', args: ['-y', GIT], env: { SCHEDULE_DIR: folder.value } });
+      const text = () => ({ code: () => `claude mcp add openschedule -e SCHEDULE_DIR=${q(folder.value)} -- npx -y ${GIT}`, codex: () => `codex mcp add openschedule --env SCHEDULE_DIR=${q(folder.value)} -- npx -y ${GIT}`, vscode: () => JSON.stringify({ servers: { openschedule: run() } }, null, 2), json: () => JSON.stringify({ mcpServers: { openschedule: run() } }, null, 2), http: () => `npx -y ${GIT} --http --folder ${q(folder.value)}` })[kind](), say = (t) => h('p', { class: 'small muted', style: 'margin:10px 0' }, t);
+      const draw = () => {
+        tabs.replaceChildren(seg('Assistant', [['desktop', 'Claude Desktop'], ['code', 'Claude Code'], ['codex', 'Codex'], ['vscode', 'VS Code'], ['json', 'Other'], ['http', 'By address']], kind, (k) => { kind = k; draw(); }));
+        if (kind === 'desktop') return how.replaceChildren(say('Download the extension, open it with Claude Desktop, and choose the folder your schedules are in.'), h('a', { class: 'btn small', href: AI.SITE + 'openschedule.mcpb', download: 'openschedule.mcpb' }, 'Download the extension'));
+        const set = () => { out.textContent = text(); if (go) go.href = `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'openschedule', ...run() }))}`; }, go = kind === 'vscode' ? h('a', { class: 'btn small' }, 'Install in VS Code') : null; folder.oninput = set;
+        how.replaceChildren(...[kind === 'json' ? say('For Cursor, Gemini CLI, LM Studio and others that keep their servers in a settings file.') : kind === 'http' ? say('For programs that ask for an address. Run this, then use http://127.0.0.1:5177/mcp. It only answers programs on this computer.') : null, h('div', { class: 'fields', style: 'margin:10px 0' }, field('Schedules folder', folder, true)), out, h('div', { class: 'row' }, btn('Copy', () => copy(text()), 'small'), go, h('span', { class: 'small muted' }, 'Needs Node 18 or later. The first start downloads OpenSchedule from GitHub.'))].filter(Boolean)); set();
+      };
+      draw();
+      dialog('Connect AI', h('p', {}, 'Claude and other assistants that speak MCP can build, update and check your schedules. The assistant runs the same calculations as this page, on files in a folder you choose.'), h('h3', {}, 'Set it up'), tabs, how,
+        h('h3', {}, 'Watch it work'), canLink() ? [h('p', { class: 'small muted' }, 'Link this page to a file in that folder. What the assistant changes shows up here, and what you change is saved for it.'), h('div', { class: 'row', style: 'margin-top:8px' }, app.p() ? btn('Save to a linked file', () => linkFile(true), 'small') : null, btn('Open a linked file', () => linkFile(false), 'small'))] : h('p', { class: 'small muted' }, 'This browser cannot link to a file. Chrome and Edge can.'),
+        h('h3', {}, 'Any other AI chat'), h('p', { class: 'small muted' }, 'Nothing to install: copy a question with the schedule, and load the answer.'), h('div', { class: 'row', style: 'margin-top:8px' }, app.r() ? btn('Ask an AI', () => ask(), 'small') : null, btn('Make a schedule with AI', () => fromList(), 'small')), end(btn('Close', () => dlg.close(), 'primary')));
+    }
+
+    /* ── asking one that is not connected ── */
+    let last = 'review', draft = '';
+    function ask() {
+      if (!app.r()) return toast('Add some work first.');
+      const which = h('select', { onchange: () => { last = which.value; hint(); } }, Object.entries(AI.QUESTIONS).map(([k, v]) => h('option', { value: k }, v.title))), own = h('textarea', { rows: 3 }), err = h('p', { class: 'error', role: 'alert' }), answer = h('textarea', { rows: 6, class: 'list-in', spellcheck: 'false', placeholder: 'SET A1010 | days=12\nADD A1015 | Order door hardware | 20 | A1000 | Doors' }), err2 = h('p', { class: 'error', role: 'alert' }), note = h('span', {}), hint = () => { note.textContent = tr(last === 'own' ? 'Your question' : 'Anything to add? (optional)'); };
+      which.value = last; answer.value = draft; answer.addEventListener('input', () => { draft = answer.value; err2.textContent = ''; }); own.addEventListener('input', () => { err.textContent = ''; }); hint();
+      dialog('Ask an AI', h('h3', { class: 'first' }, 'Copy a question'), h('p', { class: 'small muted', style: 'margin-bottom:10px' }, 'It copies the schedule and the question as text for any AI chat. What you paste goes to that service.'), field('Question', which, true), h('label', { style: 'margin-top:8px' }, note, own), err, h('div', { class: 'row', style: 'margin-top:8px' }, btn('Copy', () => { try { copy(AI.prompt(app.p(), which.value, own.value), 'Copied. Paste it into an AI chat, then paste its answer here.'); } catch (e) { if (e.name !== 'ScheduleError') throw e; err.textContent = tr(e.message); } }, 'small primary')),
+        h('h3', {}, 'Load the answer'), h('p', { class: 'small muted', style: 'margin-bottom:10px' }, 'Paste the whole answer. The changes in it are found and shown to you before anything is changed.'), answer, err2, end(btn('Close', () => dlg.close()), btn('Check the changes', () => { try { review(answer.value); } catch (e) { if (e.name !== 'ScheduleError') throw e; err2.textContent = tr(e.message); } }, 'primary')));
+    }
+
+    /* ── checking what it suggests ── */
+    const VERBS = { SET: 'Change', ADD: 'Add', REMOVE: 'Remove', LINK: 'Link', UNLINK: 'Unlink', PROGRESS: 'Progress', DATE: 'Data date' };
+    function review(text) {
+      if (!app.p()) throw new C.ScheduleError('Open a schedule first.'); const { items, other } = AI.read(text), skip = new Set(), body = h('div', {}), base = app.p(); let v = AI.preview(base, { items, other }, { by: BY }); // read once, so ticking a line on and off does not renumber the rest
+      const draw = () => {
+        const yes = btn(`Make ${many(v.made, 'change')}`, () => { if (app.p() !== base) return toast('The schedule changed while this was open. Check the changes again.'); const n = v.made; dlg.close(); if (change((next) => { AI.run(next, items, BY, skip); }, true)) { draft = ''; toast(v.moved ? `${many(n, 'change')} made. Finish moved from ${nice(v.was)} to ${nice(v.now, true)}` : `${many(n, 'change')} made. The finish did not move.`, ['Undo', undo]); } }, 'primary'); yes.disabled = !v.made;
+        body.replaceChildren(h('div', { class: 'cards' }, stat('Finish now', raw(nice(v.was, true) || '–')), stat('Finish after', raw(nice(v.now, true) || '–'), v.moved ? `${many(Math.abs(v.moved), 'day')} ${v.moved > 0 ? 'later' : 'earlier'}` : 'on the same day')), ...[v.now_critical.length ? h('p', { class: 'small' }, 'New on the critical path', raw(`: ${v.now_critical.slice(0, 20).join(', ')}`)) : null, v.failed ? h('p', { class: 'small' }, `${many(v.failed, 'line')} cannot be used and will be left out.`) : null].filter(Boolean),
+          h('ul', { class: 'changes' }, v.items.map((x, i) => { const box = h('input', { type: 'checkbox', disabled: !!x.error && !x.skipped, onchange: () => { if (box.checked) skip.delete(i); else skip.add(i); v = AI.preview(base, { items, other }, { by: BY, skip }); draw(); body.querySelectorAll('.changes input')[i].focus(); } }); box.checked = !x.error && !x.skipped;
+            return h('li', { class: x.error ? 'no' : x.skipped ? 'off' : '' }, h('label', { class: 'tick' }, box, h('span', {}, h('b', {}, VERBS[x.verb]), raw(` ${[x.id, x.name].filter(Boolean).join(' ')}`))), x.error ? h('div', { class: 'small' }, raw(x.line.slice(0, 160)), h('div', { class: 'error' }, x.error)) : x.what.length ? h('div', { class: 'small muted' }, x.what.map(([k, a, b]) => h('div', {}, k, raw(`: ${a ? `${a} → ` : ''}${b || '–'}`)))) : null); })),
+          h('p', { class: 'small muted' }, 'Durations and logic from an AI are suggestions. Check them against your own.'), end(btn('Back', () => { draft = text; ask(); }), yes));
+      };
+      dialog('Check these changes', body); draw(); return v;
+    }
+    /** Pasted on the schedule itself: true when it was a change list and is now on screen. */
+    function pasted(text) { try { if (!AI.read(text).items.length) return false; review(text); return true; } catch (e) { if (e.name !== 'ScheduleError') throw e; return false; } }
+
+    /* ── the written update ── */
+    function report() {
+      if (!app.r()) return toast('Add some work first.'); const p = app.p(), list = [...p.updates, ...app.files()].filter((u) => (u.project.project.data_date || u.project.project.start) <= (p.project.data_date || p.project.start)), first = R.earlierOf(p), day = (d) => nice(d, true), which = h('select', {}, list.map((u, i) => h('option', { value: i }, raw(`${u.name}, ${day((u.project.project.data_date || u.project.project.start).slice(0, 10))}`))), h('option', { value: -1 }, 'Nothing: from the start of the job')), weeks = h('input', { type: 'number', min: 1, max: 12, value: 4 }), err = h('p', { class: 'error', role: 'alert' }), look = h('div', { class: 'report' }); let d = null; which.value = first ? list.indexOf(first) : list.length ? list.length - 1 : -1;
+      const draw = () => { err.textContent = ''; look.replaceChildren(); d = null; try { d = R.build(p, { earlier: list[+which.value] || null, weeks: +weeks.value || 4, tr, day }); } catch (e) { if (e.name !== 'ScheduleError') throw e; err.textContent = tr(e.message); return; }
+        look.append(...d.blocks.map((b) => (b.h ? h('h4', {}, raw(b.h)) : b.table ? h('table', {}, b.table.head.some(Boolean) ? h('thead', {}, h('tr', {}, b.table.head.map((x) => h('th', {}, raw(x))))) : null, h('tbody', {}, b.table.rows.map((x) => h('tr', {}, x.map((v) => h('td', {}, raw(v))))))) : h('p', { class: b.gap ? 'gap' : 'muted' }, raw(b.p || b.gap))))); };
+      which.addEventListener('change', draw); weeks.addEventListener('change', draw); const need = (fn) => async () => { if (!d) return; try { await fn(); } catch (e) { oops(e); } };
+      dialog('Schedule update', h('p', { class: 'small muted', style: 'margin-bottom:10px' }, 'Everything here is calculated from the schedule. The reasons are not: fill in the marked gaps in Word before you send it.'), h('div', { class: 'fields' }, field('Compare with', which), field('Weeks ahead', weeks)), err, look, end(btn('Close', () => dlg.close()), btn('Copy as text', need(() => copy(R.markdown(d)))), btn('Download for Word', need(async () => { app.download(`${app.stem()}-update.docx`, R.word(d, await app.brand(), { paper: app.paper(), tr, rtl: L.rtl() }), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'); }), 'primary'))); dlg.classList.add('wide'); draw();
+    }
+
+    /* ── a schedule from a list ── */
+    function fromList(o = {}) {
+      const name = h('input', { value: o.name || '', placeholder: 'New schedule' }), start = h('input', { type: 'date', value: o.start || C.today() }), job = h('input', { placeholder: 'Two-storey clinic, 1,200 m², steel frame' }), list = h('textarea', { rows: 10, class: 'list-in', spellcheck: 'false', placeholder: '# Foundations\nExcavate footings, 5d\nPour footings, 8d, after A1000, Concrete\n\nor\n\nA1000 | Excavate footings | 5 | | Civil' }), chain = h('input', { type: 'checkbox' }), err = h('p', { class: 'error', role: 'alert' }), sum = h('p', { class: 'small muted' }); list.value = o.list || '';
+      const make = () => C.fromText(list.value, { name: name.value, start: start.value, chain: chain.checked }); let wait; const look = () => { clearTimeout(wait); wait = setTimeout(() => { err.textContent = ''; sum.textContent = ''; if (!list.value.trim()) return; try { const q = make(); sum.replaceChildren(tr(many(q.activities.length, 'activity', 'activities')), raw(', '), tr('Finish'), raw(` ${nice(E.finishDay(E.schedule(q).finish), true)}`)); } catch (e) { if (e.name !== 'ScheduleError') throw e; err.textContent = tr(e.message); } }, 200); }; for (const i of [list, start, chain]) i.addEventListener('input', look); look();
+      dialog('Make a schedule from a list', h('p', { class: 'muted small', style: 'margin-bottom:10px' }, o.list ? 'This list came in a link. Look it over before you create the schedule.' : 'One piece of work per line, typed, copied from a spreadsheet, or written by an AI assistant.'), h('div', { class: 'fields' }, field('Name', name), field('Start date', start), o.list ? null : field('Describe the job, for the AI prompt', job, true)), o.list ? null : h('div', { class: 'row', style: 'margin:8px 0 12px' }, btn('Copy AI prompt', () => copy(AI.newPrompt(job.value.trim(), start.value), 'Copied. Paste it into any AI chat, then paste the answer below.'), 'small')), field('List', list), h('label', { style: 'margin-top:8px' }, chain, 'A line with no predecessor follows the line above'), sum, err,
+        end(btn('Cancel', () => dlg.close()), btn('Create schedule', () => { try { const q = make(); dlg.close(); use(q); toast(`${many(q.activities.length, 'activity', 'activities')} added. Check the durations against your own.`); } catch (e) { if (e.name !== 'ScheduleError') throw e; err.textContent = tr(e.message); } }, 'primary')));
+    }
+    function listLink() { try { const o = AI.listLink(location.hash); if (!o) return; history.replaceState(null, '', location.pathname + location.search); fromList(o); } catch (e) { oops(e); } }
+
+    /* ── assistants inside the browser (WebMCP, an early standard: most browsers do not have it yet) ── */
+    function offer() {
+      const ctx = document.modelContext || navigator.modelContext; if (!ctx || !ctx.registerTool) return false;
+      const S = { type: 'string' }, o = (properties, required) => ({ type: 'object', properties, required: required || [] }), need = () => { if (!app.p() || !app.r()) throw new Error('No schedule is open.'); return app.p(); }, free = () => { if (dlg.open) throw new Error('A window is already open on the page. Ask the user to finish or close it first.'); };
+      const tools = [
+        ['read_schedule', 'The open construction schedule as text: dates, float, logic and status of each activity.', o({}), true, () => A.brief(need())],
+        ['check_health', 'What is wrong with the open schedule: DCMA 14-point checks and construction checks.', o({}), true, () => { const x = A.health(need()); return [...x.points.filter((y) => y.status === 'fail').map((y) => `${y.name}: ${y.value}. ${y.items.slice(0, 20).join(', ')}`), ...x.construction.map((y) => `${y.title}. ${y.items.slice(0, 20).join(', ')}`)].join('\n') || 'Nothing to raise.'; }],
+        ['suggest_changes', `Show the user changes to the open schedule, with their effect on the finish. Nothing changes until the user approves them on the page. ${AI.CHANGE_FORMAT}`, o({ changes: S }, ['changes']), false, (a) => { need(); free(); const v = review(String(a.changes)); return `Shown to the user, who decides. If approved, the finish goes from ${v.was} to ${v.now}. ${v.made} can be made.${v.failed ? ` Not possible: ${v.items.filter((x) => x.error).map((x) => `"${x.line}": ${x.error}`).join(' ')}` : ''}`; }],
+        ['start_schedule', `Show the user a new schedule built from a list. It is created when the user approves it. ${AI.LIST_FORMAT}`, o({ list: S, name: S, start: { ...S, description: 'YYYY-MM-DD' } }, ['list']), false, (a) => { free(); const list = String(a.list), start = /^\d{4}-\d\d-\d\d$/.test(a.start || '') ? a.start : C.today(), q = C.fromText(list, { start }); fromList({ list, name: C.text(a.name, 200), start }); return `Shown to the user, who decides. ${q.activities.length} activities, finish ${E.finishDay(E.schedule(q).finish)}.`; }],
+      ];
+      for (const [name, description, inputSchema, read, execute] of tools) try { Promise.resolve(ctx.registerTool({ name, description, inputSchema, annotations: { readOnlyHint: read, untrustedContentHint: read }, execute: async (a) => execute(a || {}) })).catch(() => {}); } catch (e) { /* the standard is still moving: the page works without it */ }
+      return true;
+    }
+    return { connect, ask, report, review, pasted, fromList, listLink, offer };
+  };
+})();

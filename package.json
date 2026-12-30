@@ -1,22 +1,23 @@
 {
   "name": "openschedule",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Open-source construction scheduling: critical path on real calendars, Primavera P6 and Microsoft Project files, schedule health checks, look-aheads and delay analysis, with an MCP server for Claude and other AI assistants. No upload, no account.",
   "license": "MIT",
   "author": "Constructelligence (https://constructelligence.co)",
   "homepage": "https://constructelligence-lab.github.io/openschedule/",
   "mcpName": "io.github.constructelligence-lab/openschedule",
   "bin": { "openschedule": "mcp/server.js" },
-  "files": ["mcp/server.js", "src/engine.js", "src/places.js", "src/resources.js", "src/core.js", "src/p6.js", "src/p6xml.js", "src/cost.js", "src/exchange.js", "src/field.js", "src/formats.js", "src/xlsx.js", "src/tables.js", "src/xls.js", "src/analyze.js", "src/views.js", "src/i18n.js", "src/templates.js", "src/pdf.js", "src/build.js", "src/contract.js", "src/share.js", "vendor/pdfjs", "README.md", "LICENSE"],
+  "files": ["mcp/server.js", "src/engine.js", "src/places.js", "src/resources.js", "src/core.js", "src/p6.js", "src/p6xml.js", "src/cost.js", "src/exchange.js", "src/field.js", "src/formats.js", "src/xlsx.js", "src/tables.js", "src/xls.js", "src/mpp.js", "src/analyze.js", "src/ai.js", "src/report.js", "src/jobs.js", "mcp/view.js", "mcp/sync.js", "src/views.js", "src/i18n.js", "src/templates.js", "src/pdf.js", "src/build.js", "src/contract.js", "src/share.js", "schema/openschedule.schema.json", "vendor/pdfjs", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
   "scripts": {
     "start": "node scripts/serve.js",
-    "test": "node --test tests/engine.test.mjs tests/features.test.mjs tests/files.test.mjs tests/tables.test.mjs tests/views.test.mjs tests/p6.test.mjs tests/resources.test.mjs tests/exchange.test.mjs tests/mcp.test.mjs",
-    "test:e2e": "node --test --test-timeout=120000 tests/e2e.test.mjs tests/e2e-analysis.test.mjs tests/e2e-company.test.mjs tests/e2e-share.test.mjs tests/e2e-views.test.mjs tests/e2e-work.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/features.test.mjs tests/files.test.mjs tests/tables.test.mjs tests/views.test.mjs tests/p6.test.mjs tests/resources.test.mjs tests/exchange.test.mjs tests/ai.test.mjs tests/report.test.mjs tests/jobs.test.mjs tests/sync.test.mjs tests/mpp.test.mjs tests/mcp.test.mjs tests/protocol.test.mjs",
+    "test:e2e": "node --test --test-timeout=120000 tests/e2e.test.mjs tests/e2e-analysis.test.mjs tests/e2e-company.test.mjs tests/e2e-share.test.mjs tests/e2e-views.test.mjs tests/e2e-work.test.mjs tests/e2e-ai.test.mjs tests/e2e-report.test.mjs tests/e2e-jobs.test.mjs tests/e2e-mpp.test.mjs",
     "demo": "node scripts/demo.mjs",
+    "mcpb": "node scripts/mcpb.js",
     "check:p6": "node scripts/check-p6.js"
   },
-  "keywords": ["construction", "schedule", "scheduling", "cpm", "critical-path", "gantt", "primavera", "p6", "xer", "ms-project", "dcma", "lookahead", "delay-analysis", "mcp", "mcp-server", "claude", "aec"],
+  "keywords": ["construction", "schedule", "scheduling", "cpm", "critical-path", "gantt", "primavera", "p6", "xer", "ms-project", "dcma", "lookahead", "delay-analysis", "mcp", "mcp-server", "llm", "ai-agents", "claude", "aec"],
   "repository": { "type": "git", "url": "git+https://github.com/constructelligence-lab/openschedule.git" },
   "publishConfig": { "access": "public" }
 }

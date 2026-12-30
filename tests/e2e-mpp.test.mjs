@@ -1,0 +1,10 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { page, errors, shot, saved, F } from './browser.mjs'; import { clinic } from './mpp-file.mjs';
+const dlg = () => page.locator('dialog'), mpp = (more) => ({ name: 'clinic.mpp', mimeType: 'application/octet-stream', buffer: Buffer.from(clinic(more)) });
+test('An .mpp opens, is edited, and is saved for Project with its own IDs', async () => {
+  await page.setInputFiles('#file', mpp()); await dlg().getByText('Opened clinic.mpp').waitFor(); assert.match(await dlg().innerText(), /can save it as \.mpp/); await shot('m-open'); await page.keyboard.press('Escape'); await page.locator('.grow', { hasText: 'Erect steel' }).waitFor(); await shot('m-gantt');
+  await page.locator('.grow', { hasText: 'Pour footings' }).click(); const days = page.locator('.panel').getByLabel(/duration/i).first(); await days.fill('7'); await days.press('Tab'); await page.waitForFunction(() => JSON.parse(localStorage.getItem('openschedule:current')).activities.find((a) => a.id === '12').duration === 7);
+  await page.click('#btn-export'); const [d] = await Promise.all([page.waitForEvent('download'), page.click('[data-export=xml]')]); assert.match(d.suggestedFilename(), /\.xml$/); const o = await F.open(new Uint8Array(fs.readFileSync(await d.path())), 'back.xml'), a = o.project.activities.find((x) => x.name === 'Pour footings'); assert.equal(a.duration, 7); assert.equal(a.msp.uid, 12); assert.equal(a.msp.priority, 800); assert.equal((await saved()).activities.length, 3);
+});
+test('A locked or old .mpp is refused in words; nothing was logged', async () => {
+  if (await dlg().isVisible()) await page.keyboard.press('Escape'); await page.setInputFiles('#file', mpp({ locked: true })); await page.getByText(/locked with a password/).first().waitFor(); await shot('m-locked'); if (await dlg().isVisible()) await page.keyboard.press('Escape'); await page.setInputFiles('#file', mpp({ folder: '   19' })); await page.getByText(/Project 2003 or earlier/).first().waitFor(); assert.deepEqual(errors, []);
+});

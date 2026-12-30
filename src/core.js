@@ -77,14 +77,17 @@
     for (const k of ['cost', 'quantity', 'rate_per_day']) if (a[k] != null && a[k] !== '' && +a[k] !== 0) o[k] = num(a[k], -1e12, 1e12, `${id}: ${k}`);
     if (a.actual_cost != null && a.actual_cost !== '') o.actual_cost = num(a.actual_cost, -1e12, 1e12, `${id}: actual cost`);
     if (a.level) { const d = date(a.level, `${id}: leveled start`); if (d) o.level = d; }
+    const m = cleanMsp(a.msp, id); if (m) o.msp = m;
     if (Array.isArray(a.assign)) o.assign = a.assign.slice(0, 200).map((k) => cleanUse(k, id));
     for (const k of ['codes', 'fields']) if (a[k] && typeof a[k] === 'object') { const m = {}; for (const [n, v] of Object.entries(a[k]).slice(0, 300)) if (v != null && v !== '' && n !== '__proto__') m[text(n, 40)] = typeof v === 'number' && Number.isFinite(v) ? v : text(v, 2000); if (Object.keys(m).length) o[k] = m; }
     if (a.baseline && a.baseline.start) o.baseline = { start: date(a.baseline.start, 'Baseline start').slice(0, 10), finish: date(a.baseline.finish, 'Baseline finish').slice(0, 10), duration: num(a.baseline.duration || 0, 0, 5000, 'Baseline duration'), ...(a.baseline.cost != null ? { cost: num(a.baseline.cost, -1e12, 1e12, 'Baseline cost') } : {}) };
     return o;
   }
+  /** What Microsoft Project keeps about a task that has no place here. It goes back when the file is saved for Project. */
+  function cleanMsp(x, id) { if (!x || typeof x !== 'object') return null; const o = {}; for (const [k, top] of [['uid', 2147483647], ['priority', 1000], ['type', 2], ['effort', 1], ['manual', 1]]) if (x[k] != null && x[k] !== '') o[k] = Math.round(num(x[k], 0, top, `${id}: ${k}`)); for (const k of ['deadline', 'held']) { const d = date(x[k], `${id}: ${k}`); if (d) o[k] = d; } if (text(x.wbs, 100)) o.wbs = text(x.wbs, 100); return Object.keys(o).length ? o : null; }
   const cleanUse = (k, id) => { const o = { ...(k.id ? { id: text(k.id, 40) } : {}), resource: text(k.resource, 60), units: num(k.units == null ? 1 : k.units, 0, 1e9, `${id}: units`) }; for (const n of ['qty', 'cost', 'actual_qty', 'actual_cost', 'left_qty', 'left_cost']) if (k[n] != null && k[n] !== '') o[n] = num(k[n], -1e12, 1e12, `${id}: ${n.replace('_', ' ')}`); return o; };
   const unique = (l) => { const seen = new Set(); return l.filter((x) => x.id && !seen.has(x.id) && seen.add(x.id)); }, FIELD_TYPES = ['text', 'number', 'date', 'cost'];
-  function cleanResource(r) { const o = { id: text(r.id, 60), name: text(r.name, 200) || text(r.id, 60), kind: r.kind in R.KINDS ? r.kind : 'labor' }; if (text(r.unit, 20)) o.unit = text(r.unit, 20); if (r.limit != null && r.limit !== '') o.limit = num(r.limit, 0, 1e9, `${o.name}: limit`); if (r.rate != null && r.rate !== '' && +r.rate !== 0) o.rate = num(r.rate, 0, 1e9, `${o.name}: rate`); return o; }
+  function cleanResource(r) { const o = { id: text(r.id, 60), name: text(r.name, 200) || text(r.id, 60), kind: r.kind in R.KINDS ? r.kind : 'labor' }; if (text(r.unit, 20)) o.unit = text(r.unit, 20); if (r.limit != null && r.limit !== '') o.limit = num(r.limit, 0, 1e9, `${o.name}: limit`); if (r.rate != null && r.rate !== '' && +r.rate !== 0) o.rate = num(r.rate, 0, 1e9, `${o.name}: rate`); if (r.msp && typeof r.msp === 'object') { const m = {}; for (const k of ['uid', 'initials', 'code', 'group', 'email', 'cost']) if (text(r.msp[k], 200)) m[k] = text(r.msp[k], 200); if (Object.keys(m).length) o.msp = m; } return o; }
   function cleanCode(c) { return { id: text(c.id, 40), name: text(c.name, 100) || 'Code', ...(c.as === 'trade' || c.as === 'area' ? { as: c.as } : {}), values: unique((Array.isArray(c.values) ? c.values : []).slice(0, 5000).map((v) => ({ id: text(v && v.id, 40), name: text(v && v.name, 200) || text(v && v.short, 60) || '?', ...(text(v && v.short, 60) ? { short: text(v.short, 60) } : {}), ...(text(v && v.parent, 40) ? { parent: text(v.parent, 40) } : {}) }))) }; }
   /** What a P6 file held that has no place here. Kept as it was, and put back on export. Only plain text in rows and columns. */
   function cleanP6(x) {
@@ -98,15 +101,18 @@
     if (typed || (!a.assign && a.resources)) a.assign = R.read(p, a.resources, a.assign); if (!a.assign) { delete a.resources; return a; }
     a.assign = a.assign.filter((k) => p.resources.some((r) => r.id === k.resource)); if (!a.assign.length) { delete a.assign; delete a.resources; } else a.resources = R.label(p, a.assign); return a;
   }
+  /** The limits a contract or company sets for the quality checks, where they differ from the usual ones. */
+  const LIMITS = { long: 44, float: 44, share: 5 };
+  function cleanLimits(l) { const o = {}; for (const [k, usual] of Object.entries(LIMITS)) if (l && l[k] != null && l[k] !== '') { const v = num(l[k], k === 'share' ? 0 : 1, k === 'share' ? 100 : 5000, 'The limit'); if (v !== usual) o[k] = v; } return Object.keys(o).length ? { limits: o } : {}; }
   /** Check a whole project and return a tidy copy. Throws with a plain message when something is wrong. */
   function clean(raw, inner) {
     if (!raw || typeof raw !== 'object' || raw.format !== 'openschedule') throw new ScheduleError('That is not an OpenSchedule file.');
     const s = raw.project || {}, list = (v, what) => { const l = Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; if (l.length > MAX * 4) throw new ScheduleError(`Too many ${what}.`); return l; };
     const calendars = list(raw.calendars, 'calendars').slice(0, 500).map(cleanCalendar);
-    if (!calendars.length) throw new ScheduleError('The schedule has no calendar.');
+    if (!calendars.length) { if (raw.calendars) throw new ScheduleError('The schedule has no calendar.'); calendars.push(...standardCalendars(+String(s.start || today()).slice(0, 4) || +today().slice(0, 4), s.country)); } // a file written by hand or by an assistant may leave them out
     const p = { format: 'openschedule', version: 1, project: { id: text(s.id, 60), name: text(s.name, 200) || 'Untitled schedule', start: date(s.start, 'Project start'), data_date: date(s.data_date, 'Data date'), must_finish: date(s.must_finish, 'Contract finish'),
       default_calendar: calendars.some((c) => c.id === s.default_calendar) ? s.default_calendar : calendars[0].id, progress: s.progress === 'override' ? 'override' : 'retained', lag_calendar: ['successor', 'project', '24h'].includes(s.lag_calendar) ? s.lag_calendar : 'predecessor',
-      critical: s.critical === 'longest' ? 'longest' : 'float', critical_float: num(s.critical_float || 0, -1000, 1000, 'Critical float'), ...(/^[A-Z]{2}$/.test(s.country || '') ? { country: s.country } : {}), ...(s.paper ? { paper: text(s.paper, 10) } : {}) },
+      critical: s.critical === 'longest' ? 'longest' : 'float', critical_float: num(s.critical_float || 0, -1000, 1000, 'Critical float'), ...(/^[A-Z]{2}$/.test(s.country || '') ? { country: s.country } : {}), ...(s.paper ? { paper: text(s.paper, 10) } : {}), ...cleanLimits(s.limits) },
       calendars, wbs: [], activities: [], links: [], history: list(raw.history, 'history entries').slice(-500).map((h) => ({ at: text(h.at, 30), by: text(h.by, 60), what: text(h.what, 300) })) };
     if (!p.project.start) p.project.start = p.project.data_date.slice(0, 10) || today();
     if (raw.baseline_info) p.baseline_info = { name: text(raw.baseline_info.name, 120), date: text(raw.baseline_info.date, 30), finish: text(raw.baseline_info.finish, 30) };
@@ -261,6 +267,11 @@
     const at = (q) => (q.project.data_date || q.project.start).slice(0, 10), { history, updates, weekly, roadblocks, p6, photos, site, requests, ...rest } = p, copy = JSON.parse(JSON.stringify(rest)); for (const a of copy.activities) delete a.notes; E.schedule(copy);
     const u = { name: text(name, 120) || `Update ${at(p)}`, project: clean(copy, true) }; p.updates = [...(p.updates || []).filter((x) => at(x.project) !== at(p)), u].sort((x, y) => (at(x.project) < at(y.project) ? -1 : 1)).slice(-MAX_UPDATES); log(p, `Saved ${u.name}`, by); return u;
   }
+  /** Go back to a kept version. What an update leaves out (weekly plans, roadblocks, notes, photos, history) stays as it is now. */
+  function restore(p, old, name, by) {
+    const now = { ...p }, notes = new Map(p.activities.map((a) => [a.id, a.notes])), q = clean({ ...JSON.parse(JSON.stringify(old)), format: 'openschedule' }, true); for (const a of q.activities) if (!a.notes && notes.get(a.id)) a.notes = notes.get(a.id); const has = new Set(q.activities.map((a) => a.id));
+    for (const k of Object.keys(p)) delete p[k]; Object.assign(p, q, { history: now.history, updates: now.updates || [], weekly: now.weekly || [], roadblocks: (now.roadblocks || []).filter((b) => has.has(b.activity)) }); if (now.p6) p.p6 = now.p6; if (now.photos) p.photos = now.photos; if (now.site) p.site = now.site.filter((n) => has.has(n.activity)); if (now.requests) p.requests = now.requests; log(p, `Went back to ${text(name, 120)}`, by); return p;
+  }
   /** Move the data date. The update being closed is kept first, unless the schedule is so big that copies would swamp the file. */
   function setDataDate(p, d, by) { const next = date(d, 'Data date'), now = p.project.data_date || p.project.start; if (next && now && next.slice(0, 10) > now.slice(0, 10) && p.activities.length && p.activities.length <= 2000) saveUpdate(p, '', by); return moveDataDate(p, d, by); }
   function moveDataDate(p, d, by) { const v = date(d, 'Data date'); if (!v) throw new ScheduleError('Give a data date.'); const was = p.project.data_date; p.project.data_date = v; log(p, `Data date ${was || 'unset'} to ${v}`, by); return v; }
@@ -292,7 +303,7 @@
   function clearRoadblock(p, id, day, by) { const b = p.roadblocks.find((x) => x.id.toLowerCase() === String(id).toLowerCase()); if (!b) throw new ScheduleError(`There is no roadblock ${text(id, 20)}.`); b.cleared = date(day, 'Cleared').slice(0, 10) || today(); log(p, `Roadblock ${b.id} cleared`, by); return b; }
 
   /** What a copy must not claim: money and hours already spent, the original file's record numbers, and where leveling put the first one. */
-  const fresh = (a) => { const c = JSON.parse(JSON.stringify(a)); delete c.baseline; delete c.level; delete c.actual_cost; if (c.assign) c.assign = c.assign.map(({ id, actual_cost, actual_qty, left_qty, left_cost, ...k }) => k); return c; };
+  const fresh = (a) => { const c = JSON.parse(JSON.stringify(a)); delete c.baseline; delete c.level; delete c.actual_cost; delete c.msp; if (c.assign) c.assign = c.assign.map(({ id, actual_cost, actual_qty, left_qty, left_cost, ...k }) => k); return c; };
   /** Repeat a group of work in more places (floors, wings, units). Each copy keeps the logic inside the group, and each crew moves
    *  from one place to the next: the same activity is linked finish-to-start from place to place. */
   function repeatByLocation(p, group, places, by) {
@@ -314,7 +325,7 @@
   const pickAll = (p, ids) => { const want = new Set(ids.map((i) => get(p, i).id)); if (!want.size) throw new ScheduleError('Choose some activities first.'); return p.activities.filter((a) => want.has(a.id)); };
   /** Change the same fields on several activities. `scale` multiplies durations: 1.1 adds a tenth, to the nearest half day. */
   function bulk(p, ids, o, by) {
-    const list = pickAll(p, ids), { scale, ...rest } = o; let k = 0; if (scale !== undefined) num(scale, 0.05, 20, 'The duration change');
+    const list = pickAll(p, ids), { scale, unfix, ...rest } = o; if (unfix) { rest.constraint = null; rest.constraint2 = null; } let k = 0; if (scale !== undefined) num(scale, 0.05, 20, 'The duration change');
     for (const a of list) { if (E.spansOthers(a) && scale) continue; const next = { ...rest }; if (scale && a.type === 'task' && !a.actual_finish) next.duration = Math.max(0.5, Math.round(a.duration * scale * 2) / 2); if (Object.keys(next).length) { updateActivity(p, a.id, next, by); k++; } } return k;
   }
   /** Link activities one after another, in the order given. */
@@ -408,5 +419,5 @@
     walk('', 0); return out;
   }
 
-  return { FIELD_TYPES, addCode, addField, dropColumn, setResource, dropResource, crewsFromTrades, bind, outline, addLines, bulk, chain, addLink, removeLink, setSuccs, duplicate, moveTo, addGroup, renameGroup, moveGroup, removeGroup, removeMany, ScheduleError, TYPES, LINKS, CONSTRAINTS, HARD, REASONS, saveUpdate, fromText, monday, commitWeek, markCommitment, addRoadblock, clearRoadblock, repeatByLocation, today, text, clean, blank, usHolidays, standardCalendars, weekOf, planWeather, parsePreds, formatPreds, formatSuccs, lagText, get, nextId, setPreds, addActivity, updateActivity, removeActivity, setProgress, setDataDate, setBaseline, daysFor, quick, rows, wbsFor, log };
+  return { LIMITS, restore, FIELD_TYPES, addCode, addField, dropColumn, setResource, dropResource, crewsFromTrades, bind, outline, addLines, bulk, chain, addLink, removeLink, setSuccs, duplicate, moveTo, addGroup, renameGroup, moveGroup, removeGroup, removeMany, ScheduleError, TYPES, LINKS, CONSTRAINTS, HARD, REASONS, saveUpdate, fromText, monday, commitWeek, markCommitment, addRoadblock, clearRoadblock, repeatByLocation, today, text, clean, blank, usHolidays, standardCalendars, weekOf, planWeather, parsePreds, formatPreds, formatSuccs, lagText, get, nextId, setPreds, addActivity, updateActivity, removeActivity, setProgress, setDataDate, setBaseline, daysFor, quick, rows, wbsFor, log };
 });

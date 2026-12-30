@@ -5,16 +5,20 @@
   else root.OSXls = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  /** The "Workbook" stream out of the compound file that wraps it. */
-  function stream(b) {
-    const v = new DataView(b.buffer, b.byteOffset, b.byteLength), size = 1 << v.getUint16(30, true), mini = 1 << v.getUint16(32, true), per = size / 4, off = (s) => (s + 1) * size, ok = (s) => s < 0xfffffffa, fat = [], cap = Math.ceil(b.length / size) + 2; if (size !== 512 && size !== 4096) throw new Error('That file is damaged.');
+  /** The files inside a compound file, which is how Office kept documents before 2007. A folder is { has(name), get(name) -> bytes, dir(name) -> folder }. */
+  function files(b) {
+    const v = new DataView(b.buffer, b.byteOffset, b.byteLength); if (b.length < 512) throw new Error('That file is damaged.'); const size = 1 << v.getUint16(30, true), mini = 1 << v.getUint16(32, true), per = size / 4, off = (s) => (s + 1) * size, ok = (s) => s < 0xfffffffa, fat = [], cap = Math.ceil(b.length / size) + 2; if (size !== 512 && size !== 4096) throw new Error('That file is damaged.');
     const difat = []; for (let i = 0; i < 109; i++) { const s = v.getUint32(76 + i * 4, true); if (ok(s)) difat.push(s); } for (let s = v.getUint32(68, true), n = 0; ok(s) && n < cap; n++) { for (let i = 0; i < per - 1; i++) { const x = v.getUint32(off(s) + i * 4, true); if (ok(x)) difat.push(x); } s = v.getUint32(off(s) + size - 4, true); }
     for (const s of difat) for (let i = 0; i < per && off(s) + i * 4 + 4 <= b.length; i++) fat.push(v.getUint32(off(s) + i * 4, true));
     const chain = (s) => { const out = []; while (ok(s) && out.length < cap) { out.push(b.subarray(off(s), Math.min(b.length, off(s) + size))); s = fat[s]; } return join(out); }, join = (l) => { const o = new Uint8Array(l.reduce((t, x) => t + x.length, 0)); let at = 0; for (const x of l) { o.set(x, at); at += x.length; } return o; };
-    const dir = chain(v.getUint32(48, true)), dv = new DataView(dir.buffer); let root = null, book = null; for (let at = 0; at + 128 <= dir.length; at += 128) { const n = dv.getUint16(at + 64, true); let name = ''; for (let i = 0; i < n - 2 && i < 62; i += 2) name += String.fromCharCode(dv.getUint16(at + i, true)); const e = { name, type: dir[at + 66], start: dv.getUint32(at + 116, true), size: dv.getUint32(at + 120, true) }; if (e.type === 5) root = e; if (e.type === 2 && /^(workbook|book)$/i.test(name) && (!book || /^workbook$/i.test(name))) book = e; if (e.type === 2 && /^encryptedpackage$/i.test(name)) throw new Error('That file is locked with a password. Save a copy without one.'); }
-    if (!book) return null; if (book.size >= v.getUint32(56, true) || !root) return chain(book.start).subarray(0, book.size);
-    const small = chain(root.start), mf = chain(v.getUint32(60, true)), mv = new DataView(mf.buffer), out = []; for (let s = book.start; ok(s) && out.length < 1e5; s = s * 4 + 4 <= mf.length ? mv.getUint32(s * 4, true) : 0xfffffffe) out.push(small.subarray(s * mini, (s + 1) * mini)); return join(out).subarray(0, book.size);
+    const raw = chain(v.getUint32(48, true)), dv = new DataView(raw.buffer), all = []; for (let at = 0; at + 128 <= raw.length; at += 128) { const n = dv.getUint16(at + 64, true); let name = ''; for (let i = 0; i < n - 2 && i < 62; i += 2) name += String.fromCharCode(dv.getUint16(at + i, true)); all.push({ name, type: raw[at + 66], left: dv.getUint32(at + 68, true), right: dv.getUint32(at + 72, true), child: dv.getUint32(at + 76, true), start: dv.getUint32(at + 116, true), size: dv.getUint32(at + 120, true) }); }
+    const top = all.find((e) => e.type === 5); if (!top) throw new Error('That file is damaged.'); let small = null, mv = null; const least = v.getUint32(56, true);
+    const bytes = (e) => { if (e.size >= least) return chain(e.start).subarray(0, e.size); if (!small) { small = chain(top.start); const mf = chain(v.getUint32(60, true)); mv = new DataView(mf.buffer); } const out = []; for (let s = e.start; ok(s) && out.length < 1e5; s = s * 4 + 4 <= mv.byteLength ? mv.getUint32(s * 4, true) : 0xfffffffe) out.push(small.subarray(s * mini, (s + 1) * mini)); return join(out).subarray(0, e.size); };
+    const folder = (e) => { const by = new Map(), wait = [e.child], seen = new Set(); while (wait.length) { const i = wait.pop(), x = all[i]; if (!x || !x.type || seen.has(i)) continue; seen.add(i); by.set(x.name, x); wait.push(x.left, x.right); } return { names: [...by.keys()], has: (n) => by.has(n), get: (n) => { const x = by.get(n); return x && x.type === 2 ? bytes(x) : undefined; }, dir: (n) => { const x = by.get(n); return x && x.type === 1 ? folder(x) : folder({ child: 0xffffffff }); } }; };
+    const f = folder(top); f.flat = (re) => { const x = all.find((e) => e.type === 2 && re.test(e.name)); return x && bytes(x); }; return f;
   }
+  /** The "Workbook" stream. */
+  function stream(b) { const f = files(b); if (f.flat(/^encryptedpackage$/i)) throw new Error('That file is locked with a password. Save a copy without one.'); return f.flat(/^workbook$/i) || f.flat(/^book$/i) || null; }
   /** Uint8Array of an .xls -> [{ name, rows }], or null when the file is not a workbook. */
   function read(bytes) {
     const b = stream(bytes); if (!b) return null; const v = new DataView(b.buffer, b.byteOffset, b.byteLength), recs = []; for (let at = 0; at + 4 <= b.length;) { const id = v.getUint16(at, true), n = v.getUint16(at + 2, true); recs.push({ id, at: at + 4, n, pos: at }); at += 4 + n; }
@@ -37,5 +41,5 @@
       const rows = [...grid.keys()].sort((p, q) => p - q).map((r) => { const g = grid.get(r), row = Array.from(g.cells, (y) => (y === undefined ? '' : y)); while (row.length && row[row.length - 1] === '') row.pop(); Object.defineProperty(row, 'meta', { value: { r: r + 1, level: levels.get(r) || 0, fills: g.fills, indent: g.indent } }); return row; }); Object.defineProperty(rows, 'merges', { value: merges }); return { name: s.name, hidden: s.hidden, rows };
     });
   }
-  return { read };
+  return { read, files };
 });

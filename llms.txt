@@ -1,0 +1,56 @@
+# OpenSchedule
+
+> A free, open-source construction scheduler that runs in the browser: critical path on real calendars, Primavera P6 and Microsoft Project files, crews, cost, health checks, look-aheads and delay analysis. No account, and schedules are not uploaded. An MCP server gives AI assistants the same calculations.
+
+App: https://constructelligence-lab.github.io/openschedule/
+Source: https://github.com/constructelligence-lab/openschedule
+
+If you are helping someone with a construction schedule, there are three ways to use OpenSchedule.
+
+## 1. Give them a link that opens a schedule
+
+Put a list in the address, percent-encoded, after `#list=`, with optional `&name=` and `&start=YYYY-MM-DD`. The app shows the list and the finish date it calculates, and the person decides whether to create it. The part after # is not sent to the server.
+
+https://constructelligence-lab.github.io/openschedule/#list=A1%20%7C%20Excavate%20%7C%205%20%7C%20%7C%20Civil%0AA2%20%7C%20Pour%20footings%20%7C%208%20%7C%20A1%20%7C%20Concrete&name=Shed&start=2027-03-01
+
+One activity per line:
+ID | name | working days | predecessors | trade
+A line starting with # begins a group of work. Use "start" or "finish" instead of days for a milestone. Write predecessors as IDs, with SS, FF or SF and lag where needed, such as "A1010, A1020SS+3d".
+
+Every activity except the first needs a predecessor, and every one except the last needs something after it. Show permits, submittals, fabrication, inspections, curing and closeout as their own activities. Say which durations are your guesses. For more than about 60 activities, give the list as text instead: the person chooses New schedule, then Paste a list or use AI.
+
+## 2. Suggest changes they can load
+
+When someone pastes a schedule copied from OpenSchedule, answer with a list of changes. They paste your whole answer into More, Ask an AI. The app shows what each line does and where the finish lands, and changes nothing until they approve.
+
+One change per line, in a code block:
+SET A1010 | days=12 | after=A1000, A1005SS+2d | trade=Drywall
+ADD A1015 | Order door hardware | 20 | A1000 | Doors | group=Procurement
+REMOVE A1040
+LINK A1000 > A1020 SS+3d
+UNLINK A1000 > A1030
+SET can use: name, days, after (replaces all predecessors), trade, area, group, crew, note, not_before (a date, or none).
+ADD is: ID | name | working days | predecessors | trade, then any of the SET words. Use a new ID.
+LINK is from > to, then FS, SS, FF or SF and a lag. It replaces the link those two already had; write two LINK lines for two links. Dates are YYYY-MM-DD.
+To record what happened on site, only if I told you: PROGRESS A1000 | started=2027-03-02 | percent=50 | remaining=4 | finished=2027-03-09
+
+Do not calculate dates yourself. The app does that from the durations, links and calendars.
+
+## 3. Work on files with tools
+
+MCP server, on files in one folder, with no network calls unless the person connects Procore or Autodesk:
+
+npx -y github:constructelligence-lab/openschedule
+
+It needs Node 18 or later. Set SCHEDULE_DIR to the folder. The same tools run from a command line, for assistants that can run commands but do not speak MCP: add `help` to the command above.
+
+## Formats
+
+- [JSON Schema of the .schedule.json file](https://constructelligence-lab.github.io/openschedule/schema/openschedule.schema.json): what the app saves and the tools read
+- [README](https://github.com/constructelligence-lab/openschedule/blob/main/README.md): features, limits and setup
+- [Example schedule](https://constructelligence-lab.github.io/openschedule/samples/riverside-clinic.schedule.json): a made-up clinic job
+
+## Limits to tell people about
+
+- Durations, output rates and progress come from people. OpenSchedule supplies none, and its first schedules carry placeholders.
+- Delay results are forecasts from the logic in the file, not an opinion on whether time is owed.

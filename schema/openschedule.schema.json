@@ -1,0 +1,775 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://constructelligence-lab.github.io/openschedule/schema/openschedule.schema.json",
+ "title": "OpenSchedule file",
+ "description": "A construction schedule, saved as <name>.schedule.json. Dates are never stored for unfinished work: OpenSchedule calculates them from the durations, links and calendars, so do not add them. The smallest useful file has format, project, activities and links; without calendars, standard ones are used.",
+ "type": "object",
+ "properties": {
+  "format": {
+   "const": "openschedule"
+  },
+  "version": {
+   "const": 1
+  },
+  "project": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "start": {
+     "type": "string",
+     "description": "Work cannot start before this. YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+     "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+    },
+    "data_date": {
+     "type": "string",
+     "description": "Progress is recorded up to here. YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+     "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+    },
+    "must_finish": {
+     "type": "string",
+     "description": "Contract finish. YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+     "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+    },
+    "default_calendar": {
+     "type": "string",
+     "description": "Calendar id."
+    },
+    "progress": {
+     "type": "string",
+     "description": "How work done out of order is treated.",
+     "enum": [
+      "retained",
+      "override"
+     ]
+    },
+    "lag_calendar": {
+     "type": "string",
+     "enum": [
+      "predecessor",
+      "successor",
+      "project",
+      "24h"
+     ]
+    },
+    "critical": {
+     "type": "string",
+     "description": "Critical by total float, or by the longest path.",
+     "enum": [
+      "float",
+      "longest"
+     ]
+    },
+    "critical_float": {
+     "type": "number"
+    },
+    "country": {
+     "type": "string",
+     "description": "Two letters. With no calendars, sets the working week and holidays."
+    }
+   },
+   "required": [
+    "name",
+    "start"
+   ]
+  },
+  "calendars": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "hours_per_day": {
+      "type": "number"
+     },
+     "week": {
+      "type": "object",
+      "properties": {
+       "mon": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+         }
+        },
+        "description": "Working spans, such as [[\"07:00\",\"11:00\"],[\"12:00\",\"16:00\"]]. Empty for a day off."
+       },
+       "tue": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+         }
+        },
+        "description": "Working spans, such as [[\"07:00\",\"11:00\"],[\"12:00\",\"16:00\"]]. Empty for a day off."
+       },
+       "wed": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+         }
+        },
+        "description": "Working spans, such as [[\"07:00\",\"11:00\"],[\"12:00\",\"16:00\"]]. Empty for a day off."
+       },
+       "thu": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+         }
+        },
+        "description": "Working spans, such as [[\"07:00\",\"11:00\"],[\"12:00\",\"16:00\"]]. Empty for a day off."
+       },
+       "fri": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+         }
+        },
+        "description": "Working spans, such as [[\"07:00\",\"11:00\"],[\"12:00\",\"16:00\"]]. Empty for a day off."
+       },
+       "sat": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+         }
+        },
+        "description": "Working spans, such as [[\"07:00\",\"11:00\"],[\"12:00\",\"16:00\"]]. Empty for a day off."
+       },
+       "sun": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+         }
+        },
+        "description": "Working spans, such as [[\"07:00\",\"11:00\"],[\"12:00\",\"16:00\"]]. Empty for a day off."
+       }
+      }
+     },
+     "holidays": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "date": {
+         "type": "string",
+         "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+         "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+        },
+        "name": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "date"
+       ]
+      }
+     },
+     "exceptions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "date": {
+         "type": "string",
+         "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+         "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+        },
+        "hours": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "pattern": "^\\d{2}:\\d{2}$"
+          }
+         },
+         "description": "Working spans, such as [[\"07:00\",\"11:00\"],[\"12:00\",\"16:00\"]]. Empty for a day off."
+        },
+        "name": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "date",
+        "hours"
+       ]
+      }
+     }
+    },
+    "required": [
+     "id",
+     "week"
+    ]
+   },
+   "description": "Leave out to get \"5day\", \"6day\" and others."
+  },
+  "wbs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "parent": {
+      "type": "string",
+      "description": "Empty at the top."
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "description": "Groups of work."
+  },
+  "activities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique, 40 characters at most."
+     },
+     "name": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "task",
+       "start_milestone",
+       "finish_milestone",
+       "loe",
+       "summary"
+      ]
+     },
+     "wbs": {
+      "type": "string",
+      "description": "Group id."
+     },
+     "calendar": {
+      "type": "string",
+      "description": "Calendar id; the default one if empty."
+     },
+     "duration": {
+      "type": "number",
+      "description": "Working days on its calendar. 0 for a milestone.",
+      "minimum": 0
+     },
+     "trade": {
+      "type": "string"
+     },
+     "area": {
+      "type": "string",
+      "description": "Location."
+     },
+     "csi": {
+      "type": "string"
+     },
+     "percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "remaining": {
+      "type": "number",
+      "description": "Working days left.",
+      "minimum": 0
+     },
+     "actual_start": {
+      "type": "string",
+      "description": "Only what happened. YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+     },
+     "actual_finish": {
+      "type": "string",
+      "description": "Only what happened. YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+     },
+     "resume": {
+      "type": "string",
+      "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+     },
+     "constraint": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "SNET",
+         "SNLT",
+         "FNET",
+         "FNLT",
+         "SO",
+         "FO",
+         "MS",
+         "MF",
+         "ALAP"
+        ]
+       },
+       "date": {
+        "type": "string",
+        "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+        "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "description": "SNET: Start on or after; SNLT: Start on or before; FNET: Finish on or after; FNLT: Finish on or before; SO: Start on; FO: Finish on; MS: Mandatory start; MF: Mandatory finish; ALAP: As late as possible."
+     },
+     "constraint2": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "SNET",
+         "SNLT",
+         "FNET",
+         "FNLT",
+         "SO",
+         "FO",
+         "MS",
+         "MF",
+         "ALAP"
+        ]
+       },
+       "date": {
+        "type": "string",
+        "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+        "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "description": "SNET: Start on or after; SNLT: Start on or before; FNET: Finish on or after; FNLT: Finish on or before; SO: Start on; FO: Finish on; MS: Mandatory start; MF: Mandatory finish; ALAP: As late as possible."
+     },
+     "resources": {
+      "type": "string",
+      "description": "Crews and equipment in words: \"Carpenters (4), Crane\". Enough on its own."
+     },
+     "assign": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "resource": {
+         "type": "string",
+         "description": "Resource id."
+        },
+        "units": {
+         "type": "number"
+        },
+        "qty": {
+         "type": "number"
+        },
+        "cost": {
+         "type": "number"
+        },
+        "actual_qty": {
+         "type": "number"
+        },
+        "actual_cost": {
+         "type": "number"
+        },
+        "left_qty": {
+         "type": "number"
+        },
+        "left_cost": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "resource"
+       ]
+      },
+      "description": "The same in detail. Written by the app."
+     },
+     "notes": {
+      "type": "string"
+     },
+     "mark": {
+      "type": "string",
+      "enum": [
+       "yellow",
+       "green",
+       "blue",
+       "pink"
+      ]
+     },
+     "quantity": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "rate_per_day": {
+      "type": "number"
+     },
+     "cost": {
+      "type": "number"
+     },
+     "actual_cost": {
+      "type": "number"
+     },
+     "codes": {
+      "type": "object",
+      "description": "Code id to value id.",
+      "additionalProperties": {
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "fields": {
+      "type": "object",
+      "description": "Field id to value.",
+      "additionalProperties": {
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "baseline": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "string",
+        "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+        "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+       },
+       "finish": {
+        "type": "string",
+        "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+        "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+       },
+       "duration": {
+        "type": "number"
+       },
+       "cost": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "start",
+       "finish"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   }
+  },
+  "links": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "The activity that comes first."
+     },
+     "to": {
+      "type": "string",
+      "description": "The activity that waits."
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "FS",
+       "SS",
+       "FF",
+       "SF"
+      ]
+     },
+     "lag": {
+      "type": "number",
+      "description": "Working days; negative for a lead."
+     },
+     "elapsed": {
+      "type": "boolean",
+      "description": "Count the lag round the clock."
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   },
+   "description": "The logic. A loop is an error."
+  },
+  "resources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "labor",
+       "equipment",
+       "material"
+      ]
+     },
+     "unit": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number",
+      "description": "How many there are."
+     },
+     "rate": {
+      "type": "number",
+      "description": "Per hour, or per unit for materials."
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   }
+  },
+  "codes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "as": {
+      "type": "string",
+      "enum": [
+       "trade",
+       "area"
+      ]
+     },
+     "values": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "short": {
+         "type": "string"
+        },
+        "parent": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "name"
+       ]
+      }
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "values"
+    ]
+   }
+  },
+  "fields": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "text",
+       "number",
+       "date",
+       "cost"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   }
+  },
+  "weekly": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "week": {
+      "type": "string",
+      "description": "A Monday. YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Activity id."
+        },
+        "name": {
+         "type": "string"
+        },
+        "trade": {
+         "type": "string"
+        },
+        "done": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "reason": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "roadblocks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "activity": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "owner": {
+      "type": "string"
+     },
+     "needed_by": {
+      "type": "string",
+      "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+     },
+     "raised": {
+      "type": "string",
+      "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+     },
+     "cleared": {
+      "type": "string",
+      "description": "YYYY-MM-DD, or YYYY-MM-DDTHH:MM.",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+     }
+    },
+    "required": [
+     "activity",
+     "what"
+    ]
+   }
+  },
+  "history": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "at": {
+      "type": "string"
+     },
+     "by": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "updates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "project": {
+      "type": "object"
+     }
+    }
+   },
+   "description": "Earlier versions kept in the file."
+  }
+ },
+ "required": [
+  "format",
+  "project",
+  "activities"
+ ]
+}

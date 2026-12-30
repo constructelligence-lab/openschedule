@@ -3,10 +3,10 @@
  * as sharp one-colour marks with the words kept behind them, so they can still be searched. */
 (function (root, factory) {
   const node = typeof require === 'function' && typeof module === 'object';
-  const api = factory(node ? require('./engine.js') : root.OSEngine, node ? require('./core.js') : root.OSCore, node ? require('./analyze.js') : root.OSAnalyze, node ? require('./views.js') : root.OSViews);
+  const api = factory(node ? require('./engine.js') : root.OSEngine, node ? require('./core.js') : root.OSCore, node ? require('./analyze.js') : root.OSAnalyze, node ? require('./views.js') : root.OSViews, node ? require('./jobs.js') : root.OSJobs);
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSPdf = api;
-})(typeof self !== 'undefined' ? self : this, function (E, C, A, V) {
+})(typeof self !== 'undefined' ? self : this, function (E, C, A, V, J) {
   'use strict';
   const PAPER = { a4: [842, 595], a3: [1191, 842], a2: [1684, 1191], a1: [2384, 1684], letter: [792, 612], tabloid: [1224, 792], archd: [2592, 1728] }; // landscape, in points
   // character widths of Helvetica and Helvetica Bold, codes 32 to 255 of Windows-1252
@@ -85,7 +85,7 @@
   function mark(d, x, y, s) { const k = s / 32, pt = (l) => l.map(([a, b]) => [x + a * k, y + b * k]); d.rect(x, y, s, s, '#17243f'); d.poly(pt([[6.99, 17.6], [16, 8.6], [25.01, 17.6], [22.6, 20], [16, 13.4], [9.4, 20]].map(([a, b]) => [a, b - 1.8])), { fill: '#ffffff' }); d.poly(pt([[10.1, 24.6], [16, 18.7], [21.9, 24.6], [19.5, 27], [16, 23.5], [12.5, 27]].map(([a, b]) => [a, b - 1.8])), { fill: '#e07a52' }); }
   const STAMPS = ['Draft', 'For review', 'For approval', 'Not for construction', 'Superseded'];
 
-  /** The printed schedule. opts: paper, parts (any of summary, chart, lookahead), weeks, tr (translates a phrase), lang, raster,
+  /** The printed schedule. opts: paper, parts (any of onepage, summary, chart, lookahead), by and levels (for onepage), weeks, tr (translates a phrase), lang, raster,
    *  brand { name, contact, color, footer, logo (from image()), plain (leave our line off) }, watermark (words, or 'logo').
    *  Returns { bytes, notes, pages }. */
   async function schedule(p, opts = {}) {
@@ -108,6 +108,20 @@
       const path = rows.filter((x) => x.longest_path && x.status !== 'complete').sort((a, b) => (a.start < b.start ? -1 : 1));
       table(tr('Critical path'), [['ID', 0.08], [tr('Activity'), 0.42], [tr('Trade'), 0.18], [tr('Start'), 0.12], [tr('Finish'), 0.12], [tr('Float'), 0.08, 1]], path.map((x) => [x.id, x.name, x.trade, D(x.start), D(x.finish), x.total_float < 0 ? { bad: String(x.total_float) } : String(x.total_float ?? '')]));
       if (sm.baseline_finish) table(tr('Milestones'), [['ID', 0.08], [tr('Activity'), 0.44], [tr('Baseline'), 0.16], [tr('Finish'), 0.16], ['', 0.16]], rows.filter((x) => /milestone/.test(x.type) && x.baseline_finish).map((x) => [x.id, x.name, D(x.baseline_finish), D(x.finish), x.slip > 0 ? { bad: late(x.slip) } : late(x.slip || 0)]));
+    }
+
+    if (parts.includes('onepage')) {
+      // as many levels as fit on the page, then as many rows
+      const top = 92; let o = J.onepage(p, { by: opts.by, levels: opts.levels || 1, milestones: opts.milestones }), n = 0; const room = foot - top - 6, HEAD = 17, tall = (k) => k.rows.length + k.milestones.length; while (o.levels > 1 && tall(o) * 11.5 + HEAD > room) o = J.onepage(p, { by: opts.by, levels: o.levels - 1, milestones: opts.milestones });
+      const ms = o.milestones.slice(0, Math.max(3, Math.floor((room - HEAD) / 11.5 * 0.4))), fitn = Math.max(1, Math.floor((room - HEAD - ms.length * 11.5) / 11.5)), list = o.rows.slice(0, fitn), RH = Math.min(24, (room - HEAD) / (list.length + ms.length)), gone = o.rows.length - list.length + o.milestones.length - ms.length + o.milestones_left_out;
+      head('Summary schedule', gone ? tr(`${gone} not shown`) : ''); const L = M + Math.min(420, (R - M) * 0.4), cols = [0, L - 122, L - 66, L - 12], lo = Math.min(E.dayIndex(o.from), E.dayIndex(o.data_date)), hi = Math.max(E.dayIndex(o.to), E.dayIndex(o.data_date)) + 1, pad = (hi - lo) * 0.02 + 1, px = (R - L) / (hi - lo + 2 * pad), X = (i) => L + (i - lo + pad) * px, sz = Math.min(9.5, Math.max(7, RH * 0.45));
+      [[tr('Start'), cols[1]], [tr('Finish'), cols[2]], [tr('Complete'), cols[3]]].forEach(([t, x]) => d.text(x, 86, t, { size: 7, color: GREY, align: 'right' })); const end = top + (list.length + ms.length) * RH + (ms.length ? HEAD : 0); let year = ''; const step = [1, 2, 3, 6, 12].find((k) => k * 30.4 * px > 34) || 12;
+      for (let i = lo; i <= hi; i++) { const s = E.fromIndex(i); if (s.slice(8) !== '01' || (+s.slice(5, 7) - 1) % step) continue; const x = X(i); if (x < L || x > R - 14) continue; { d.line(x, 70, x, end, HAIR, 0.4); const t = `${mon.format(new Date(s + 'T00:00:00Z'))}${s.slice(0, 4) !== year ? ` ${s.slice(0, 4)}` : ''}`; if (x + d.width(t, 7, true) + 3 < R) { d.text(x + 3, 80, t, { size: 7, bold: true }); year = s.slice(0, 4); } } }
+      d.line(M, 90, R, 90, INK, 0.5); const line = (y, name, depth, a, b, c, bold) => { const ty = y + RH / 2 + sz * 0.35; d.text(M + depth * 10, ty, name, { size: sz, bold, max: cols[1] - 52 - M - depth * 10 }); d.text(cols[1], ty, a, { size: sz - 0.5, align: 'right' }); d.text(cols[2], ty, b, { size: sz - 0.5, align: 'right' }); d.text(cols[3], ty, c, { size: sz - 0.5, align: 'right', color: GREY }); d.line(M, y + RH, R, y + RH, HAIR, 0.3); };
+      const deep = o.rows.some((x) => x.depth); list.forEach((x, i) => { const y = top + i * RH, a = X(E.dayIndex(x.start)), b = X(E.dayIndex(x.finish) + 1), bh = Math.min(10, RH * 0.45), by_ = y + (RH - bh) / 2, w = Math.max(1.5, b - a); line(y, x.made ? tr(x.name) : x.name, x.depth, D(x.start), D(x.finish), `${Math.round(x.percent)}%`, deep && !x.depth); const did = x.complete ? w : w * Math.min(1, x.percent / 100); if (did) d.rect(a, by_, did, bh, DONE); if (did < w) d.rect(a + did, by_, w - did, bh, BLUE); for (const h of x.hot) { const h0 = Math.max(a + did, X(E.dayIndex(h.from))), h1 = X(E.dayIndex(h.to) + 1); if (h1 > h0) d.rect(h0, by_, Math.max(1, h1 - h0), bh, RED); } if (x.baseline_start) d.rect(X(E.dayIndex(x.baseline_start)), by_ + bh + 1.2, Math.max(1.5, (E.dayIndex(x.baseline_finish) - E.dayIndex(x.baseline_start) + 1) * px), 1.5, BASE); });
+      if (ms.length) { let y = top + list.length * RH; d.text(M, y + 12, tr('Milestones'), { size: 8.5, bold: true }); y += HEAD; d.line(M, y, R, y, HAIR, 0.5); ms.forEach((m, i) => { const yy = y + i * RH, x = X(E.dayIndex(m.date) + (m.first ? 0 : 1)), my = yy + RH / 2, k = Math.min(4.4, RH * 0.3); line(yy, m.name, 0, '', D(m.date), m.done ? tr('Done') : m.slip ? late(m.slip) : '', false); d.poly([[x, my - k], [x + k, my], [x, my + k], [x - k, my]], { fill: m.done ? DONE : m.critical ? RED : INK }); }); }
+      const dx = X(E.dayIndex(o.data_date)); d.line(dx, 70, dx, end, INK, 0.9); if (o.contract_finish) { const x = X(E.dayIndex(o.contract_finish) + 1); d.line(x, 70, x, end, RED, 0.7, '3 2'); }
+      let kx = M; const key = (draw, t) => { draw(kx); kx += 14; kx += d.text(kx, foot + 7, tr(t), { size: 6.5, color: GREY }) + 12; }, box = (c, h) => (x0) => d.rect(x0, foot + 6.5 - (h || 5), 11, h || 5, c); key(box(BLUE), 'Work'); key(box(RED), 'On the critical path'); key(box(DONE), 'Done'); if (o.rows.some((x) => x.baseline_start)) key(box(BASE, 1.6), 'Baseline'); key((x0) => d.line(x0 + 5, foot - 1, x0 + 5, foot + 8, INK, 1), 'Data date'); if (o.contract_finish) key((x0) => d.line(x0 + 5, foot - 1, x0 + 5, foot + 8, RED, 0.8, '3 2'), 'Contract finish');
     }
 
     if (parts.includes('chart')) {
